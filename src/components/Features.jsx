@@ -44,10 +44,10 @@ const FeatureCard = ({ icon: Icon, title, desc, index }) => (
         className="glass-panel p-8 rounded-2xl border border-white/5 transition-all duration-300 group hover:shadow-[0_10px_40px_-10px_rgba(112,0,255,0.2)]"
     >
         <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-white/10 to-transparent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border border-white/5">
-            <Icon className="text-[#00f2ff] group-hover:text-white transition-colors" size={24} />
+            <Icon className="text-accent-cyan group-hover:text-white transition-colors" size={24} />
         </div>
         <h3 className="text-xl font-bold mb-3 text-white">{title}</h3>
-        <p className="text-[#a1a1aa] leading-relaxed text-sm">{desc}</p>
+        <p className="text-secondary leading-relaxed text-sm">{desc}</p>
     </motion.div>
 );
 
@@ -62,14 +62,14 @@ export default function Features() {
                         viewport={{ once: true }}
                         className="text-4xl md:text-5xl font-bold mb-6"
                     >
-                        Architecture_<span className="text-[#7000ff]">v1</span>
+                        Architecture_<span className="text-accent-purple">v1</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-xl text-[#a1a1aa] max-w-2xl"
+                        className="text-xl text-secondary max-w-2xl"
                     >
                         Built for the next generation of reasoning. Designed to handle the complexity that generic LLMs cannot.
                     </motion.p>

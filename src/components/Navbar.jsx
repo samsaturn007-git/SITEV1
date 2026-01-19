@@ -28,7 +28,7 @@ export default function Navbar() {
                 <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 translate-x-[-150%] animate-shine pointer-events-none" />
 
                 <div className="text-xl font-bold tracking-tight z-10">
-                    AETHER<span className="text-[#00f2ff]">.</span>ai
+                    AETHER<span className="text-accent-cyan">.</span>ai
                 </div>
 
                 {/* Desktop Links */}
@@ -37,7 +37,7 @@ export default function Navbar() {
                         <a
                             key={item}
                             href={`#${item.toLowerCase().replace(' ', '-')}`}
-                            className="text-[#a1a1aa] hover:text-white transition-colors text-sm font-medium"
+                            className="text-secondary hover:text-white transition-colors text-sm font-medium"
                         >
                             {item}
                         </a>
@@ -45,7 +45,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Desktop CTA */}
-                <button className="hidden md:block px-5 py-2 rounded-full border border-white/10 text-sm hover:border-[#00f2ff] hover:shadow-[0_0_15px_rgba(0,242,255,0.2)] transition-all duration-300 relative overflow-hidden group">
+                <button className="hidden md:block px-5 py-2 rounded-full border border-white/10 text-sm hover:border-accent-cyan hover:shadow-[0_0_15px_rgba(0,242,255,0.2)] transition-all duration-300 relative overflow-hidden group">
                     <span className="relative z-10">Console Login</span>
                     <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
@@ -72,7 +72,7 @@ export default function Navbar() {
                             <a
                                 key={item}
                                 href={`#${item.toLowerCase().replace(' ', '-')}`}
-                                className="text-[#a1a1aa] hover:text-white text-lg py-2 border-b border-white/5"
+                                className="text-secondary hover:text-white text-lg py-2 border-b border-white/5"
                                 onClick={() => setIsOpen(false)}
                             >
                                 {item}

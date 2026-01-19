@@ -32,8 +32,8 @@ function App() {
       />
 
       {/* Static Ambient Lights */}
-      <div className="fixed top-[-20%] left-[20%] w-[500px] h-[500px] bg-[#00f2ff] opacity-[0.05] blur-[120px] rounded-full pointer-events-none z-0 animate-drift" />
-      <div className="fixed bottom-[-20%] right-[10%] w-[600px] h-[600px] bg-[#7000ff] opacity-[0.05] blur-[150px] rounded-full pointer-events-none z-0 animate-drift-slow" />
+      <div className="fixed top-[-20%] left-[20%] w-[500px] h-[500px] bg-accent-cyan opacity-[0.05] blur-[120px] rounded-full pointer-events-none z-0 animate-drift" />
+      <div className="fixed bottom-[-20%] right-[10%] w-[600px] h-[600px] bg-accent-purple opacity-[0.05] blur-[150px] rounded-full pointer-events-none z-0 animate-drift-slow" />
 
       <Navbar />
 
@@ -46,14 +46,14 @@ function App() {
           <h2 className="text-3xl font-bold mb-4 opacity-50">Live Demo unavailable in preview</h2>
         </section>
 
-        <section id="enterprise" className="py-32 text-center text-[#a1a1aa]">
+        <section id="enterprise" className="py-32 text-center text-secondary">
           <h2 className="text-3xl font-bold mb-4 text-white">Ready to scale?</h2>
           <p>Contact sales for enterprise licensing.</p>
         </section>
       </main>
 
       <footer className="py-12 px-6 border-t border-white/5 relative z-10">
-        <div className="max-w-7xl mx-auto flex justify-between items-center text-sm text-[#a1a1aa] font-mono">
+        <div className="max-w-7xl mx-auto flex justify-between items-center text-sm text-secondary font-mono">
           <div className="font-bold text-white">AETHER</div>
           <div>© 2026 Aether Technologies Inc. // System Status: <span className="text-[#27c93f]">OPERATIONAL</span></div>
         </div>
