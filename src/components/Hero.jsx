@@ -102,10 +102,10 @@ export default function Hero() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 tracking-tight"
+                        className="text-6xl md:text-8xl font-black leading-[0.9] mb-6 tracking-tighter uppercase font-sans"
                     >
                         Orchestrate <br />
-                        <span className="gradient-text">Intelligence</span> <br />
+                        <span className="gradient-text glitch-wrapper" data-text="Intelligence">Intelligence</span> <br />
                         At Scale
                     </motion.h1>
 
@@ -125,11 +125,11 @@ export default function Hero() {
                         transition={{ duration: 0.6, delay: 0.3 }}
                         className="flex flex-wrap gap-4"
                     >
-                        <button className="px-8 py-4 bg-white text-black rounded-lg font-bold hover:translate-y-[-2px] hover:shadow-[0_10px_30px_rgba(255,255,255,0.2)] transition-all duration-300">
-                            Start Building
+                        <button className="px-8 py-4 bg-accent-cyan text-black rounded-none skew-x-[-12deg] font-bold hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_#fff] transition-all duration-200 border border-transparent hover:border-white">
+                            <span className="skew-x-[12deg] inline-block">Start Building</span>
                         </button>
-                        <button className="px-8 py-4 bg-white/5 border border-white/10 text-white rounded-lg font-medium hover:bg-white/10 transition-all duration-300">
-                            Read Documentation
+                        <button className="px-8 py-4 bg-transparent border border-white/30 text-white rounded-none skew-x-[-12deg] font-medium hover:bg-white hover:text-black transition-all duration-200">
+                            <span className="skew-x-[12deg] inline-block">Documentation</span>
                         </button>
                     </motion.div>
                 </motion.div>

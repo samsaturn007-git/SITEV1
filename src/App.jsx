@@ -2,6 +2,10 @@ import { useRef, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
+import BentoGrid from './components/BentoGrid';
+import Pricing from './components/Pricing';
+import Marquee from './components/Marquee';
+import CustomCursor from './components/CustomCursor';
 
 function App() {
   const lightRef = useRef(null);
@@ -20,7 +24,8 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden bg-grid cursor-none">
+      <CustomCursor />
       {/* Background Noise */}
       <div className="noise-overlay" />
 
@@ -39,7 +44,10 @@ function App() {
 
       <main className="relative z-10">
         <Hero />
+        <Marquee />
         <Features />
+        <BentoGrid />
+        <Pricing />
 
         {/* Placeholder for future sections */}
         <section id="demo" className="py-32 text-center">
