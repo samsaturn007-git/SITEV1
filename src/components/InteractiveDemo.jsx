@@ -49,10 +49,17 @@ export default function InteractiveDemo() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            See Equator in Action
+          <motion.span 
+            className="badge mb-6"
+            whileHover={{ scale: 1.05 }}
+          >
+            <Sparkles size={14} className="mr-2" />
+            Interactive Demo
+          </motion.span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
+            See Equator <span className="hero-title-accent gradient-text-animated">in Action</span>
           </h2>
-          <p className="text-xl text-secondary max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
             Experience how AI transforms your fashion business in 5 simple steps.
           </p>
         </motion.div>

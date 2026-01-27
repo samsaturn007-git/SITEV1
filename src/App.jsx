@@ -1,7 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProblemSection from './components/ProblemSection';
-import Marquee from './components/Marquee';
 import HowItWorks from './components/HowItWorks';
 import Features from './components/Features';
 import InteractiveDemo from './components/InteractiveDemo';
@@ -26,7 +25,6 @@ function App() {
 
         <main className="relative z-10">
           <Hero />
-          <Marquee />
           <ProblemSection />
           <HowItWorks />
           <Features />

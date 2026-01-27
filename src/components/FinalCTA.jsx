@@ -1,111 +1,140 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Shield, CreditCard, Rocket } from 'lucide-react';
-import logoImage from '../assets/eq_image.jpeg';
+import { ArrowRight, Shield, Check, Zap, Sparkles } from 'lucide-react';
 
 export default function FinalCTA() {
   return (
-    <section className="section relative overflow-hidden bg-primary">
-      {/* Background glow */}
-      <div className="glow-pink top-[-20%] left-[30%] absolute opacity-30" />
+    <section className="section relative overflow-hidden bg-gradient-to-br from-accent-primary via-purple to-accent-dark">
+      {/* Animated Background Pattern */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div 
+          className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-white/10 rounded-full blur-3xl"
+          animate={{ 
+            x: [0, 50, 0],
+            y: [0, 30, 0],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{ duration: 8, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl"
+          animate={{ 
+            x: [0, -40, 0],
+            y: [0, -20, 0],
+            scale: [1.1, 1, 1.1]
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple/20 rounded-full blur-3xl"
+          animate={{ scale: [1, 1.2, 1] }}
+          transition={{ duration: 6, repeat: Infinity }}
+        />
+      </div>
 
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
           className="text-center"
         >
-          {/* Logo */}
-          <motion.img
-            initial={{ opacity: 0, scale: 0.8 }}
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.3 }}
             viewport={{ once: true }}
-            src={logoImage}
-            alt="Equator"
-            className="h-20 w-auto mx-auto mb-8 logo-glow"
-          />
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/20 backdrop-blur-md rounded-full text-sm text-white mb-8 border border-white/20"
+          >
+            <motion.div
+              animate={{ rotate: [0, 360] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+            >
+              <Sparkles size={14} />
+            </motion.div>
+            <span className="font-medium">Start growing today</span>
+          </motion.div>
 
-          <h2 className="heading-xl text-surface mb-6">
-            Stop Losing Sales.
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight font-heading">
+            Ready to <span className="hero-title-accent">transform</span>
             <br />
-            <span className="text-accent-primary">
-              Start Growing.
-            </span>
+            your fashion business?
           </h2>
-          <p className="body-lg text-surface/70 max-w-2xl mx-auto mb-10">
-            Join 500+ Mumbai fashion businesses using AI to grow beyond their neighborhood. Your competitors are already here.
+          <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-12 font-light">
+            Join 500+ fashion brands using Equator to automate growth and connect with creators who drive real sales.
           </p>
 
-          {/* Email Form */}
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
-            className="max-w-md mx-auto mb-8"
+            className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
           >
-            <div className="flex gap-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-5 py-4 rounded-xl bg-surface/10 border border-surface/20 text-surface placeholder-surface/50 focus:outline-none focus:border-accent-primary transition-all"
-              />
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="btn-accent whitespace-nowrap flex items-center gap-2"
-              >
-                Get Early Access <Rocket size={16} />
-              </motion.button>
-            </div>
+            <motion.a
+              href="#early-access"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-accent-primary rounded-full font-semibold text-lg shadow-xl shadow-black/20 hover:shadow-2xl transition-all"
+            >
+              Get started free
+              <ArrowRight size={18} />
+            </motion.a>
+            <motion.a
+              href="#demo"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-lg hover:bg-white/20 transition-all"
+            >
+              Talk to sales
+            </motion.a>
           </motion.div>
 
           {/* Trust Elements */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-6 text-sm text-surface/60"
+            className="flex flex-wrap justify-center gap-6 text-sm text-white/80"
           >
             <div className="flex items-center gap-2">
-              <CreditCard size={16} className="text-accent-primary" />
+              <Check size={16} className="text-white" />
               <span>No credit card required</span>
             </div>
             <div className="flex items-center gap-2">
-              <Shield size={16} className="text-accent-primary" />
-              <span>First month free</span>
+              <Check size={16} className="text-white" />
+              <span>14-day free trial</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              <span>Live in Mumbai</span>
+              <Check size={16} className="text-white" />
+              <span>Cancel anytime</span>
             </div>
           </motion.div>
         </motion.div>
 
-        {/* Floating Stats */}
+        {/* Stats Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
           viewport={{ once: true }}
-          className="mt-20 grid grid-cols-3 gap-4"
+          className="mt-16 grid grid-cols-3 gap-4"
         >
           {[
-            { number: "₹12 Cr+", label: "Sales Generated" },
-            { number: "500+", label: "Active Businesses" },
-            { number: "2,000+", label: "Creators Earning" }
+            { number: "₹12 Cr+", label: "Revenue Generated" },
+            { number: "500+", label: "Fashion Brands" },
+            { number: "2,000+", label: "Active Creators" }
           ].map((stat, idx) => (
-            <motion.div
+            <div
               key={idx}
-              whileHover={{ y: -5 }}
-              className="rounded-xl p-6 text-center bg-surface/10 border border-surface/20 hover:border-accent-primary/50 transition-all"
+              className="rounded-xl p-6 text-center bg-white/10 backdrop-blur-sm border border-white/20"
             >
-              <div className="text-2xl md:text-3xl font-bold text-accent-primary mb-1">{stat.number}</div>
-              <div className="text-xs text-surface/60">{stat.label}</div>
-            </motion.div>
+              <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.number}</div>
+              <div className="text-xs text-white/60">{stat.label}</div>
+            </div>
           ))}
         </motion.div>
       </div>

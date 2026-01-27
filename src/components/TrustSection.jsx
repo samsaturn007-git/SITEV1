@@ -36,10 +36,17 @@ export default function TrustSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Built on Trust & Transparency
+          <motion.span 
+            className="badge mb-6"
+            whileHover={{ scale: 1.05 }}
+          >
+            <Shield size={14} className="mr-2" />
+            Trust & Security
+          </motion.span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
+            Built on <span className="hero-title-accent gradient-text-animated">Trust</span> & Transparency
           </h2>
-          <p className="text-xl text-secondary max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
             Your business data is sacred. We treat it that way.
           </p>
         </motion.div>

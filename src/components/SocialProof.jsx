@@ -1,67 +1,118 @@
-import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { motion, useInView } from 'framer-motion';
+import { Star, ArrowRight, Quote } from 'lucide-react';
+import { useRef, useState, useEffect } from 'react';
+
+// Animated counter component
+const AnimatedCounter = ({ value, prefix = '', suffix = '', duration = 2 }) => {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true });
+    const [count, setCount] = useState(0);
+    
+    // Parse numeric value from string like "₹12 Crore+" or "500+"
+    const numericValue = parseInt(value.replace(/[^0-9]/g, '')) || 0;
+    
+    useEffect(() => {
+        if (isInView) {
+            let start = 0;
+            const end = numericValue;
+            const increment = end / (duration * 60);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= end) {
+                    setCount(end);
+                    clearInterval(timer);
+                } else {
+                    setCount(Math.floor(start));
+                }
+            }, 1000 / 60);
+            
+            return () => clearInterval(timer);
+        }
+    }, [isInView, numericValue, duration]);
+    
+    return (
+        <span ref={ref}>
+            {prefix}{count.toLocaleString()}{suffix}
+        </span>
+    );
+};
 
 export default function SocialProof() {
   const stats = [
-    { number: "₹12 Crore+", label: "In sales generated" },
-    { number: "500+", label: "SMBs actively growing" },
-    { number: "2,000+", label: "Creators earning" },
-    { number: "75%", label: "Average success rate" }
+    { value: "12", prefix: "₹", suffix: " Crore+", label: "Sales Generated" },
+    { value: "500", prefix: "", suffix: "+", label: "Fashion SMBs Growing" },
+    { value: "2000", prefix: "", suffix: "+", label: "Creators Earning" }
   ];
 
   const testimonials = [
     {
-      quote: "We went from ₹80K to ₹3.2L monthly revenue in 4 months. The AI finds creators who actually understand our customers.",
+      quote: "We went from ₹80K to ₹3.2L monthly revenue in 4 months. The AI finds creators who actually understand our customers. Best decision for our business.",
       author: "Priya Mehta",
+      role: "Founder",
       company: "Ethnic Fusion Boutique",
-      rating: 5,
-      type: "SMB"
+      image: null,
+      metric: "4x revenue"
     },
     {
-      quote: "Finally earning consistent income from my content. ₹28K last month, ₹31K this month. And I'm learning what actually converts.",
+      quote: "Finally earning consistent income from content. ₹28K last month, ₹31K this month. And I'm learning what actually converts, not just what gets likes.",
       author: "Ananya Shah",
-      company: "Fashion Creator (12K followers)",
-      rating: 5,
-      type: "Creator"
+      role: "Fashion Creator",
+      company: "12K followers",
+      image: null,
+      metric: "₹31K/month"
     },
     {
       quote: "The time saved alone is worth it. But the fact that it actually drives sales? Game changer for our small business.",
       author: "Ravi Deshmukh",
+      role: "Founder",
       company: "Urban Wear Studio",
-      rating: 5,
-      type: "SMB"
+      image: null,
+      metric: "10hrs saved/week"
     },
     {
       quote: "I used to spend hours finding brand partnerships. Now they come to me through Equator. Quality collaborations, proper payment.",
       author: "Zara Khan",
-      company: "Lifestyle Creator (8.5K followers)",
-      rating: 5,
-      type: "Creator"
+      role: "Lifestyle Creator",
+      company: "8.5K followers",
+      image: null,
+      metric: "3x more collabs"
     }
   ];
 
+  const caseStudies = [
+    { metric: "78%+", label: "open rate", company: "Ethnic Boutique" },
+    { metric: "150+", label: "collaborations", company: "Mumbai Fashion Co" },
+    { metric: "2h", label: "saved per week", company: "Urban Studios" },
+    { metric: "9x", label: "ROI on campaigns", company: "Style House" }
+  ];
+
   return (
-    <section className="relative py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Stats */}
+    <section className="section bg-surface border-y border-border">
+      <div className="max-w-6xl mx-auto">
+        {/* Stats - Large Animated Counters */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="grid md:grid-cols-4 gap-6 mb-20"
+          className="grid md:grid-cols-3 gap-8 mb-20"
         >
           {stats.map((stat, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
               viewport={{ once: true }}
-              className="glass-panel rounded-xl p-8 border-accent-primary/20 text-center hover:border-accent-primary/50 transition-all group"
+              className="text-center p-8 rounded-2xl bg-background border border-border"
             >
-              <div className="text-3xl md:text-4xl font-bold text-accent-primary mb-2 group-hover:scale-110 transition-transform">
-                {stat.number}
+              <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+                <AnimatedCounter 
+                    value={stat.value} 
+                    prefix={stat.prefix} 
+                    suffix={stat.suffix}
+                />
               </div>
               <p className="text-secondary">{stat.label}</p>
             </motion.div>
@@ -72,62 +123,100 @@ export default function SocialProof() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Loved by Fashion Businesses & Creators
+          <motion.span 
+            className="badge mb-6"
+            whileHover={{ scale: 1.05 }}
+          >
+            Social Proof
+          </motion.span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 font-heading">
+            Real results from <span className="hero-title-accent gradient-text-animated">real customers</span>
           </h2>
-          <p className="text-xl text-secondary max-w-2xl mx-auto">
-            Real results from real people transforming their fashion journey with Equator.
-          </p>
         </motion.div>
 
-        {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        {/* Case Studies Row - Amplemarket style */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
+        >
+          {caseStudies.map((study, idx) => (
+            <a
+              key={idx}
+              href="#"
+              className="group p-4 rounded-xl bg-background border border-border hover:border-accent-primary/30 hover:shadow-md transition-all"
+            >
+              <div className="text-2xl font-bold text-accent-primary mb-1">{study.metric}</div>
+              <div className="text-sm text-secondary mb-2">{study.label}</div>
+              <div className="flex items-center gap-1 text-xs text-muted">
+                <span>{study.company}</span>
+                <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+            </a>
+          ))}
+        </motion.div>
+
+        {/* Testimonials Grid - Amplemarket style */}
+        <div className="grid md:grid-cols-2 gap-6">
           {testimonials.map((testimonial, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
               viewport={{ once: true }}
-              className={`glass-panel rounded-2xl p-8 border-white/10 hover:border-white/30 transition-all group ${
-                testimonial.type === 'SMB' 
-                  ? 'bg-gradient-to-br from-accent-primary/5 to-accent-secondary/5' 
-                  : 'bg-gradient-to-br from-accent-rose/5 to-pink-500/5'
-              }`}
+              className="p-6 rounded-2xl bg-background border border-border hover:shadow-lg transition-all"
             >
               {/* Stars */}
               <div className="flex gap-1 mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} size={16} className="fill-amber-400 text-amber-400" />
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
                 ))}
               </div>
 
               {/* Quote */}
-              <p className="text-lg mb-6 leading-relaxed">
+              <p className="text-secondary leading-relaxed mb-6">
                 "{testimonial.quote}"
               </p>
 
               {/* Author */}
-              <div className="flex items-start justify-between pt-6 border-t border-white/10">
-                <div>
-                  <p className="font-bold text-white">{testimonial.author}</p>
-                  <p className="text-sm text-secondary">{testimonial.company}</p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent-primary to-purple flex items-center justify-center text-white font-bold text-sm">
+                    {testimonial.author.split(' ').map(n => n[0]).join('')}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-primary text-sm">{testimonial.author}</p>
+                    <p className="text-xs text-muted">{testimonial.role}, {testimonial.company}</p>
+                  </div>
                 </div>
-                <span className={`text-xs font-medium px-3 py-1 rounded-full ${
-                  testimonial.type === 'SMB'
-                    ? 'bg-accent-primary/20 text-accent-primary'
-                    : 'bg-accent-rose/20 text-accent-rose'
-                }`}>
-                  {testimonial.type}
-                </span>
+                <div className="px-3 py-1 rounded-full bg-green-soft text-green text-xs font-semibold">
+                  {testimonial.metric}
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
+
+        {/* View All CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          viewport={{ once: true }}
+          className="text-center mt-12"
+        >
+          <a href="#" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
+            View all customer stories
+            <ArrowRight size={16} />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
