@@ -1,153 +1,204 @@
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Terminal, Cpu, Shield, Zap } from 'lucide-react';
+import { ArrowRight, Play, Sparkles, Zap, TrendingUp, Users } from 'lucide-react';
+import logoImage from '../assets/eq_image.jpeg';
+import HeroWave from './ui/dynamic-wave-canvas-background';
 
-// Terminal Typing Component
-const TerminalWindow = () => {
-    const lines = [
-        { cmd: "init_swarm --nodes=50 --mode=autonomous", type: "input" },
-        { text: "[INFO] Initializing recursive context...", type: "info" },
-        { text: "[SUCCESS] Neural link established (50/50 nodes)", type: "success" },
-        { text: "[INFO] Optimizing decision trees...", type: "info" },
-        { text: "[WARN] Complexity threshold exceeded, auto-scaling...", type: "warning" },
-        { text: "[SUCCESS] Swarm active. Awaiting instructions.", type: "success" },
-    ];
+const fadeUp = {
+    initial: { opacity: 0, y: 30 },
+    animate: { opacity: 1, y: 0 }
+};
 
-    return (
-        <div className="glass-panel w-full max-w-xl h-[350px] rounded-xl overflow-hidden flex flex-col font-mono text-sm border border-white/10 relative group">
-            {/* Header */}
-            <div className="bg-white/5 px-4 py-3 flex items-center border-b border-white/5">
-                <div className="flex gap-2 mr-4">
-                    <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-                    <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-                    <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
-                </div>
-                <div className="text-secondary text-xs">agent_swarm_deploy.sh</div>
-            </div>
-
-            {/* Body */}
-            <div className="p-6 flex flex-col gap-2 overflow-y-auto custom-scrollbar">
-                {lines.map((line, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.8 + 0.5 }}
-                    >
-                        {line.type === 'input' ? (
-                            <div className="flex">
-                                <span className="text-accent-purple mr-2">$</span>
-                                <span className="text-white">{line.cmd}</span>
-                            </div>
-                        ) : (
-                            <div className={`
-                ${line.type === 'info' ? 'text-[#5dade2]' : ''}
-                ${line.type === 'success' ? 'text-[#27c93f]' : ''}
-                ${line.type === 'warning' ? 'text-[#ffbd2e]' : ''}
-              `}>
-                                {line.text}
-                            </div>
-                        )}
-                    </motion.div>
-                ))}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: lines.length * 0.8 + 0.5 }}
-                    className="flex items-center"
-                >
-                    <span className="text-accent-purple mr-2">$</span>
-                    <motion.span
-                        animate={{ opacity: [0, 1, 0] }}
-                        transition={{ repeat: Infinity, duration: 0.8 }}
-                        className="w-2 h-4 bg-white/50 block"
-                    />
-                </motion.div>
-            </div>
-
-            {/* Glow Effect */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-accent-purple/10 to-transparent pointer-events-none group-hover:from-accent-purple/20 transition-all duration-500" />
-        </div>
-    );
+const staggerContainer = {
+    initial: {},
+    animate: {
+        transition: {
+            staggerChildren: 0.12
+        }
+    }
 };
 
 export default function Hero() {
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+    const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+    const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
     return (
-        <section ref={ref} className="relative min-h-screen flex items-center pt-32 pb-20 px-6 overflow-hidden">
-
-            {/* Content Container */}
-            <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center relative z-10">
-
-                {/* Left Column: Text */}
+        <section ref={ref} className="relative min-h-screen flex items-center pt-32 pb-24 overflow-hidden">
+            {/* Dynamic Wave Background */}
+            <HeroWave />
+            
+            {/* Overlay for better text readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+            
+            {/* Multi-color Glow Effects */}
+            <div className="glow-pink top-[-10%] left-[10%] opacity-70" />
+            <div className="glow-purple top-[30%] right-[5%] opacity-60" />
+            <div className="glow-teal bottom-[10%] left-[30%] opacity-40" />
+            
+            {/* Content Container - Centered Amplemarket Style */}
+            <motion.div
+                style={{ y, opacity }}
+                variants={staggerContainer}
+                initial="initial"
+                animate="animate"
+                className="relative z-10 max-w-5xl mx-auto px-6 text-center"
+            >
+                {/* Announcement Badge */}
                 <motion.div
-                    style={{ y, opacity }}
-                    className="flex flex-col items-start"
+                    variants={fadeUp}
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-border shadow-sm mb-8"
                 >
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="inline-flex items-center px-4 py-2 rounded-full border border-accent-cyan/20 bg-accent-cyan/5 text-accent-cyan text-xs font-medium mb-8"
-                    >
-                        <Zap size={14} className="mr-2" />
-                        v2.0 Now Available
-                    </motion.div>
-
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-6xl md:text-8xl font-black leading-[0.9] mb-6 tracking-tighter uppercase font-sans"
-                    >
-                        Orchestrate <br />
-                        <span className="gradient-text glitch-wrapper" data-text="Intelligence">Intelligence</span> <br />
-                        At Scale
-                    </motion.h1>
-
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-lg text-secondary max-w-lg mb-10 leading-relaxed"
-                    >
-                        The world's first self-healing, recursive agentic infrastructure.
-                        Deploy autonomous swarms in seconds, not months.
-                    </motion.p>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex flex-wrap gap-4"
-                    >
-                        <button className="px-8 py-4 bg-accent-cyan text-black rounded-none skew-x-[-12deg] font-bold hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_#fff] transition-all duration-200 border border-transparent hover:border-white">
-                            <span className="skew-x-[12deg] inline-block">Start Building</span>
-                        </button>
-                        <button className="px-8 py-4 bg-transparent border border-white/30 text-white rounded-none skew-x-[-12deg] font-medium hover:bg-white hover:text-black transition-all duration-200">
-                            <span className="skew-x-[12deg] inline-block">Documentation</span>
-                        </button>
-                    </motion.div>
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-purple text-white">
+                        <Zap size={12} />
+                    </span>
+                    <span className="text-sm font-medium text-primary">
+                        Now with AI-powered creator matching
+                    </span>
+                    <ArrowRight size={14} className="text-muted" />
                 </motion.div>
 
-                {/* Right Column: Visual */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    className="flex justify-center lg:justify-end relative"
+                {/* Main Headline - Amplemarket Style */}
+                <motion.h1
+                    variants={fadeUp}
+                    className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-8"
                 >
-                    {/* Decorative Background Elements */}
-                    <div className="absolute -inset-10 bg-gradient-to-r from-accent-cyan/20 to-accent-purple/20 blur-3xl opacity-30 rounded-full pointer-events-none animate-pulse-slow" />
+                    <span className="text-primary">The AI platform for</span>
+                    <br />
+                    <span className="gradient-text">fashion growth</span>
+                </motion.h1>
 
-                    <TerminalWindow />
+                {/* Subheadline */}
+                <motion.p
+                    variants={fadeUp}
+                    className="text-xl md:text-2xl text-secondary leading-relaxed max-w-2xl mx-auto mb-12"
+                >
+                    Equator automates influencer discovery, outreach, and campaign management. 
+                    Your complete AI growth team—always on.
+                </motion.p>
+
+                {/* CTA Buttons - Amplemarket Style */}
+                <motion.div
+                    variants={fadeUp}
+                    className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+                >
+                    <motion.button
+                        whileHover={{ scale: 1.03, y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="group px-8 py-4 bg-cta text-white rounded-xl font-medium text-lg shadow-xl hover:shadow-2xl transition-all flex items-center gap-3"
+                    >
+                        Start free trial
+                        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                    </motion.button>
+                    <motion.button
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="px-8 py-4 bg-surface/80 backdrop-blur-sm text-primary rounded-xl font-medium text-lg border border-border hover:border-accent-primary hover:text-accent-primary transition-all flex items-center gap-3"
+                    >
+                        <Play size={18} className="text-accent-primary" />
+                        Watch demo
+                    </motion.button>
                 </motion.div>
 
-            </div>
+                {/* Trust Indicators - Amplemarket Style */}
+                <motion.div
+                    variants={fadeUp}
+                    className="flex flex-col items-center gap-6"
+                >
+                    {/* Avatars + Count */}
+                    <div className="flex items-center gap-4">
+                        <div className="flex -space-x-3">
+                            {['bg-accent-primary', 'bg-purple', 'bg-teal', 'bg-orange', 'bg-accent-secondary'].map((color, i) => (
+                                <div
+                                    key={i}
+                                    className={`w-10 h-10 rounded-full ${color} border-2 border-surface flex items-center justify-center text-xs font-bold text-white shadow-lg`}
+                                >
+                                    {String.fromCharCode(65 + i)}
+                                </div>
+                            ))}
+                        </div>
+                        <div className="text-left">
+                            <p className="text-sm font-semibold text-primary">500+ brands</p>
+                            <p className="text-xs text-muted">growing with Equator</p>
+                        </div>
+                    </div>
+                    
+                    {/* Stats Row */}
+                    <div className="flex flex-wrap justify-center gap-8 text-sm text-secondary">
+                        <div className="flex items-center gap-2">
+                            <TrendingUp size={16} className="text-teal" />
+                            <span>₹12 Cr+ in sales generated</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Users size={16} className="text-purple" />
+                            <span>10,000+ creators onboarded</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Sparkles size={16} className="text-accent-primary" />
+                            <span>340% avg ROI</span>
+                        </div>
+                    </div>
+                </motion.div>
+            </motion.div>
+
+            {/* Dashboard Preview - Below Hero Content */}
+            <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-6xl px-6"
+            >
+                <div className="relative">
+                    {/* Main Dashboard Card */}
+                    <div className="bg-surface/90 backdrop-blur-xl rounded-t-3xl border border-border border-b-0 shadow-2xl p-6 md:p-8">
+                        {/* Dashboard Header */}
+                        <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
+                            <div className="flex items-center gap-3">
+                                <img 
+                                    src={logoImage} 
+                                    alt="Equator" 
+                                    className="h-10 w-auto rounded-lg"
+                                />
+                                <div>
+                                    <h3 className="font-semibold text-primary">Equator Dashboard</h3>
+                                    <p className="text-xs text-muted">Real-time analytics</p>
+                                </div>
+                            </div>
+                            <div className="flex gap-2">
+                                {['bg-accent-primary', 'bg-teal', 'bg-purple'].map((color, i) => (
+                                    <div key={i} className={`w-3 h-3 rounded-full ${color}`} />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Stats Grid */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            {[
+                                { label: 'Total Sales', value: '₹2.4L', change: '+24%', color: 'text-accent-primary', bg: 'bg-accent-soft' },
+                                { label: 'Active Creators', value: '12', change: '+3 new', color: 'text-teal', bg: 'bg-teal-soft' },
+                                { label: 'Conversion', value: '24%', change: '+5.2%', color: 'text-purple', bg: 'bg-purple-soft' },
+                                { label: 'Avg ROI', value: '340%', change: '+18%', color: 'text-orange', bg: 'bg-orange-soft' }
+                            ].map((stat, idx) => (
+                                <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.8 + idx * 0.1 }}
+                                    className={`${stat.bg} rounded-xl p-4`}
+                                >
+                                    <p className="text-xs text-secondary mb-1">{stat.label}</p>
+                                    <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
+                                    <p className={`text-xs ${stat.color} mt-1`}>{stat.change}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    {/* Gradient fade at bottom */}
+                    <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+                </div>
+            </motion.div>
         </section>
     );
 }
