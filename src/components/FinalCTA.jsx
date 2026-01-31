@@ -34,27 +34,27 @@ export default function FinalCTA() {
             <span className="font-medium">Start growing today</span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight font-heading px-2">
             Ready to <span className="hero-title-accent">transform</span>
-            <br />
-            your fashion business?
+            <br className="hidden sm:block" />
+            <span className="sm:hidden"> </span>your fashion business?
           </h2>
-          <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-12 font-light">
+          <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-8 sm:mb-12 font-light px-4">
             Be among the first to experience AI-powered fashion growth. Early adopters get their first month free.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-10 px-4">
             <a
               href="#demo"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-accent-primary rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white text-accent-primary rounded-full font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all"
             >
               Get Started Free
               <ArrowRight size={18} />
             </a>
             <a
               href="#demo"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-lg hover:bg-white/20 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-base sm:text-lg hover:bg-white/20 transition-all"
             >
               Book a Demo
             </a>
@@ -66,7 +66,7 @@ export default function FinalCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-6 text-sm text-white/80"
+            className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 text-sm text-white/80 px-4"
           >
             <div className="flex items-center gap-2">
               <Check size={16} className="text-white" />

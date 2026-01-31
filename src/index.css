@@ -55,7 +55,7 @@
   --animate-drift-slow: drift 15s infinite alternate ease-in-out;
   --animate-shine: shine 8s ease-in-out infinite;
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-marquee: marquee 20s linear infinite;
+  --animate-marquee: marquee 15s linear infinite;
   --animate-fade-up: fadeUp 0.6s ease-out forwards;
   --animate-float: float 6s ease-in-out infinite;
   --animate-scale-up: scaleUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -746,7 +746,7 @@ a, button {
 
 /* Section Styling */
 .section {
-  @apply py-24 md:py-32 px-6;
+  @apply py-16 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-6;
 }
 
 .section-alt {

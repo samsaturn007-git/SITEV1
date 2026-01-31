@@ -406,22 +406,22 @@ export default function Features() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-center mb-12"
+                    className="text-center mb-8 md:mb-12"
                 >
-                    <span className="badge mb-6">
+                    <span className="badge mb-4 md:mb-6">
                         <Sparkles size={14} className="mr-2" />
                         How It Works
                     </span>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
                         Your AI <span className="gradient-text-animated">growth team</span>
                     </h2>
-                    <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
+                    <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
                         Four steps to transform your fashion business.
                     </p>
                 </motion.div>
 
                 {/* Quick Steps Row */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 md:mb-20">
                     {STEPS.map((step, idx) => {
                         const Icon = step.icon;
                         return (
@@ -456,7 +456,7 @@ export default function Features() {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="grid lg:grid-cols-2 gap-8 items-start"
+                    className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start"
                 >
                     {/* Feature Tabs */}
                     <div className="space-y-3">

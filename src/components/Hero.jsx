@@ -124,7 +124,7 @@ export default function Hero() {
 
     return (
         <>
-            <section ref={ref} className="relative min-h-[150vh] flex items-start pt-32 overflow-hidden">
+            <section id="hero" ref={ref} className="relative min-h-[150vh] flex items-start pt-32 overflow-hidden">
                 {/* Dynamic Wave Background */}
                 <HeroWave />
                 
@@ -171,9 +171,9 @@ export default function Hero() {
                     {/* Main Headline - Clean Typography */}
                     <motion.h1
                         variants={fadeUp}
-                        className="hero-title text-5xl md:text-6xl lg:text-8xl font-bold mb-8"
+                        className="hero-title text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold mb-6 md:mb-8 px-2"
                     >
-                        <span className="text-primary block mb-2">
+                        <span className="text-primary block mb-1 md:mb-2">
                             The AI platform
                         </span>
                         <span className="block">
@@ -187,7 +187,7 @@ export default function Hero() {
                     {/* Subheadline */}
                     <motion.p
                         variants={fadeUp}
-                        className="text-xl md:text-2xl text-secondary leading-relaxed max-w-2xl mx-auto mb-12 font-heading font-light"
+                        className="text-lg md:text-xl lg:text-2xl text-secondary leading-relaxed max-w-2xl mx-auto mb-8 md:mb-12 font-heading font-light px-4"
                     >
                         Equator automates influencer discovery, outreach, and campaign management. 
                         <span className="text-primary font-medium"> Your complete AI growth team</span>—always on.
@@ -196,13 +196,13 @@ export default function Hero() {
                     {/* CTA Buttons - Enhanced */}
                     <motion.div
                         variants={fadeUp}
-                        className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+                        className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-10 md:mb-16 px-4 w-full sm:w-auto"
                     >
                         <motion.a
                             href="#demo"
                             whileHover={{ scale: 1.05, y: -3 }}
                             whileTap={{ scale: 0.98 }}
-                            className="group relative px-10 py-5 bg-cta text-white rounded-2xl font-semibold text-lg shadow-2xl shadow-cta/30 hover:shadow-3xl transition-all flex items-center gap-3 overflow-hidden"
+                            className="group relative w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-cta text-white rounded-xl sm:rounded-2xl font-semibold text-base sm:text-lg shadow-2xl shadow-cta/30 hover:shadow-3xl transition-all flex items-center justify-center gap-3 overflow-hidden"
                         >
                             <span className="relative z-10">Get Started Free</span>
                             <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1.5 transition-transform" />
@@ -214,7 +214,7 @@ export default function Hero() {
                             href="#demo"
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
-                            className="group px-10 py-5 bg-surface/90 backdrop-blur-md text-primary rounded-2xl font-semibold text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center gap-3"
+                            className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-surface/90 backdrop-blur-md text-primary rounded-xl sm:rounded-2xl font-semibold text-base sm:text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center justify-center gap-3"
                         >
                             <div className="relative">
                                 <Play size={20} className="text-accent-primary fill-accent-primary/20" />
@@ -231,10 +231,10 @@ export default function Hero() {
                     {/* Trust Indicators - Launch Day */}
                     <motion.div
                         variants={fadeUp}
-                        className="flex flex-col items-center gap-8"
+                        className="flex flex-col items-center gap-6 md:gap-8 px-4"
                     >
                         {/* Launch Badge */}
-                        <div className="flex items-center gap-5">
+                        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
                             <div className="flex -space-x-3">
                                 {['bg-gradient-to-br from-accent-primary to-pink-400', 'bg-gradient-to-br from-purple to-violet-400', 'bg-gradient-to-br from-teal to-cyan-400', 'bg-gradient-to-br from-orange to-amber-400', 'bg-gradient-to-br from-accent-secondary to-rose-400'].map((gradient, i) => (
                                     <motion.div
@@ -255,7 +255,7 @@ export default function Hero() {
                         </div>
                         
                         {/* Value Props Row */}
-                        <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+                        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 md:gap-10 w-full sm:w-auto">
                             {[
                                 { icon: TrendingUp, color: 'text-teal', label: '80% cost savings vs agencies' },
                                 { icon: Users, color: 'text-purple', label: '2,000+ creators ready' },

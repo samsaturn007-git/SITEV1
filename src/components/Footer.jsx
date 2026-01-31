@@ -37,7 +37,7 @@ export default function Footer() {
     <footer className="border-t border-border bg-background">
       <div className="max-w-7xl mx-auto px-6">
         {/* Main Footer */}
-        <div className="py-16 grid grid-cols-2 md:grid-cols-6 gap-8">
+        <div className="py-12 md:py-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 sm:gap-8">
           {/* Brand Column */}
           <div className="col-span-2">
             <a href="#" className="inline-block mb-6 group">

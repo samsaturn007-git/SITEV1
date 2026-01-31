@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import LogoCloud from './components/LogoCloud';
 import ProblemSection from './components/ProblemSection';
 import Features from './components/Features';
 import TwoSidedValueProps from './components/TwoSidedValueProps';
@@ -65,6 +66,7 @@ function App() {
 
         <main className="relative z-10">
           <Hero />
+          <LogoCloud />
           <ProblemSection />
           <Features />
           <TwoSidedValueProps />

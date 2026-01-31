@@ -31,22 +31,22 @@ export default function Pricing() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                     viewport={{ once: true }}
-                    className="text-center mb-16"
+                    className="text-center mb-10 md:mb-16"
                 >
-                    <span className="badge mb-6">
+                    <span className="badge mb-4 md:mb-6">
                         <Sparkles size={14} className="mr-2" />
                         Pricing
                     </span>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
                         Simple, transparent <span className="gradient-text-animated">pricing</span>
                     </h2>
-                    <p className="text-xl text-secondary max-w-xl mx-auto">
+                    <p className="text-lg md:text-xl text-secondary max-w-xl mx-auto px-4">
                         No hidden fees. Pay only for results.
                     </p>
                 </motion.div>
 
                 {/* Pricing Cards */}
-                <div className="grid lg:grid-cols-2 gap-6 mb-16">
+                <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-10 md:mb-16">
                     
                     {/* Business Card */}
                     <motion.div
@@ -67,7 +67,7 @@ export default function Pricing() {
                             glareOpacity={0.1}
                             scale={1.02}
                         >
-                            <div className="h-full p-8 rounded-2xl bg-gradient-to-br from-accent-primary/10 via-purple/5 to-transparent border border-accent-primary/20">
+                            <div className="h-full p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-accent-primary/10 via-purple/5 to-transparent border border-accent-primary/20">
                                 {/* Header */}
                                 <div className="flex items-start justify-between mb-6">
                                     <div>
@@ -123,7 +123,7 @@ export default function Pricing() {
                             glareOpacity={0.1}
                             scale={1.02}
                         >
-                            <div className="h-full p-8 rounded-2xl border border-border bg-surface/50">
+                            <div className="h-full p-5 sm:p-8 rounded-2xl border border-border bg-surface/50">
                                 {/* Header */}
                                 <div className="flex items-start justify-between mb-6">
                                     <div>

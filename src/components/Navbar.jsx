@@ -64,7 +64,7 @@ export default function Navbar() {
                 >
                     {/* Logo */}
                     <a 
-                        href="#" 
+                        href="#hero" 
                         className="flex items-center group"
                     >
                         <div className="relative">

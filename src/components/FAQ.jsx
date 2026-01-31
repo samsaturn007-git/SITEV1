@@ -49,22 +49,22 @@ export default function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-8 md:mb-12"
         >
-          <span className="badge mb-6">
+          <span className="badge mb-4 md:mb-6">
             <HelpCircle size={14} className="mr-2" />
             FAQ
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 md:mb-4 font-heading px-2">
             <span className="gradient-text-animated">Frequently</span> Asked Questions
           </h2>
-          <p className="body-lg">
+          <p className="body-lg px-4">
             Everything you need to know about Equator
           </p>
         </motion.div>
 
         {/* FAQ Accordion */}
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {faqs.map((item, idx) => {
             const isExpanded = expandedIdx === idx;
 
@@ -79,9 +79,9 @@ export default function FAQ() {
               >
                 <button
                   onClick={() => setExpandedIdx(isExpanded ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between hover:bg-white/5 transition-all duration-200 text-left"
+                  className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between hover:bg-white/5 transition-all duration-200 text-left"
                 >
-                  <span className={`font-semibold pr-4 transition-colors duration-200 ${isExpanded ? 'text-accent-primary' : 'text-primary'}`}>
+                  <span className={`font-semibold pr-3 sm:pr-4 text-sm sm:text-base transition-colors duration-200 ${isExpanded ? 'text-accent-primary' : 'text-primary'}`}>
                     {item.q}
                   </span>
                   <motion.div

@@ -80,24 +80,24 @@ export default function TwoSidedValueProps() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-8 md:mb-12"
         >
-          <span className="badge mb-6">
+          <span className="badge mb-4 md:mb-6">
             Built for Both Sides
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
             Built to power <span className="hero-title-accent gradient-text-animated">growth-focused</span> businesses
           </h2>
-          <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
+          <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
             Equator creates real value for both businesses and creators. That's how networks grow.
           </p>
         </motion.div>
 
         {/* Tab Buttons - Amplemarket style */}
-        <div className="flex justify-center gap-2 mb-12 p-1.5 bg-background border border-border rounded-full w-fit mx-auto">
+        <div className="flex justify-center gap-1 sm:gap-2 mb-8 md:mb-12 p-1 sm:p-1.5 bg-background border border-border rounded-full w-fit mx-auto">
           <motion.button
             onClick={() => setActiveTab('business')}
-            className={`px-6 py-3 rounded-full font-semibold text-sm transition-all flex items-center gap-2 ${
+            className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 ${
               activeTab === 'business'
                 ? 'bg-primary text-surface shadow-lg'
                 : 'text-secondary hover:text-primary'
@@ -110,7 +110,7 @@ export default function TwoSidedValueProps() {
           </motion.button>
           <motion.button
             onClick={() => setActiveTab('creator')}
-            className={`px-6 py-3 rounded-full font-semibold text-sm transition-all flex items-center gap-2 ${
+            className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 ${
               activeTab === 'creator'
                 ? 'bg-primary text-surface shadow-lg'
                 : 'text-secondary hover:text-primary'
@@ -132,7 +132,7 @@ export default function TwoSidedValueProps() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {(activeTab === 'business' ? businessValue : creatorValue).map((value, idx) => {
                 const IconComponent = value.icon;
                 return (
@@ -141,7 +141,7 @@ export default function TwoSidedValueProps() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: idx * 0.05 }}
-                    className="liquid-glass-card p-6 group"
+                    className="liquid-glass-card p-4 sm:p-6 group"
                   >
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${
                       activeTab === 'business' 

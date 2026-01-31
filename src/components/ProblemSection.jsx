@@ -35,21 +35,21 @@ export default function ProblemSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
         >
-          <span className="badge mb-6">
+          <span className="badge mb-4 md:mb-6">
             The Problem
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
             Fashion SMBs <span className="hero-title-accent gradient-text-animated">Deserve Better</span>
           </h2>
-          <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
+          <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
             Your time is valuable. Your money is limited. Your potential is unlimited.
           </p>
         </motion.div>
 
         {/* Pain Points Grid - 3 columns */}
-        <div className="grid md:grid-cols-3 gap-6 mb-20">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-12 md:mb-20">
           {painPoints.map((point, idx) => {
             const Icon = point.icon;
             return (
@@ -59,7 +59,7 @@ export default function ProblemSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className="liquid-glass-card p-8 transition-all hover:scale-[1.02]"
+                className="liquid-glass-card p-5 sm:p-8 transition-all hover:scale-[1.02]"
               >
                 <div className="w-12 h-12 rounded-xl bg-white dark:bg-surface border border-border flex items-center justify-center mb-6">
                   <Icon size={24} className="text-red-500" />
@@ -82,7 +82,7 @@ export default function ProblemSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-8"
+          className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8"
         >
           {/* Before */}
           <div className="liquid-glass-card p-8">
