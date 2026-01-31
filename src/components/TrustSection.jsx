@@ -20,14 +20,14 @@ export default function TrustSection() {
     },
     {
       icon: MapPin,
-      title: "Built in Mumbai",
-      description: "For Mumbai fashion businesses. We understand your market, your customers, your challenges."
+      title: "Starting in Mumbai",
+      description: "Launching with Mumbai fashion businesses first, expanding across India soon. We understand your market."
     }
   ];
 
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-b from-transparent via-accent-primary/5 to-transparent">
-      <div className="max-w-7xl mx-auto">
+    <section className="section relative bg-gradient-to-b from-transparent via-accent-primary/5 to-transparent">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -36,13 +36,10 @@ export default function TrustSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <motion.span 
-            className="badge mb-6"
-            whileHover={{ scale: 1.05 }}
-          >
+          <span className="badge mb-6">
             <Shield size={14} className="mr-2" />
             Trust & Security
-          </motion.span>
+          </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
             Built on <span className="hero-title-accent gradient-text-animated">Trust</span> & Transparency
           </h2>
@@ -97,7 +94,7 @@ export default function TrustSection() {
           <div className="text-center">
             <div className="glass-panel px-6 py-3 rounded-lg border-white/10 flex items-center gap-2">
               <Briefcase size={16} className="text-accent-primary" />
-              <span className="text-sm text-secondary">500+ Businesses Trust Us</span>
+              <span className="text-sm text-secondary">Built for Fashion SMBs</span>
             </div>
           </div>
           <div className="text-center">

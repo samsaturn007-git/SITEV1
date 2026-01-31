@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, ChevronDown, Sparkles, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, Sparkles, Target, BarChart3, Zap, Store, Stars } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
 import logoImage from '../assets/eq_image.jpeg';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState(null);
-    const { isDark, toggleTheme } = useTheme();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -23,17 +21,17 @@ export default function Navbar() {
             label: 'Product', 
             hasDropdown: true,
             items: [
-                { label: 'AI Matching', href: '#features', icon: '🎯' },
-                { label: 'Analytics', href: '#features', icon: '📊' },
-                { label: 'Automation', href: '#features', icon: '⚡' },
+                { label: 'AI Matching', href: '#features', icon: Target },
+                { label: 'Analytics', href: '#features', icon: BarChart3 },
+                { label: 'Automation', href: '#features', icon: Zap },
             ]
         },
         { 
             label: 'Solutions', 
             hasDropdown: true,
             items: [
-                { label: 'For Brands', href: '#how-it-works', icon: '🏪' },
-                { label: 'For Creators', href: '#how-it-works', icon: '✨' },
+                { label: 'For Brands', href: '#how-it-works', icon: Store },
+                { label: 'For Creators', href: '#how-it-works', icon: Stars },
             ]
         },
         { label: 'Pricing', href: '#pricing' },
@@ -56,7 +54,7 @@ export default function Navbar() {
                 <div 
                     className={`flex justify-between items-center transition-all duration-300 ease-out ${
                         scrolled 
-                            ? 'bg-surface/90 backdrop-blur-2xl border border-border/40 rounded-2xl shadow-xl shadow-black/5 px-5 py-2.5' 
+                            ? 'liquid-glass-nav rounded-2xl shadow-xl px-5 py-2.5' 
                             : 'bg-transparent px-2 py-2'
                     }`}
                     style={{
@@ -65,27 +63,18 @@ export default function Navbar() {
                     }}
                 >
                     {/* Logo */}
-                    <motion.a 
+                    <a 
                         href="#" 
                         className="flex items-center group"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
                     >
-                        <motion.div 
-                            className="relative"
-                            whileHover={{ rotate: [0, -5, 5, 0] }}
-                            transition={{ duration: 0.5 }}
-                        >
+                        <div className="relative">
                             <img 
                                 src={logoImage} 
                                 alt="Equator" 
-                                className="h-14 w-14 rounded-2xl object-cover shadow-lg ring-2 ring-accent-primary/20 group-hover:ring-accent-primary/40 group-hover:shadow-xl group-hover:shadow-accent-primary/10 transition-all"
+                                className="h-14 w-14 rounded-2xl object-cover shadow-lg ring-2 ring-accent-primary/20 group-hover:ring-accent-primary/40 transition-all"
                             />
-                            <motion.div 
-                                className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-accent-primary to-purple opacity-0 group-hover:opacity-20 blur-md transition-opacity"
-                            />
-                        </motion.div>
-                    </motion.a>
+                        </div>
+                    </a>
 
                     {/* Desktop Navigation */}
                     <div className="hidden lg:flex items-center gap-1">
@@ -95,10 +84,9 @@ export default function Navbar() {
                                 className="relative"
                                 onMouseEnter={() => item.hasDropdown && setActiveDropdown(item.label)}
                             >
-                                <motion.a
+                                <a
                                     href={item.href || '#'}
                                     className="relative flex items-center gap-1.5 px-4 py-2.5 text-secondary hover:text-primary transition-colors text-[15px] font-medium group"
-                                    whileHover={{ y: -1 }}
                                 >
                                     {item.label}
                                     {item.hasDropdown && (
@@ -109,44 +97,41 @@ export default function Navbar() {
                                             <ChevronDown size={14} />
                                         </motion.div>
                                     )}
-                                    {/* Hover underline */}
-                                    <motion.span 
-                                        className="absolute bottom-1 left-4 right-4 h-0.5 bg-gradient-to-r from-accent-primary to-purple rounded-full origin-left"
-                                        initial={{ scaleX: 0 }}
-                                        whileHover={{ scaleX: 1 }}
-                                        transition={{ duration: 0.3 }}
-                                    />
-                                </motion.a>
+                                </a>
                                 
                                 {/* Dropdown Menu - Enhanced */}
                                 <AnimatePresence>
                                     {item.hasDropdown && activeDropdown === item.label && (
                                         <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                            initial={{ opacity: 0, y: 15, scale: 0.95 }}
                                             animate={{ opacity: 1, y: 0, scale: 1 }}
                                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                                             className="absolute top-full left-0 pt-3"
                                         >
-                                            <div className="bg-surface/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl shadow-black/10 py-3 min-w-[220px] overflow-hidden">
+                                            <motion.div 
+                                                className="bg-surface/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl shadow-black/10 py-3 min-w-[220px] overflow-hidden"
+                                                layoutId={`dropdown-${item.label}`}
+                                            >
                                                 {/* Gradient accent line */}
-                                                <div className="absolute top-0 left-4 right-4 h-0.5 bg-gradient-to-r from-accent-primary via-purple to-teal rounded-full" />
+                                                <motion.div 
+                                                    className="absolute top-0 left-4 right-4 h-0.5 bg-gradient-to-r from-accent-primary via-purple to-teal rounded-full"
+                                                    initial={{ scaleX: 0 }}
+                                                    animate={{ scaleX: 1 }}
+                                                    transition={{ delay: 0.1, duration: 0.3 }}
+                                                />
                                                 
                                                 {item.items.map((subItem, subIdx) => (
-                                                    <motion.a
+                                                    <a
                                                         key={subItem.label}
                                                         href={subItem.href}
-                                                        className="flex items-center gap-3 px-4 py-3 text-sm text-secondary hover:text-primary hover:bg-accent-primary/5 transition-all group"
-                                                        initial={{ opacity: 0, x: -10 }}
-                                                        animate={{ opacity: 1, x: 0 }}
-                                                        transition={{ delay: subIdx * 0.05 }}
+                                                        className="flex items-center gap-3 px-4 py-3 text-sm text-secondary hover:text-primary hover:bg-accent-primary/5 transition-all"
                                                     >
-                                                        <span className="text-lg">{subItem.icon}</span>
+                                                        <subItem.icon size={16} className="text-accent-primary" />
                                                         <span className="font-medium">{subItem.label}</span>
-                                                        <ArrowRight size={14} className="ml-auto opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-accent-primary" />
-                                                    </motion.a>
+                                                    </a>
                                                 ))}
-                                            </div>
+                                            </motion.div>
                                         </motion.div>
                                     )}
                                 </AnimatePresence>
@@ -156,67 +141,30 @@ export default function Navbar() {
 
                     {/* Right Side */}
                     <div className="flex items-center gap-2">
-                        {/* Theme Toggle - Enhanced */}
-                        <motion.button
-                            onClick={toggleTheme}
-                            className="relative p-2.5 rounded-xl text-secondary hover:text-primary transition-all overflow-hidden group"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            aria-label="Toggle theme"
-                        >
-                            <motion.div
-                                className="absolute inset-0 bg-gradient-to-br from-accent-primary/10 to-purple/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"
-                            />
-                            <motion.div
-                                key={isDark ? 'dark' : 'light'}
-                                initial={{ rotate: -90, opacity: 0 }}
-                                animate={{ rotate: 0, opacity: 1 }}
-                                exit={{ rotate: 90, opacity: 0 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                {isDark ? <Sun size={18} /> : <Moon size={18} />}
-                            </motion.div>
-                        </motion.button>
-
-                        {/* Log in - Enhanced */}
-                        <motion.a
-                            href="#"
+                        {/* Log in */}
+                        <a
+                            href="#demo"
                             className="hidden md:block px-4 py-2.5 text-[15px] font-medium text-secondary hover:text-primary transition-colors"
-                            whileHover={{ y: -1 }}
                         >
-                            Log in
-                        </motion.a>
+                            Book Demo
+                        </a>
 
-                        {/* Get a demo - Primary CTA Enhanced */}
-                        <motion.a
-                            href="#"
-                            className="hidden md:flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-accent-primary to-purple text-white rounded-xl text-[15px] font-semibold shadow-lg shadow-accent-primary/25 hover:shadow-xl hover:shadow-accent-primary/30 transition-all group"
-                            whileHover={{ scale: 1.02, y: -1 }}
-                            whileTap={{ scale: 0.98 }}
+                        {/* Get Started - Primary CTA */}
+                        <a
+                            href="#pricing"
+                            className="hidden md:flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-accent-primary to-purple text-white rounded-xl text-[15px] font-semibold shadow-lg shadow-accent-primary/25 hover:shadow-xl hover:shadow-accent-primary/30 transition-all"
                         >
-                            <Sparkles size={16} className="group-hover:rotate-12 transition-transform" />
-                            Start free trial
-                        </motion.a>
+                            <Sparkles size={16} />
+                            Get Started Free
+                        </a>
 
-                        {/* Mobile Menu Toggle - Enhanced */}
-                        <motion.button
+                        {/* Mobile Menu Toggle */}
+                        <button
                             className="lg:hidden p-2.5 rounded-xl text-primary bg-surface/80 border border-border/50"
                             onClick={() => setIsOpen(!isOpen)}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
                         >
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={isOpen ? 'close' : 'menu'}
-                                    initial={{ rotate: -90, opacity: 0 }}
-                                    animate={{ rotate: 0, opacity: 1 }}
-                                    exit={{ rotate: 90, opacity: 0 }}
-                                    transition={{ duration: 0.2 }}
-                                >
-                                    {isOpen ? <X size={22} /> : <Menu size={22} />}
-                                </motion.div>
-                            </AnimatePresence>
-                        </motion.button>
+                            {isOpen ? <X size={22} /> : <Menu size={22} />}
+                        </button>
                     </div>
                 </div>
             </div>
@@ -257,7 +205,7 @@ export default function Navbar() {
                                                         className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted hover:text-primary hover:bg-accent-primary/5 rounded-lg transition-all"
                                                         onClick={() => setIsOpen(false)}
                                                     >
-                                                        <span>{subItem.icon}</span>
+                                                        <subItem.icon size={16} className="text-accent-primary" />
                                                         {subItem.label}
                                                     </a>
                                                 ))}

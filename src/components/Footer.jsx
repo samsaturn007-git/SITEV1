@@ -11,32 +11,26 @@ export default function Footer() {
       { label: 'Features', href: '#features' },
       { label: 'How It Works', href: '#how-it-works' },
       { label: 'Pricing', href: '#pricing' },
-      { label: 'Integrations', href: '#' }
+      { label: 'Get Started', href: '#demo' }
     ],
     Company: [
-      { label: 'About Us', href: '#' },
-      { label: 'Blog', href: '#' },
-      { label: 'Careers', href: '#' },
-      { label: 'Press', href: '#' }
+      { label: 'Contact', href: 'mailto:hello@equator.ai' }
     ],
     Resources: [
-      { label: 'Help Center', href: '#' },
-      { label: 'Documentation', href: '#' },
-      { label: 'Case Studies', href: '#' },
-      { label: 'API', href: '#' }
+      { label: 'FAQ', href: '#faq' },
+      { label: 'For Creators', href: '#demo' },
+      { label: 'For Businesses', href: '#demo' }
     ],
     Legal: [
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms of Service', href: '#' },
-      { label: 'Cookie Policy', href: '#' },
-      { label: 'Security', href: '#' }
+      { label: 'Privacy Policy', href: 'mailto:hello@equator.ai?subject=Privacy%20Policy%20Request' },
+      { label: 'Terms of Service', href: 'mailto:hello@equator.ai?subject=Terms%20of%20Service%20Request' }
     ]
   };
 
   const socialLinks = [
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Instagram, href: '#', label: 'Instagram' }
+    { icon: Twitter, href: 'https://twitter.com/equatorai', label: 'Twitter' },
+    { icon: Linkedin, href: 'https://linkedin.com/company/equatorai', label: 'LinkedIn' },
+    { icon: Instagram, href: 'https://instagram.com/equatorai', label: 'Instagram' }
   ];
 
   return (
@@ -76,22 +70,32 @@ export default function Footer() {
           </div>
 
           {/* Link Columns */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
+          {Object.entries(footerLinks).map(([category, links], catIdx) => (
+            <motion.div 
+              key={category}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: catIdx * 0.1 }}
+            >
               <h4 className="font-semibold text-sm text-primary mb-4">{category}</h4>
               <ul className="space-y-3">
                 {links.map((link, idx) => (
-                  <li key={idx}>
+                  <motion.li 
+                    key={idx}
+                    whileHover={{ x: 3 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  >
                     <a
                       href={link.href}
-                      className="text-secondary text-sm hover:text-primary transition-colors"
+                      className="text-secondary text-sm hover:text-accent-primary transition-colors inline-block"
                     >
                       {link.label}
                     </a>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -108,9 +112,8 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex items-center gap-6 text-sm text-muted">
-            <a href="#" className="hover:text-primary transition-colors">Privacy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms</a>
-            <a href="#" className="hover:text-primary transition-colors">Cookies</a>
+            <a href="mailto:hello@equator.ai?subject=Privacy%20Policy" className="hover:text-primary transition-colors">Privacy</a>
+            <a href="mailto:hello@equator.ai?subject=Terms%20of%20Service" className="hover:text-primary transition-colors">Terms</a>
           </div>
         </div>
       </div>

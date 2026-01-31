@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, Sparkles, Users, MessageSquare, TrendingUp } from 'lucide-react';
+import { Upload, Sparkles, Users, MessageSquare, TrendingUp, Camera, FileText, Clock } from 'lucide-react';
 
 export default function InteractiveDemo() {
   const [activeStep, setActiveStep] = useState(0);
@@ -39,8 +39,8 @@ export default function InteractiveDemo() {
   ];
 
   return (
-    <section className="relative py-20 px-6">
-      <div className="max-w-7xl mx-auto">
+    <section className="section relative">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -85,17 +85,17 @@ export default function InteractiveDemo() {
                   whileHover={{ x: 10 }}
                   className={`w-full text-left p-4 rounded-xl transition-all flex items-start gap-4 ${
                     isActive 
-                      ? 'glass-panel border-accent-primary/50 bg-accent-primary/10' 
+                      ? 'liquid-glass liquid-glass-glow-pink' 
                       : 'hover:bg-white/5 border border-transparent'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                    isActive ? 'bg-accent-primary text-black' : 'bg-white/10'
+                    isActive ? 'bg-gradient-to-r from-accent-primary to-purple text-white' : 'bg-white/10'
                   }`}>
                     <Icon size={20} />
                   </div>
                   <div>
-                    <h3 className={`font-semibold mb-1 ${isActive ? 'text-white' : 'text-secondary'}`}>
+                    <h3 className={`font-semibold mb-1 ${isActive ? 'text-primary' : 'text-secondary'}`}>
                       {step.title}
                     </h3>
                     {isActive && (
@@ -225,7 +225,7 @@ export default function InteractiveDemo() {
                 {activeStep === 3 && (
                   <div className="text-left space-y-4 w-full">
                     <div className="bg-white/5 p-4 rounded-lg">
-                      <h4 className="font-semibold text-sm mb-2">📸 Shot List</h4>
+                      <h4 className="font-semibold text-sm mb-2 flex items-center gap-2"><Camera size={14} className="text-accent-primary" /> Shot List</h4>
                       <ul className="text-xs text-secondary space-y-1">
                         <li>• Full-length outfit shot (natural lighting)</li>
                         <li>• Close-up of fabric texture/embroidery</li>
@@ -233,11 +233,11 @@ export default function InteractiveDemo() {
                       </ul>
                     </div>
                     <div className="bg-white/5 p-4 rounded-lg">
-                      <h4 className="font-semibold text-sm mb-2">📝 Caption Template</h4>
+                      <h4 className="font-semibold text-sm mb-2 flex items-center gap-2"><FileText size={14} className="text-accent-primary" /> Caption Template</h4>
                       <p className="text-xs text-secondary">"When tradition meets modern comfort... [Product benefit] #FashionTrends #EthnicWear"</p>
                     </div>
                     <div className="bg-white/5 p-4 rounded-lg">
-                      <h4 className="font-semibold text-sm mb-2">⏰ Best Posting Time</h4>
+                      <h4 className="font-semibold text-sm mb-2 flex items-center gap-2"><Clock size={14} className="text-accent-primary" /> Best Posting Time</h4>
                       <p className="text-xs text-secondary">Wednesday 7:30 PM IST (Peak engagement predicted)</p>
                     </div>
                   </div>

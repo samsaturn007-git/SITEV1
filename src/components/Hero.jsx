@@ -5,15 +5,22 @@ import HeroWave from './ui/dynamic-wave-canvas-background';
 
 const fadeUp = {
     initial: { opacity: 0, y: 40 },
-    animate: { opacity: 1, y: 0 }
+    animate: { 
+        opacity: 1, 
+        y: 0,
+        transition: {
+            duration: 0.8,
+            ease: [0.16, 1, 0.3, 1]
+        }
+    }
 };
 
 const staggerContainer = {
     initial: {},
     animate: {
         transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.2
+            staggerChildren: 0.12,
+            delayChildren: 0.3
         }
     }
 };
@@ -71,23 +78,38 @@ export default function Hero() {
     const smoothVideoScale = useSpring(videoCardScale, { stiffness: 100, damping: 30 });
     const smoothVideoRotateX = useSpring(videoCardRotateX, { stiffness: 100, damping: 30 });
     
-    // Mouse parallax effect
+    // Mouse parallax effect - throttled for performance
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
-    const smoothMouseX = useSpring(mouseX, { stiffness: 50, damping: 20 });
-    const smoothMouseY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+    const smoothMouseX = useSpring(mouseX, { stiffness: 30, damping: 20 });
+    const smoothMouseY = useSpring(mouseY, { stiffness: 30, damping: 20 });
 
     useEffect(() => {
+        let rafId = null;
+        let lastX = 0;
+        let lastY = 0;
+        
         const handleMouseMove = (e) => {
-            const { clientX, clientY } = e;
-            const { innerWidth, innerHeight } = window;
-            mouseX.set((clientX - innerWidth / 2) / 30);
-            mouseY.set((clientY - innerHeight / 2) / 30);
-            setMousePosition({ x: clientX, y: clientY });
+            lastX = e.clientX;
+            lastY = e.clientY;
+            
+            // Use RAF to throttle updates
+            if (!rafId) {
+                rafId = requestAnimationFrame(() => {
+                    const { innerWidth, innerHeight } = window;
+                    mouseX.set((lastX - innerWidth / 2) / 40);
+                    mouseY.set((lastY - innerHeight / 2) / 40);
+                    setMousePosition({ x: lastX, y: lastY });
+                    rafId = null;
+                });
+            }
         };
 
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
+        window.addEventListener('mousemove', handleMouseMove, { passive: true });
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove);
+            if (rafId) cancelAnimationFrame(rafId);
+        };
     }, []);
 
     // Trigger video autoplay when scroll reaches video card
@@ -108,15 +130,6 @@ export default function Hero() {
                 
                 {/* Overlay for better text readability */}
                 <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
-                
-                {/* Mouse Follower Gradient */}
-                <motion.div
-                    className="mouse-gradient hidden md:block"
-                    style={{
-                        left: mousePosition.x,
-                        top: mousePosition.y,
-                    }}
-                />
                 
                 {/* Multi-color Glow Effects with Parallax */}
                 <motion.div 
@@ -143,28 +156,25 @@ export default function Hero() {
                     {/* Announcement Badge */}
                     <motion.div
                         variants={fadeUp}
-                        className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-surface/90 backdrop-blur-md border border-border/50 shadow-lg shadow-accent-primary/5 mb-10"
+                        whileHover={{ scale: 1.02 }}
+                        className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-border/40 shadow-sm mb-10 cursor-default"
                     >
-                        <motion.span 
-                            className="flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-accent-primary to-purple text-white"
-                            animate={{ rotate: [0, 10, -10, 0] }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                        >
-                            <Zap size={12} />
-                        </motion.span>
+                        <span className="flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-accent-primary to-purple text-white">
+                            <Zap size={10} />
+                        </span>
                         <span className="text-sm font-medium text-primary font-heading">
-                            AI-powered creator matching is here
+                            Now Available — Early Access Open
                         </span>
                         <ArrowRight size={14} className="text-accent-primary" />
                     </motion.div>
 
-                    {/* Main Headline - Enhanced Typography */}
+                    {/* Main Headline - Clean Typography */}
                     <motion.h1
                         variants={fadeUp}
                         className="hero-title text-5xl md:text-6xl lg:text-8xl font-bold mb-8"
                     >
                         <span className="text-primary block mb-2">
-                            <AnimatedText text="The AI platform" delay={0.3} />
+                            The AI platform
                         </span>
                         <span className="block">
                             <span className="text-primary">for </span>
@@ -188,18 +198,20 @@ export default function Hero() {
                         variants={fadeUp}
                         className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
                     >
-                        <motion.button
+                        <motion.a
+                            href="#demo"
                             whileHover={{ scale: 1.05, y: -3 }}
                             whileTap={{ scale: 0.98 }}
                             className="group relative px-10 py-5 bg-cta text-white rounded-2xl font-semibold text-lg shadow-2xl shadow-cta/30 hover:shadow-3xl transition-all flex items-center gap-3 overflow-hidden"
                         >
-                            <span className="relative z-10">Start free trial</span>
+                            <span className="relative z-10">Get Started Free</span>
                             <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1.5 transition-transform" />
                             <motion.div
                                 className="absolute inset-0 bg-gradient-to-r from-accent-primary to-purple opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                             />
-                        </motion.button>
-                        <motion.button
+                        </motion.a>
+                        <motion.a
+                            href="#demo"
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
                             className="group px-10 py-5 bg-surface/90 backdrop-blur-md text-primary rounded-2xl font-semibold text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center gap-3"
@@ -212,16 +224,16 @@ export default function Hero() {
                                     transition={{ duration: 2, repeat: Infinity }}
                                 />
                             </div>
-                            Watch demo
-                        </motion.button>
+                            See How It Works
+                        </motion.a>
                     </motion.div>
 
-                    {/* Trust Indicators - Enhanced */}
+                    {/* Trust Indicators - Launch Day */}
                     <motion.div
                         variants={fadeUp}
                         className="flex flex-col items-center gap-8"
                     >
-                        {/* Avatars + Count */}
+                        {/* Launch Badge */}
                         <div className="flex items-center gap-5">
                             <div className="flex -space-x-3">
                                 {['bg-gradient-to-br from-accent-primary to-pink-400', 'bg-gradient-to-br from-purple to-violet-400', 'bg-gradient-to-br from-teal to-cyan-400', 'bg-gradient-to-br from-orange to-amber-400', 'bg-gradient-to-br from-accent-secondary to-rose-400'].map((gradient, i) => (
@@ -237,34 +249,40 @@ export default function Hero() {
                                 ))}
                             </div>
                             <div className="text-left">
-                                <p className="text-base font-bold text-primary font-heading">500+ brands</p>
-                                <p className="text-sm text-muted">growing with Equator</p>
+                                <p className="text-base font-bold text-primary font-heading">Be an early adopter</p>
+                                <p className="text-sm text-muted">First month free</p>
                             </div>
                         </div>
                         
-                        {/* Stats Row */}
+                        {/* Value Props Row */}
                         <div className="flex flex-wrap justify-center gap-6 md:gap-10">
                             {[
-                                { icon: TrendingUp, color: 'text-teal', label: '₹12 Cr+ in sales generated' },
-                                { icon: Users, color: 'text-purple', label: '10,000+ creators onboarded' },
-                                { icon: Sparkles, color: 'text-accent-primary', label: '340% avg ROI' }
+                                { icon: TrendingUp, color: 'text-teal', label: '80% cost savings vs agencies' },
+                                { icon: Users, color: 'text-purple', label: '2,000+ creators ready' },
+                                { icon: Sparkles, color: 'text-accent-primary', label: 'AI-powered matching' }
                             ].map((stat, idx) => (
                                 <motion.div
                                     key={idx}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 1.2 + idx * 0.15 }}
-                                    className="flex items-center gap-2.5 text-sm text-secondary"
+                                    transition={{ delay: 1.2 + idx * 0.15, type: "spring", stiffness: 100, damping: 20 }}
+                                    whileHover={{ scale: 1.05, y: -2 }}
+                                    className="flex items-center gap-2.5 text-sm text-secondary cursor-default group"
                                 >
-                                    <stat.icon size={18} className={stat.color} />
-                                    <span className="font-medium">{stat.label}</span>
+                                    <motion.div
+                                        whileHover={{ rotate: [0, -10, 10, 0] }}
+                                        transition={{ duration: 0.4 }}
+                                    >
+                                        <stat.icon size={18} className={`${stat.color} group-hover:scale-110 transition-transform`} />
+                                    </motion.div>
+                                    <span className="font-medium group-hover:text-primary transition-colors">{stat.label}</span>
                                 </motion.div>
                             ))}
                         </div>
                     </motion.div>
                 </motion.div>
 
-                {/* Scroll-Triggered Video Preview Card - Amplemarket Style Auto-Popup */}
+                {/* Scroll-Triggered Video Preview Card - Liquid Glass Style */}
                 <motion.div
                     ref={videoCardRef}
                     style={{ 
@@ -277,7 +295,7 @@ export default function Hero() {
                     className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl px-6 z-20"
                 >
                     <motion.div
-                        className="relative video-card video-card-glow group"
+                        className="relative liquid-glass liquid-glass-glow-pink p-2 group"
                         whileHover={{ scale: 1.02, y: -5 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     >
@@ -296,25 +314,19 @@ export default function Hero() {
                                         /* Video Placeholder before scroll triggers autoplay */
                                         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface via-surface/95 to-purple/10">
                                             <div className="text-center">
-                                                <motion.div
-                                                    animate={{ scale: [1, 1.1, 1] }}
-                                                    transition={{ duration: 2, repeat: Infinity }}
-                                                    className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center mx-auto mb-4"
-                                                >
+                                                <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 animate-pulse">
                                                     <Play size={32} className="text-accent-primary ml-1" />
-                                                </motion.div>
+                                                </div>
                                                 <p className="text-secondary text-sm">Scroll to play</p>
                                             </div>
-                                            {/* Animated Background */}
-                                            <motion.div
-                                                className="absolute w-96 h-96 -top-48 -left-48 bg-accent-primary/20 rounded-full blur-3xl"
-                                                animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
-                                                transition={{ duration: 6, repeat: Infinity }}
+                                            {/* Animated Background - CSS for performance */}
+                                            <div
+                                                className="absolute w-96 h-96 -top-48 -left-48 bg-accent-primary/20 rounded-full blur-3xl animate-[drift_10s_ease-in-out_infinite]"
+                                                style={{ willChange: 'transform' }}
                                             />
-                                            <motion.div
-                                                className="absolute w-96 h-96 -bottom-48 -right-48 bg-purple/20 rounded-full blur-3xl"
-                                                animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
-                                                transition={{ duration: 8, repeat: Infinity }}
+                                            <div
+                                                className="absolute w-96 h-96 -bottom-48 -right-48 bg-purple/20 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite_reverse]"
+                                                style={{ willChange: 'transform' }}
                                             />
                                         </div>
                                     )}
@@ -327,7 +339,7 @@ export default function Hero() {
                                     transition={{ delay: 1 }}
                                     className="absolute -left-4 top-1/4 hidden lg:block z-30"
                                 >
-                                    <div className="bg-surface/95 backdrop-blur-xl rounded-xl p-3 shadow-xl border border-border/50">
+                                    <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
                                         <div className="flex items-center gap-2">
                                             <div className="w-2 h-2 rounded-full bg-teal animate-pulse" />
                                             <span className="text-xs font-medium text-primary">Watch Demo</span>
@@ -341,7 +353,7 @@ export default function Hero() {
                                     transition={{ delay: 1.2 }}
                                     className="absolute -right-4 top-1/3 hidden lg:block z-30"
                                 >
-                                    <div className="bg-surface/95 backdrop-blur-xl rounded-xl p-3 shadow-xl border border-border/50">
+                                    <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
                                         <div className="flex items-center gap-2">
                                             <Sparkles size={14} className="text-accent-primary" />
                                             <span className="text-xs font-medium text-primary">AI Powered</span>

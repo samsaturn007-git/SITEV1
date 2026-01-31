@@ -7,16 +7,16 @@ const Card = ({ title, desc, icon: Icon, className, delay }) => (
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ delay }}
-        className={`brutalist-card p-6 flex flex-col justify-between ${className}`}
+        className={`liquid-glass-card p-6 flex flex-col justify-between ${className}`}
     >
         <div className="flex justify-between items-start mb-4">
-            <div className="bg-white/10 p-2 rounded-lg text-accent-cyan">
+            <div className="bg-gradient-to-br from-accent-primary/20 to-purple/20 p-2 rounded-lg text-accent-primary">
                 <Icon size={24} />
             </div>
             <div className="text-secondary font-mono text-xs">0{delay * 10}</div>
         </div>
         <div>
-            <h3 className="text-xl font-bold mb-2 text-white font-sans">{title}</h3>
+            <h3 className="text-xl font-bold mb-2 text-primary font-sans">{title}</h3>
             <p className="text-secondary text-sm leading-relaxed">{desc}</p>
         </div>
     </motion.div>

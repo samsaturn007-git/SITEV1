@@ -3,31 +3,20 @@ import { ArrowRight, Shield, Check, Zap, Sparkles } from 'lucide-react';
 
 export default function FinalCTA() {
   return (
-    <section className="section relative overflow-hidden bg-gradient-to-br from-accent-primary via-purple to-accent-dark">
-      {/* Animated Background Pattern */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div 
-          className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-white/10 rounded-full blur-3xl"
-          animate={{ 
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-            scale: [1, 1.1, 1]
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
+    <section id="demo" className="section relative overflow-hidden bg-gradient-to-br from-accent-primary via-purple to-accent-dark">
+      {/* Animated Background Pattern - CSS animations for performance */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div 
+          className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-white/10 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite]"
+          style={{ willChange: 'transform' }}
         />
-        <motion.div 
-          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl"
-          animate={{ 
-            x: [0, -40, 0],
-            y: [0, -20, 0],
-            scale: [1.1, 1, 1.1]
-          }}
-          transition={{ duration: 10, repeat: Infinity }}
+        <div 
+          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl animate-[drift_15s_ease-in-out_infinite_reverse]"
+          style={{ willChange: 'transform' }}
         />
-        <motion.div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple/20 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 6, repeat: Infinity }}
+        <div 
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple/20 rounded-full blur-3xl animate-[breathe_10s_ease-in-out_infinite]"
+          style={{ willChange: 'transform' }}
         />
       </div>
 
@@ -40,21 +29,10 @@ export default function FinalCTA() {
           className="text-center"
         >
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/20 backdrop-blur-md rounded-full text-sm text-white mb-8 border border-white/20"
-          >
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-            >
-              <Sparkles size={14} />
-            </motion.div>
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white mb-8 border border-white/20">
+            <Sparkles size={14} />
             <span className="font-medium">Start growing today</span>
-          </motion.div>
+          </div>
 
           <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight font-heading">
             Ready to <span className="hero-title-accent">transform</span>
@@ -62,35 +40,25 @@ export default function FinalCTA() {
             your fashion business?
           </h2>
           <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-12 font-light">
-            Join 500+ fashion brands using Equator to automate growth and connect with creators who drive real sales.
+            Be among the first to experience AI-powered fashion growth. Early adopters get their first month free.
           </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
-          >
-            <motion.a
-              href="#early-access"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-accent-primary rounded-full font-semibold text-lg shadow-xl shadow-black/20 hover:shadow-2xl transition-all"
-            >
-              Get started free
-              <ArrowRight size={18} />
-            </motion.a>
-            <motion.a
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <a
               href="#demo"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-accent-primary rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all"
+            >
+              Get Started Free
+              <ArrowRight size={18} />
+            </a>
+            <a
+              href="#demo"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-lg hover:bg-white/20 transition-all"
             >
-              Talk to sales
-            </motion.a>
-          </motion.div>
+              Book a Demo
+            </a>
+          </div>
 
           {/* Trust Elements */}
           <motion.div
@@ -106,7 +74,7 @@ export default function FinalCTA() {
             </div>
             <div className="flex items-center gap-2">
               <Check size={16} className="text-white" />
-              <span>14-day free trial</span>
+              <span>First month free</span>
             </div>
             <div className="flex items-center gap-2">
               <Check size={16} className="text-white" />
@@ -115,7 +83,7 @@ export default function FinalCTA() {
           </motion.div>
         </motion.div>
 
-        {/* Stats Row */}
+        {/* Value Props Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -123,19 +91,25 @@ export default function FinalCTA() {
           viewport={{ once: true }}
           className="mt-16 grid grid-cols-3 gap-4"
         >
-          {[
-            { number: "₹12 Cr+", label: "Revenue Generated" },
-            { number: "500+", label: "Fashion Brands" },
-            { number: "2,000+", label: "Active Creators" }
-          ].map((stat, idx) => (
-            <div
-              key={idx}
-              className="rounded-xl p-6 text-center bg-white/10 backdrop-blur-sm border border-white/20"
-            >
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.number}</div>
-              <div className="text-xs text-white/60">{stat.label}</div>
-            </div>
-          ))}
+          {[Zap, Shield, Sparkles].map((Icon, idx) => {
+            const stats = [
+              { number: "24/7", label: "AI Always On" },
+              { number: "80%", label: "Cost Savings" },
+              { number: "2,000+", label: "Creators Ready" }
+            ];
+            return (
+              <div
+                key={idx}
+                className="rounded-xl p-6 text-center bg-white/10 backdrop-blur-sm border border-white/20"
+              >
+                <div className="flex justify-center mb-2">
+                  <Icon size={20} className="text-white/80" />
+                </div>
+                <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stats[idx].number}</div>
+                <div className="text-xs text-white/60">{stats[idx].label}</div>
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

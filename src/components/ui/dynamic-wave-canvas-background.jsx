@@ -47,8 +47,18 @@ const HeroWave = () => {
     };
 
     let animationId;
+    let lastFrameTime = 0;
+    const targetFPS = 30;
+    const frameInterval = 1000 / targetFPS;
 
-    const render = () => {
+    const render = (currentTime) => {
+      // Throttle to 30fps for performance
+      if (currentTime - lastFrameTime < frameInterval) {
+        animationId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = currentTime;
+      
       const time = (Date.now() - startTime) * 0.001;
 
       for (let y = 0; y < height; y++) {
@@ -95,7 +105,7 @@ const HeroWave = () => {
       animationId = requestAnimationFrame(render);
     };
 
-    render();
+    animationId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
@@ -109,7 +119,11 @@ const HeroWave = () => {
     <canvas 
       ref={canvasRef} 
       className="absolute inset-0 w-full h-full opacity-60"
-      style={{ mixBlendMode: 'multiply' }}
+      style={{ 
+        mixBlendMode: 'multiply',
+        willChange: 'contents',
+        contain: 'strict'
+      }}
     />
   );
 };

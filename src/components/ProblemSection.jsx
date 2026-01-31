@@ -19,7 +19,7 @@ export default function ProblemSection() {
     },
     {
       icon: DollarSign,
-      number: "₹25K-₹75K",
+      number: "₹25,000-₹75,000",
       unit: "/month",
       label: "Agency retainers you can't afford for unclear ROI",
       color: "bg-yellow-50 dark:bg-yellow-950/30 border-yellow-200 dark:border-yellow-900"
@@ -37,12 +37,9 @@ export default function ProblemSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <motion.span 
-            className="badge mb-6"
-            whileHover={{ scale: 1.05 }}
-          >
+          <span className="badge mb-6">
             The Problem
-          </motion.span>
+          </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
             Fashion SMBs <span className="hero-title-accent gradient-text-animated">Deserve Better</span>
           </h2>
@@ -62,7 +59,7 @@ export default function ProblemSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 viewport={{ once: true }}
-                className={`rounded-2xl p-8 border ${point.color} transition-all hover:scale-[1.02]`}
+                className="liquid-glass-card p-8 transition-all hover:scale-[1.02]"
               >
                 <div className="w-12 h-12 rounded-xl bg-white dark:bg-surface border border-border flex items-center justify-center mb-6">
                   <Icon size={24} className="text-red-500" />
@@ -88,7 +85,7 @@ export default function ProblemSection() {
           className="grid md:grid-cols-2 gap-8"
         >
           {/* Before */}
-          <div className="rounded-2xl p-8 bg-surface border border-border">
+          <div className="liquid-glass-card p-8">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
                 <X size={16} className="text-red-500" />
@@ -101,7 +98,7 @@ export default function ProblemSection() {
                 "Sending repetitive cold DMs to creators (50% ignore rate)",
                 "Missing 60% of customer messages across WhatsApp & Instagram",
                 "No idea which creator drove which sales",
-                "Paying ₹50K-₹75K monthly to agencies"
+                "Paying ₹50,000-₹75,000 monthly to agencies"
               ].map((item, idx) => (
                 <motion.li
                   key={idx}
@@ -119,7 +116,7 @@ export default function ProblemSection() {
           </div>
 
           {/* After */}
-          <div className="rounded-2xl p-8 bg-accent-soft border border-accent-primary/20">
+          <div className="liquid-glass liquid-glass-glow-pink p-8">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-accent-primary/20 flex items-center justify-center">
                 <Check size={16} className="text-accent-primary" />
@@ -132,7 +129,7 @@ export default function ProblemSection() {
                 "Personalized briefs generated with performance predictions",
                 "24/7 AI handles all customer conversations automatically",
                 "Real-time dashboard showing exact ROI per creator",
-                "₹5K/month + commission (80% savings)"
+                "₹5,000/month + commission (80% savings)"
               ].map((item, idx) => (
                 <motion.li
                   key={idx}

@@ -32,16 +32,16 @@ export default function TwoSidedValueProps() {
       icon: Zap
     },
     {
-      title: "Keep Growing",
-      description: "AI improves monthly. Month 6 results >> Month 1. Compounding growth.",
+      title: "First Month Free",
+      description: "Try everything risk-free. No credit card required to start.",
       icon: TrendingUp
     }
   ];
 
   const creatorValue = [
     {
-      title: "Consistent Monthly Earnings",
-      description: "₹15K-₹40K monthly. No more feast/famine cycles from algorithm changes.",
+      title: "Earn From Your Content",
+      description: "Get paid for creating content you're already making. Real commissions on sales.",
       icon: Banknote
     },
     {
@@ -51,17 +51,17 @@ export default function TwoSidedValueProps() {
     },
     {
       title: "Perfect Brief. Every Time.",
-      description: "Detailed content direction based on what actually converts. Feel confident.",
+      description: "Detailed content direction so you know exactly what to create. No guesswork.",
       icon: FileText
     },
     {
       title: "Transparent Payments",
-      description: "60-70% commission. See exactly what you earned. Automatic on 5th of month.",
+      description: "Earn 8-12% of every sale you drive. See exactly what you earned. Automatic monthly payments.",
       icon: CheckCircle
     },
     {
       title: "Learn What Converts",
-      description: "Real data on what content resonates. Grow your personal brand stronger.",
+      description: "Get real data on what content performs. Grow your personal brand stronger.",
       icon: Target
     },
     {
@@ -82,14 +82,11 @@ export default function TwoSidedValueProps() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <motion.span 
-            className="badge mb-6"
-            whileHover={{ scale: 1.05 }}
-          >
+          <span className="badge mb-6">
             Built for Both Sides
-          </motion.span>
+          </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
-            Built to power <span className="hero-title-accent gradient-text-animated">revenue heroes</span> like you
+            Built to power <span className="hero-title-accent gradient-text-animated">growth-focused</span> businesses
           </h2>
           <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
             Equator creates real value for both businesses and creators. That's how networks grow.
@@ -144,7 +141,7 @@ export default function TwoSidedValueProps() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: idx * 0.05 }}
-                    className="p-6 rounded-2xl bg-surface border border-border hover:border-accent-primary/30 hover:shadow-lg transition-all group"
+                    className="liquid-glass-card p-6 group"
                   >
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${
                       activeTab === 'business' 
@@ -173,8 +170,8 @@ export default function TwoSidedValueProps() {
               transition={{ delay: 0.3 }}
               className="text-center mt-10"
             >
-              <a href="#" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
-                Explore {activeTab === 'business' ? 'Seller' : 'Creator'} solutions
+              <a href="#demo" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
+                Get started as {activeTab === 'business' ? 'a Seller' : 'a Creator'}
                 <ArrowRight size={16} />
               </a>
             </motion.div>

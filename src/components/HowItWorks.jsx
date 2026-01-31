@@ -44,17 +44,14 @@ export default function HowItWorks() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <motion.span 
-            className="badge mb-6"
-            whileHover={{ scale: 1.05 }}
-          >
+          <span className="badge mb-6">
             How It Works
-          </motion.span>
+          </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-heading">
             Meet Your <span className="hero-title-accent gradient-text-animated">AI Growth Team</span>
           </h2>
           <p className="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
-            Four simple steps to transform your fashion business from DIY chaos to AI-powered growth.
+            Four simple steps to transform your fashion business from manual processes to AI-powered growth.
           </p>
         </motion.div>
 
@@ -71,15 +68,15 @@ export default function HowItWorks() {
                 viewport={{ once: true }}
                 className="relative group"
               >
-                <div className="bg-background rounded-2xl p-6 border border-border hover:border-accent-primary/30 hover:shadow-lg transition-all h-full">
+                <div className="liquid-glass-card p-6 h-full group-hover:border-accent-primary/20 transition-colors">
                   {/* Step number */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-4xl font-bold text-border">{step.number}</span>
+                  <div className="mb-4">
+                    <span className="text-3xl font-bold text-border/60">{step.number}</span>
                   </div>
                   
                   {/* Icon */}
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-4`}>
-                    <Icon size={24} className="text-white" />
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${step.color} flex items-center justify-center mb-4`}>
+                    <Icon size={20} className="text-white" />
                   </div>
                   
                   {/* Content */}
@@ -90,7 +87,7 @@ export default function HowItWorks() {
                 {/* Arrow connector (except last) */}
                 {idx < steps.length - 1 && (
                   <div className="hidden lg:flex absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
-                    <ArrowRight size={20} className="text-border" />
+                    <ArrowRight size={18} className="text-border" />
                   </div>
                 )}
               </motion.div>
@@ -106,8 +103,8 @@ export default function HowItWorks() {
           viewport={{ once: true }}
           className="text-center mt-12"
         >
-          <a href="#" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
-            See detailed walkthrough
+          <a href="#demo" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
+            Get started today
             <ArrowRight size={16} />
           </a>
         </motion.div>
