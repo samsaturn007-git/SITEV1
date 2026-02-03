@@ -86,10 +86,10 @@ export default function TwoSidedValueProps() {
             Built for Both Sides
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
-            Built to power <span className="hero-title-accent gradient-text-animated">growth-focused</span> businesses
+            Revolutionizing <span className="hero-title-accent gradient-text-animated">business marketing</span> at scale
           </h2>
           <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
-            Equator creates real value for both businesses and creators. That's how networks grow.
+            Empowering brands and businesses to grow through AI-powered creator partnerships.
           </p>
         </motion.div>
 

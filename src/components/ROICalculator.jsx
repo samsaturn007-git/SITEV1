@@ -65,6 +65,11 @@ export default function ROICalculator() {
                                     value={monthlyRevenue}
                                     onChange={(e) => setMonthlyRevenue(Number(e.target.value))}
                                     className="w-full h-2 bg-border rounded-full appearance-none cursor-pointer slider-pink"
+                                    aria-label="Monthly revenue slider"
+                                    aria-valuemin="100000"
+                                    aria-valuemax="5000000"
+                                    aria-valuenow={monthlyRevenue}
+                                    aria-valuetext={formatCurrency(monthlyRevenue)}
                                 />
                                 <div className="flex justify-between text-xs text-muted">
                                     <span>₹1L</span>
@@ -108,7 +113,7 @@ export default function ROICalculator() {
 
                                 <motion.a
                                     href="#demo"
-                                    className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors text-sm"
+                                    className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors text-sm"
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                 >

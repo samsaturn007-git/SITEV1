@@ -28,27 +28,27 @@ const FEATURES = [
         id: 'assistant',
         badge: "24/7 AI Assistant",
         title: "Never Miss a Customer Again",
-        description: "AI handles WhatsApp and Instagram inquiries instantly—answering questions about size, price, delivery, and COD.",
+        description: "AI handles WhatsApp and Instagram inquiries instantly—answering questions about products, pricing, availability, and delivery.",
         bullets: [
             "Responds in seconds",
             "Hindi-English code-mixing",
             "Context-aware replies"
         ],
         icon: MessageSquare,
-        color: "from-purple to-teal"
+        color: "from-purple to-accent-secondary"
     },
     {
         id: 'briefs',
         badge: "Smart Briefs",
         title: "AI-Generated Content Direction",
-        description: "Get specific content directions like '3 ways to style office kurtis under ₹1,200' based on trending data.",
+        description: "Get specific content directions tailored to your products and audience—from product showcases to customer testimonials.",
         bullets: [
             "Data-driven recommendations",
             "Brand-consistent messaging",
             "Clear creator direction"
         ],
         icon: Zap,
-        color: "from-teal to-green"
+        color: "from-accent-secondary to-accent-primary"
     },
     {
         id: 'analytics',
@@ -61,7 +61,7 @@ const FEATURES = [
             "Continuous optimization"
         ],
         icon: BarChart3,
-        color: "from-green to-accent-primary"
+        color: "from-accent-primary to-purple"
     }
 ];
 
@@ -92,7 +92,7 @@ const MatchingPreview = ({ isActive }) => {
                 <div className="flex-1">
                     <div className="text-xs text-muted mb-1">Analyzing your brand...</div>
                     <div className="h-1.5 bg-border rounded-full overflow-hidden">
-                        <motion.div 
+                        <motion.div
                             className="h-full bg-gradient-to-r from-accent-primary to-purple rounded-full"
                             initial={{ width: 0 }}
                             animate={{ width: `${matchProgress}%` }}
@@ -108,7 +108,7 @@ const MatchingPreview = ({ isActive }) => {
                     <motion.div
                         key={idx}
                         initial={{ opacity: 0, x: -20 }}
-                        animate={{ 
+                        animate={{
                             opacity: matchProgress > (idx + 1) * 30 ? 1 : 0.3,
                             x: matchProgress > (idx + 1) * 30 ? 0 : -20
                         }}
@@ -144,8 +144,8 @@ const MatchingPreview = ({ isActive }) => {
 const ChatPreview = ({ isActive }) => {
     const [messages, setMessages] = useState([]);
     const conversation = [
-        { type: 'customer', text: "Hi, is this kurta available in M size?" },
-        { type: 'ai', text: "Yes! The Indigo Block Print Kurta is available in M. ₹1,299 with free delivery. Want me to share more details?" },
+        { type: 'customer', text: "Hi, is this product available for delivery?" },
+        { type: 'ai', text: "Yes! We deliver across the city. Free delivery on orders above ₹500. What area are you in?" },
         { type: 'customer', text: "What about COD?" },
         { type: 'ai', text: "COD available! ₹49 extra. I can place the order now - just confirm your address." }
     ];
@@ -165,14 +165,14 @@ const ChatPreview = ({ isActive }) => {
         <div className="space-y-3">
             {/* Chat header */}
             <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-border">
-                <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-accent-primary flex items-center justify-center">
                     <MessageSquare size={14} className="text-white" />
                 </div>
                 <div className="flex-1">
                     <div className="text-sm font-medium text-primary">Equator AI</div>
                     <div className="flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                        <span className="text-xs text-green-400">Always online</span>
+                        <div className="w-2 h-2 rounded-full bg-accent-secondary animate-pulse" />
+                        <span className="text-xs text-accent-secondary">Always online</span>
                     </div>
                 </div>
             </div>
@@ -187,18 +187,17 @@ const ChatPreview = ({ isActive }) => {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             className={`flex ${msg.type === 'ai' ? 'justify-start' : 'justify-end'}`}
                         >
-                            <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${
-                                msg.type === 'ai' 
-                                    ? 'bg-gradient-to-r from-accent-primary/20 to-purple/20 text-primary rounded-bl-none' 
-                                    : 'bg-white/10 text-secondary rounded-br-none'
-                            }`}>
+                            <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${msg.type === 'ai'
+                                ? 'bg-gradient-to-r from-accent-primary/20 to-purple/20 text-primary rounded-bl-none'
+                                : 'bg-white/10 text-secondary rounded-br-none'
+                                }`}>
                                 {msg.text}
                             </div>
                         </motion.div>
                     ))}
                 </AnimatePresence>
                 {messages.length < conversation.length && messages.length > 0 && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         className="flex justify-start"
@@ -218,7 +217,7 @@ const ChatPreview = ({ isActive }) => {
 // Interactive Brief Preview
 const BriefPreview = ({ isActive }) => {
     const [showBrief, setShowBrief] = useState(false);
-    
+
     useEffect(() => {
         if (isActive) {
             setShowBrief(false);
@@ -231,7 +230,7 @@ const BriefPreview = ({ isActive }) => {
             {/* Product input */}
             <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-border">
                 <ShoppingBag size={18} className="text-purple" />
-                <span className="text-sm text-secondary">Block Print Office Kurta - ₹1,299</span>
+                <span className="text-sm text-secondary">Artisan Coffee Blend - ₹899</span>
                 <Sparkles size={14} className="text-accent-primary ml-auto" />
             </div>
 
@@ -247,43 +246,43 @@ const BriefPreview = ({ isActive }) => {
                             <Zap size={14} className="text-accent-primary" />
                             <span className="text-xs font-semibold text-accent-primary">AI-Generated Brief</span>
                         </div>
-                        <h4 className="text-sm font-semibold text-primary mb-2">"3 Ways to Style This Kurta for Office"</h4>
+                        <h4 className="text-sm font-semibold text-primary mb-2">"Morning Routine with Premium Coffee"</h4>
                         <ul className="space-y-2 text-xs text-secondary">
-                            <motion.li 
+                            <motion.li
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.3 }}
                                 className="flex items-start gap-2"
                             >
-                                <Check size={12} className="text-green mt-0.5" />
-                                <span>Show morning-to-evening transition</span>
+                                <Check size={12} className="text-accent-primary mt-0.5" />
+                                <span>Show brewing process & aroma</span>
                             </motion.li>
-                            <motion.li 
+                            <motion.li
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.5 }}
                                 className="flex items-start gap-2"
                             >
-                                <Check size={12} className="text-green mt-0.5" />
-                                <span>Pair with silver oxidized jewelry</span>
+                                <Check size={12} className="text-accent-primary mt-0.5" />
+                                <span>Highlight local sourcing story</span>
                             </motion.li>
-                            <motion.li 
+                            <motion.li
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.7 }}
                                 className="flex items-start gap-2"
                             >
-                                <Check size={12} className="text-green mt-0.5" />
-                                <span>Mention comfort + price point</span>
+                                <Check size={12} className="text-accent-primary mt-0.5" />
+                                <span>Emphasize quality + value</span>
                             </motion.li>
                         </ul>
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 1 }}
                             className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between"
                         >
-                            <span className="text-xs text-muted">Best posting time: 7-9 PM</span>
+                            <span className="text-xs text-muted">Best posting time: 7-9 AM</span>
                             <span className="text-xs text-accent-primary font-medium">92% predicted engagement</span>
                         </motion.div>
                     </motion.div>
@@ -296,7 +295,7 @@ const BriefPreview = ({ isActive }) => {
 // Interactive Analytics Preview
 const AnalyticsPreview = ({ isActive }) => {
     const [animatedValues, setAnimatedValues] = useState({ sales: 0, roi: 0, orders: 0 });
-    
+
     useEffect(() => {
         if (isActive) {
             setAnimatedValues({ sales: 0, roi: 0, orders: 0 });
@@ -316,7 +315,7 @@ const AnalyticsPreview = ({ isActive }) => {
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-2">
                 {[
-                    { label: "Revenue", value: `₹${(animatedValues.sales / 1000).toFixed(1)}K`, color: "text-green" },
+                    { label: "Revenue", value: `₹${(animatedValues.sales / 1000).toFixed(1)}K`, color: "text-accent-primary" },
                     { label: "ROI", value: `${animatedValues.roi}%`, color: "text-accent-primary" },
                     { label: "Orders", value: animatedValues.orders, color: "text-purple" }
                 ].map((stat, idx) => (
@@ -331,7 +330,7 @@ const AnalyticsPreview = ({ isActive }) => {
             <div className="p-4 rounded-xl bg-white/5 border border-border">
                 <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-medium text-secondary">This Week</span>
-                    <span className="text-xs text-green flex items-center gap-1">
+                    <span className="text-xs text-accent-primary flex items-center gap-1">
                         <TrendingUp size={12} /> +24%
                     </span>
                 </div>
@@ -416,7 +415,7 @@ export default function Features() {
                         Your AI <span className="gradient-text-animated">growth team</span>
                     </h2>
                     <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
-                        Four steps to transform your fashion business.
+                        Four steps to revolutionize your business marketing.
                     </p>
                 </motion.div>
 
@@ -469,16 +468,15 @@ export default function Features() {
                         {FEATURES.map((feature, idx) => {
                             const Icon = feature.icon;
                             const isActive = activeFeature === idx;
-                            
+
                             return (
                                 <motion.button
                                     key={idx}
                                     onClick={() => handleFeatureClick(idx)}
-                                    className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden ${
-                                        isActive 
-                                            ? 'bg-gradient-to-r from-accent-primary/10 to-purple/5 border border-accent-primary/30' 
-                                            : 'border border-border hover:border-accent-primary/20 hover:bg-white/5'
-                                    }`}
+                                    className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative overflow-hidden ${isActive
+                                        ? 'bg-gradient-to-r from-accent-primary/10 to-purple/5 border border-accent-primary/30'
+                                        : 'border border-border hover:border-accent-primary/20 hover:bg-white/5'
+                                        }`}
                                     whileHover={{ x: isActive ? 0 : 5 }}
                                 >
                                     {/* Progress bar for active item */}
@@ -492,22 +490,19 @@ export default function Features() {
                                     )}
 
                                     <div className="flex items-start gap-4">
-                                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all ${
-                                            isActive 
-                                                ? `bg-gradient-to-br ${feature.color} shadow-lg` 
-                                                : 'bg-white/5 border border-border'
-                                        }`}>
+                                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all ${isActive
+                                            ? `bg-gradient-to-br ${feature.color} shadow-lg`
+                                            : 'bg-white/5 border border-border'
+                                            }`}>
                                             <Icon size={22} className={isActive ? 'text-white' : 'text-muted'} />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <span className={`text-xs font-semibold uppercase tracking-wider mb-1 block ${
-                                                isActive ? 'text-accent-primary' : 'text-muted'
-                                            }`}>
+                                            <span className={`text-xs font-semibold uppercase tracking-wider mb-1 block ${isActive ? 'text-accent-primary' : 'text-muted'
+                                                }`}>
                                                 {feature.badge}
                                             </span>
-                                            <h3 className={`font-semibold mb-2 transition-colors ${
-                                                isActive ? 'text-primary' : 'text-secondary'
-                                            }`}>
+                                            <h3 className={`font-semibold mb-2 transition-colors ${isActive ? 'text-primary' : 'text-secondary'
+                                                }`}>
                                                 {feature.title}
                                             </h3>
                                             <AnimatePresence>
@@ -521,14 +516,14 @@ export default function Features() {
                                                         <p className="text-sm text-secondary mb-3">{feature.description}</p>
                                                         <ul className="space-y-1.5">
                                                             {feature.bullets.map((bullet, i) => (
-                                                                <motion.li 
+                                                                <motion.li
                                                                     key={i}
                                                                     initial={{ opacity: 0, x: -10 }}
                                                                     animate={{ opacity: 1, x: 0 }}
                                                                     transition={{ delay: i * 0.1 }}
                                                                     className="flex items-center gap-2 text-sm text-muted"
                                                                 >
-                                                                    <Check size={14} className="text-green" />
+                                                                    <Check size={14} className="text-accent-primary" />
                                                                     {bullet}
                                                                 </motion.li>
                                                             ))}
@@ -537,9 +532,8 @@ export default function Features() {
                                                 )}
                                             </AnimatePresence>
                                         </div>
-                                        <ArrowRight size={16} className={`flex-shrink-0 transition-all ${
-                                            isActive ? 'text-accent-primary rotate-0' : 'text-border -rotate-45'
-                                        }`} />
+                                        <ArrowRight size={16} className={`flex-shrink-0 transition-all ${isActive ? 'text-accent-primary rotate-0' : 'text-border -rotate-45'
+                                            }`} />
                                     </div>
                                 </motion.button>
                             );
@@ -548,11 +542,11 @@ export default function Features() {
                         {/* CTA */}
                         <motion.a
                             href="#demo"
-                            className="flex items-center justify-center gap-2 w-full p-4 mt-4 rounded-xl bg-gradient-to-r from-accent-primary to-purple text-white font-semibold hover:shadow-lg hover:shadow-accent-primary/25 transition-all"
+                            className="flex items-center justify-center gap-2 w-full p-4 mt-4 rounded-full font-semibold btn-galactic"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                         >
-                            Get Started Free
+                            Get Started Now
                             <ArrowRight size={18} />
                         </motion.a>
                     </div>
@@ -568,8 +562,8 @@ export default function Features() {
                             {/* Window header */}
                             <div className="flex items-center gap-2 mb-6 pb-4 border-b border-border">
                                 <div className="w-3 h-3 rounded-full bg-red-400" />
-                                <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                                <div className="w-3 h-3 rounded-full bg-green-400" />
+                                <div className="w-3 h-3 rounded-full bg-amber-400" />
+                                <div className="w-3 h-3 rounded-full bg-accent-primary" />
                                 <span className="ml-3 text-xs text-muted font-mono">equator-dashboard</span>
                             </div>
 
@@ -579,11 +573,10 @@ export default function Features() {
                                     <button
                                         key={idx}
                                         onClick={() => handleFeatureClick(idx)}
-                                        className={`h-1 rounded-full transition-all ${
-                                            activeFeature === idx 
-                                                ? 'w-8 bg-accent-primary' 
-                                                : 'w-4 bg-border hover:bg-accent-primary/50'
-                                        }`}
+                                        className={`h-1 rounded-full transition-all ${activeFeature === idx
+                                            ? 'w-8 bg-accent-primary'
+                                            : 'w-4 bg-border hover:bg-accent-primary/50'
+                                            }`}
                                     />
                                 ))}
                             </div>
@@ -597,8 +590,8 @@ export default function Features() {
                                     exit={{ opacity: 0, y: -20 }}
                                     transition={{ duration: 0.3 }}
                                 >
-                                    <FeaturePreview 
-                                        featureId={FEATURES[activeFeature].id} 
+                                    <FeaturePreview
+                                        featureId={FEATURES[activeFeature].id}
                                         isActive={true}
                                     />
                                 </motion.div>

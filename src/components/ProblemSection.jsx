@@ -41,10 +41,10 @@ export default function ProblemSection() {
             The Problem
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
-            Fashion SMBs <span className="hero-title-accent gradient-text-animated">Deserve Better</span>
+            Modern Brands & Businesses <span className="hero-title-accent gradient-text-animated">Deserve Better</span>
           </h2>
           <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
-            Your time is valuable. Your money is limited. Your potential is unlimited.
+            Your time is valuable. Your marketing deserves innovation. Your growth potential is unlimited.
           </p>
         </motion.div>
 
@@ -94,11 +94,11 @@ export default function ProblemSection() {
             </div>
             <ul className="space-y-4">
               {[
-                "Manually scrolling through hundreds of creator profiles",
+                "Manually searching through hundreds of creator profiles",
                 "Sending repetitive cold DMs to creators (50% ignore rate)",
-                "Missing 60% of customer messages across WhatsApp & Instagram",
-                "No idea which creator drove which sales",
-                "Paying ₹50,000-₹75,000 monthly to agencies"
+                "Missing 60% of customer inquiries across WhatsApp & Instagram",
+                "No idea which marketing effort drove which sales",
+                "Paying ₹50,000-₹75,000 monthly to agencies with unclear ROI"
               ].map((item, idx) => (
                 <motion.li
                   key={idx}

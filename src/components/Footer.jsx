@@ -43,12 +43,12 @@ export default function Footer() {
             <a href="#" className="inline-block mb-6 group">
               <img 
                 src={longLogo} 
-                alt="Equator" 
+                alt="Equator - AI-Powered Influencer Marketing Platform Logo" 
                 className="h-12 w-auto object-contain rounded-xl shadow-lg ring-2 ring-accent-primary/10 group-hover:ring-accent-primary/30 transition-all"
               />
             </a>
             <p className="text-secondary text-sm leading-relaxed mb-6 max-w-xs">
-              AI-powered growth platform for fashion businesses. Connect with creators. Automate engagement. Drive sales.
+              Revolutionizing marketing for modern brands and businesses. Connect with creators. Automate engagement. Drive sales.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social, idx) => {
@@ -57,10 +57,13 @@ export default function Footer() {
                   <motion.a
                     key={idx}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.1, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                     className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-muted hover:text-accent-primary hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all"
                     title={social.label}
+                    aria-label={`Visit Equator on ${social.label}`}
                   >
                     <Icon size={18} />
                   </motion.a>

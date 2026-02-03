@@ -23,7 +23,7 @@ export default function Pricing() {
         <section id="pricing" className="section relative overflow-hidden">
             {/* Subtle background gradient */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-primary/5 to-transparent pointer-events-none" />
-            
+
             <div className="max-w-6xl mx-auto relative z-10">
                 {/* Header */}
                 <motion.div
@@ -47,7 +47,7 @@ export default function Pricing() {
 
                 {/* Pricing Cards */}
                 <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-10 md:mb-16">
-                    
+
                     {/* Business Card */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -56,18 +56,15 @@ export default function Pricing() {
                         viewport={{ once: true }}
                         className="relative"
                     >
-                        {/* Popular badge */}
-                        <div className="absolute -top-3 left-6 z-20 px-3 py-1 bg-accent-primary text-white text-xs font-semibold rounded-full shadow-lg">
-                            Popular
-                        </div>
-                        
-                        <TiltCard 
-                            className="h-full rounded-2xl" 
-                            tiltAmount={8} 
+
+
+                        <TiltCard
+                            className="h-full rounded-2xl tilt-glow"
+                            tiltAmount={8}
                             glareOpacity={0.1}
                             scale={1.02}
                         >
-                            <div className="h-full p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-accent-primary/10 via-purple/5 to-transparent border border-accent-primary/20">
+                            <div className="h-full p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-accent-primary/10 via-purple/5 to-transparent border border-accent-primary/20 card-shine">
                                 {/* Header */}
                                 <div className="flex items-start justify-between mb-6">
                                     <div>
@@ -78,7 +75,7 @@ export default function Pricing() {
                                         <h3 className="text-2xl font-bold text-primary">Growth Plan</h3>
                                     </div>
                                 </div>
-                                
+
                                 {/* Price */}
                                 <div className="mb-6">
                                     <div className="flex items-baseline gap-1">
@@ -87,7 +84,7 @@ export default function Pricing() {
                                     </div>
                                     <p className="text-sm text-secondary mt-1">+ 15% commission on sales</p>
                                 </div>
-                                
+
                                 {/* Features */}
                                 <ul className="space-y-3 mb-8">
                                     {businessFeatures.map((feat, i) => (
@@ -97,13 +94,13 @@ export default function Pricing() {
                                         </li>
                                     ))}
                                 </ul>
-                                
+
                                 {/* CTA */}
-                                <button className="w-full py-3.5 rounded-xl bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
+                                <button className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
                                     Start Free Trial
                                     <ArrowRight size={16} />
                                 </button>
-                                
+
                                 <p className="text-xs text-center text-muted mt-3">First month free • No credit card</p>
                             </div>
                         </TiltCard>
@@ -117,13 +114,13 @@ export default function Pricing() {
                         viewport={{ once: true }}
                         className="relative"
                     >
-                        <TiltCard 
-                            className="h-full rounded-2xl" 
-                            tiltAmount={8} 
+                        <TiltCard
+                            className="h-full rounded-2xl tilt-glow"
+                            tiltAmount={8}
                             glareOpacity={0.1}
                             scale={1.02}
                         >
-                            <div className="h-full p-5 sm:p-8 rounded-2xl border border-border bg-surface/50">
+                            <div className="h-full p-5 sm:p-8 rounded-2xl border border-border bg-surface/50 card-shine">
                                 {/* Header */}
                                 <div className="flex items-start justify-between mb-6">
                                     <div>
@@ -134,7 +131,7 @@ export default function Pricing() {
                                         <h3 className="text-2xl font-bold text-primary">Creator Program</h3>
                                     </div>
                                 </div>
-                                
+
                                 {/* Price */}
                                 <div className="mb-6">
                                     <div className="flex items-baseline gap-1">
@@ -143,7 +140,7 @@ export default function Pricing() {
                                     </div>
                                     <p className="text-sm text-secondary mt-1">Earn 8-12% of every sale you drive</p>
                                 </div>
-                                
+
                                 {/* Features */}
                                 <ul className="space-y-3 mb-8">
                                     {creatorFeatures.map((feat, i) => (
@@ -153,13 +150,13 @@ export default function Pricing() {
                                         </li>
                                     ))}
                                 </ul>
-                                
+
                                 {/* CTA */}
-                                <button className="w-full py-3.5 rounded-xl border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
+                                <button className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
                                     Join as Creator
                                     <ArrowRight size={16} />
                                 </button>
-                                
+
                                 <p className="text-xs text-center text-muted mt-3">1K+ followers • Start earning today</p>
                             </div>
                         </TiltCard>

@@ -5,8 +5,8 @@ import HeroWave from './ui/dynamic-wave-canvas-background';
 
 const fadeUp = {
     initial: { opacity: 0, y: 40 },
-    animate: { 
-        opacity: 1, 
+    animate: {
+        opacity: 1,
         y: 0,
         transition: {
             duration: 0.8,
@@ -28,7 +28,7 @@ const staggerContainer = {
 // Animated text component for staggered letter reveal
 const AnimatedText = ({ text, delay = 0 }) => {
     const words = text.split(' ');
-    
+
     return (
         <span>
             {words.map((word, wordIndex) => (
@@ -60,24 +60,25 @@ export default function Hero() {
     const videoCardRef = useRef(null);
     const [shouldPlayVideo, setShouldPlayVideo] = useState(false);
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-    
+
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
     const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
-    
+
     // Video card scroll-triggered animation - Amplemarket style
     // Starts from below with smaller scale, pops up smoothly as user scrolls
     const videoCardY = useTransform(scrollYProgress, [0, 0.08, 0.15], [120, 40, 0]);
     const videoCardOpacity = useTransform(scrollYProgress, [0, 0.05, 0.12], [0, 0.5, 1]);
     const videoCardScale = useTransform(scrollYProgress, [0, 0.08, 0.15], [0.85, 0.95, 1]);
     const videoCardRotateX = useTransform(scrollYProgress, [0, 0.15], [8, 0]);
-    
+
     // Spring smoothing for video card transforms
-    const smoothVideoY = useSpring(videoCardY, { stiffness: 100, damping: 30 });
-    const smoothVideoScale = useSpring(videoCardScale, { stiffness: 100, damping: 30 });
-    const smoothVideoRotateX = useSpring(videoCardRotateX, { stiffness: 100, damping: 30 });
-    
+    // Spring smoothing for video card transforms - Smoother, more relaxed spring
+    const smoothVideoY = useSpring(videoCardY, { stiffness: 70, damping: 35 });
+    const smoothVideoScale = useSpring(videoCardScale, { stiffness: 70, damping: 35 });
+    const smoothVideoRotateX = useSpring(videoCardRotateX, { stiffness: 70, damping: 35 });
+
     // Mouse parallax effect - throttled for performance
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
@@ -88,11 +89,11 @@ export default function Hero() {
         let rafId = null;
         let lastX = 0;
         let lastY = 0;
-        
+
         const handleMouseMove = (e) => {
             lastX = e.clientX;
             lastY = e.clientY;
-            
+
             // Use RAF to throttle updates
             if (!rafId) {
                 rafId = requestAnimationFrame(() => {
@@ -124,27 +125,41 @@ export default function Hero() {
 
     return (
         <>
-            <section id="hero" ref={ref} className="relative min-h-[150vh] flex items-start pt-32 overflow-hidden">
+            <section id="hero" ref={ref} className="relative min-h-[150vh] flex items-start pt-32 overflow-hidden aurora-mesh">
                 {/* Dynamic Wave Background */}
                 <HeroWave />
-                
+
+                {/* Floating Decorative Shapes */}
+                <motion.div
+                    className="floating-shape floating-shape-1 top-[10%] left-[5%]"
+                    style={{ x: smoothMouseX, y: smoothMouseY }}
+                />
+                <motion.div
+                    className="floating-shape floating-shape-2 top-[60%] right-[10%]"
+                    style={{ x: smoothMouseX, y: smoothMouseY }}
+                />
+                <motion.div
+                    className="floating-shape floating-shape-3 bottom-[20%] left-[20%]"
+                    style={{ x: smoothMouseX, y: smoothMouseY }}
+                />
+
                 {/* Overlay for better text readability */}
                 <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
-                
+
                 {/* Multi-color Glow Effects with Parallax */}
-                <motion.div 
+                <motion.div
                     className="glow-pink top-[-10%] left-[10%] opacity-70"
                     style={{ x: smoothMouseX, y: smoothMouseY }}
                 />
-                <motion.div 
+                <motion.div
                     className="glow-purple top-[30%] right-[5%] opacity-60"
                     style={{ x: smoothMouseX, y: smoothMouseY }}
                 />
-                <motion.div 
-                    className="glow-teal bottom-[30%] left-[30%] opacity-40"
+                <motion.div
+                    className="glow-purple bottom-[30%] left-[30%] opacity-40"
                     style={{ x: smoothMouseX, y: smoothMouseY }}
                 />
-                
+
                 {/* Content Container */}
                 <motion.div
                     style={{ y, opacity, scale }}
@@ -179,7 +194,7 @@ export default function Hero() {
                         <span className="block">
                             <span className="text-primary">for </span>
                             <span className="hero-title-accent gradient-text-animated">
-                                fashion growth
+                                ambitious brands
                             </span>
                         </span>
                     </motion.h1>
@@ -189,8 +204,8 @@ export default function Hero() {
                         variants={fadeUp}
                         className="text-lg md:text-xl lg:text-2xl text-secondary leading-relaxed max-w-2xl mx-auto mb-8 md:mb-12 font-heading font-light px-4"
                     >
-                        Equator automates influencer discovery, outreach, and campaign management. 
-                        <span className="text-primary font-medium"> Your complete AI growth team</span>—always on.
+                        Equator revolutionizes how brands and businesses discover influencers, handle customer service, and manage campaigns.
+                        <span className="text-primary font-medium"> Your complete AI marketing partner</span>—always on.
                     </motion.p>
 
                     {/* CTA Buttons - Enhanced */}
@@ -202,19 +217,16 @@ export default function Hero() {
                             href="#demo"
                             whileHover={{ scale: 1.05, y: -3 }}
                             whileTap={{ scale: 0.98 }}
-                            className="group relative w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-cta text-white rounded-xl sm:rounded-2xl font-semibold text-base sm:text-lg shadow-2xl shadow-cta/30 hover:shadow-3xl transition-all flex items-center justify-center gap-3 overflow-hidden"
+                            className="group relative w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold text-base sm:text-lg flex items-center justify-center gap-3 btn-galactic"
                         >
-                            <span className="relative z-10">Get Started Free</span>
+                            <span className="relative z-10">Get Started Now</span>
                             <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1.5 transition-transform" />
-                            <motion.div
-                                className="absolute inset-0 bg-gradient-to-r from-accent-primary to-purple opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                            />
                         </motion.a>
                         <motion.a
                             href="#demo"
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
-                            className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-surface/90 backdrop-blur-md text-primary rounded-xl sm:rounded-2xl font-semibold text-base sm:text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center justify-center gap-3"
+                            className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-surface/90 backdrop-blur-md text-primary rounded-full font-semibold text-base sm:text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center justify-center gap-3"
                         >
                             <div className="relative">
                                 <Play size={20} className="text-accent-primary fill-accent-primary/20" />
@@ -236,7 +248,7 @@ export default function Hero() {
                         {/* Launch Badge */}
                         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
                             <div className="flex -space-x-3">
-                                {['bg-gradient-to-br from-accent-primary to-pink-400', 'bg-gradient-to-br from-purple to-violet-400', 'bg-gradient-to-br from-teal to-cyan-400', 'bg-gradient-to-br from-orange to-amber-400', 'bg-gradient-to-br from-accent-secondary to-rose-400'].map((gradient, i) => (
+                                {['bg-gradient-to-br from-accent-primary to-pink-400', 'bg-gradient-to-br from-purple to-violet-400', 'bg-gradient-to-br from-accent-primary to-purple', 'bg-gradient-to-br from-purple to-pink-600', 'bg-gradient-to-br from-accent-secondary to-rose-400'].map((gradient, i) => (
                                     <motion.div
                                         key={i}
                                         initial={{ opacity: 0, scale: 0, x: -20 }}
@@ -253,13 +265,13 @@ export default function Hero() {
                                 <p className="text-sm text-muted">First month free</p>
                             </div>
                         </div>
-                        
+
                         {/* Value Props Row */}
                         <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 md:gap-10 w-full sm:w-auto">
                             {[
-                                { icon: TrendingUp, color: 'text-teal', label: '80% cost savings vs agencies' },
+                                { icon: TrendingUp, color: 'text-accent-primary', label: '80% cost savings vs agencies' },
                                 { icon: Users, color: 'text-purple', label: '2,000+ creators ready' },
-                                { icon: Sparkles, color: 'text-accent-primary', label: 'AI-powered matching' }
+                                { icon: Sparkles, color: 'text-accent-secondary', label: 'AI-powered matching' }
                             ].map((stat, idx) => (
                                 <motion.div
                                     key={idx}
@@ -285,85 +297,85 @@ export default function Hero() {
                 {/* Scroll-Triggered Video Preview Card - Liquid Glass Style */}
                 <motion.div
                     ref={videoCardRef}
-                    style={{ 
-                        y: smoothVideoY, 
+                    style={{
+                        y: smoothVideoY,
                         opacity: videoCardOpacity,
                         scale: smoothVideoScale,
                         rotateX: smoothVideoRotateX,
                         perspective: 1000
                     }}
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl px-6 z-20"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-7xl px-6 z-20"
                 >
                     <motion.div
-                        className="relative liquid-glass liquid-glass-glow-pink p-2 group"
+                        className="relative liquid-glass liquid-glass-glow-pink liquid-glass-chromatic p-2 group card-shine"
                         whileHover={{ scale: 1.02, y: -5 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     >
-                                {/* YouTube Video Embed - Autoplays on scroll */}
-                                <div className="relative aspect-video bg-black rounded-3xl overflow-hidden border border-border/30 shadow-2xl">
-                                    {shouldPlayVideo ? (
-                                        <iframe
-                                            className="absolute inset-0 w-full h-full"
-                                            src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=1&modestbranding=1&rel=0"
-                                            title="Equator Demo Video"
-                                            frameBorder="0"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowFullScreen
-                                        />
-                                    ) : (
-                                        /* Video Placeholder before scroll triggers autoplay */
-                                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface via-surface/95 to-purple/10">
-                                            <div className="text-center">
-                                                <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 animate-pulse">
-                                                    <Play size={32} className="text-accent-primary ml-1" />
-                                                </div>
-                                                <p className="text-secondary text-sm">Scroll to play</p>
-                                            </div>
-                                            {/* Animated Background - CSS for performance */}
-                                            <div
-                                                className="absolute w-96 h-96 -top-48 -left-48 bg-accent-primary/20 rounded-full blur-3xl animate-[drift_10s_ease-in-out_infinite]"
-                                                style={{ willChange: 'transform' }}
-                                            />
-                                            <div
-                                                className="absolute w-96 h-96 -bottom-48 -right-48 bg-purple/20 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite_reverse]"
-                                                style={{ willChange: 'transform' }}
-                                            />
+                        {/* YouTube Video Embed - Autoplays on scroll */}
+                        <div className="relative aspect-video bg-black rounded-3xl overflow-hidden border border-border/30 shadow-2xl">
+                            {shouldPlayVideo ? (
+                                <iframe
+                                    className="absolute inset-0 w-full h-full"
+                                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=1&modestbranding=1&rel=0"
+                                    title="Equator Demo Video"
+                                    frameBorder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                />
+                            ) : (
+                                /* Video Placeholder before scroll triggers autoplay */
+                                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface via-surface/95 to-purple/10">
+                                    <div className="text-center">
+                                        <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 animate-pulse">
+                                            <Play size={32} className="text-accent-primary ml-1" />
                                         </div>
-                                    )}
+                                        <p className="text-secondary text-sm">Scroll to play</p>
+                                    </div>
+                                    {/* Animated Background - CSS for performance */}
+                                    <div
+                                        className="absolute w-96 h-96 -top-48 -left-48 bg-accent-primary/20 rounded-full blur-3xl animate-[drift_10s_ease-in-out_infinite]"
+                                        style={{ willChange: 'transform' }}
+                                    />
+                                    <div
+                                        className="absolute w-96 h-96 -bottom-48 -right-48 bg-purple/20 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite_reverse]"
+                                        style={{ willChange: 'transform' }}
+                                    />
                                 </div>
-                                
-                                {/* Floating Labels */}
-                                <motion.div
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 1 }}
-                                    className="absolute -left-4 top-1/4 hidden lg:block z-30"
-                                >
-                                    <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-                                            <span className="text-xs font-medium text-primary">Watch Demo</span>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                                
-                                <motion.div
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 1.2 }}
-                                    className="absolute -right-4 top-1/3 hidden lg:block z-30"
-                                >
-                                    <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
-                                        <div className="flex items-center gap-2">
-                                            <Sparkles size={14} className="text-accent-primary" />
-                                            <span className="text-xs font-medium text-primary">AI Powered</span>
-                                        </div>
-                                    </div>
-                                </motion.div>
+                            )}
+                        </div>
 
-                                {/* Bottom Gradient Fade */}
-                                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-20" />
-                            </motion.div>
+                        {/* Floating Labels */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1 }}
+                            className="absolute -left-4 top-1/4 hidden lg:block z-30"
+                        >
+                            <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
+                                <div className="flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-accent-primary animate-pulse" />
+                                    <span className="text-xs font-medium text-primary">Watch Demo</span>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        <motion.div
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.2 }}
+                            className="absolute -right-4 top-1/3 hidden lg:block z-30"
+                        >
+                            <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
+                                <div className="flex items-center gap-2">
+                                    <Sparkles size={14} className="text-accent-primary" />
+                                    <span className="text-xs font-medium text-primary">AI Powered</span>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* Bottom Gradient Fade */}
+                        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-20" />
+                    </motion.div>
                 </motion.div>
             </section>
         </>

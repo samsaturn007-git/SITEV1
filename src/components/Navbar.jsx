@@ -17,8 +17,8 @@ export default function Navbar() {
     }, []);
 
     const navItems = [
-        { 
-            label: 'Product', 
+        {
+            label: 'Product',
             hasDropdown: true,
             items: [
                 { label: 'AI Matching', href: '#features', icon: Target },
@@ -26,8 +26,8 @@ export default function Navbar() {
                 { label: 'Automation', href: '#features', icon: Zap },
             ]
         },
-        { 
-            label: 'Solutions', 
+        {
+            label: 'Solutions',
             hasDropdown: true,
             items: [
                 { label: 'For Brands', href: '#how-it-works', icon: Store },
@@ -40,46 +40,43 @@ export default function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-                scrolled 
-                    ? 'py-2' 
-                    : 'py-4'
-            }`}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${scrolled
+                ? 'py-2'
+                : 'py-4'
+                }`}
             onMouseLeave={() => setActiveDropdown(null)}
         >
             {/* Navbar Container with Glass Effect */}
-            <div className={`max-w-7xl mx-auto transition-all duration-300 ease-out ${
-                scrolled ? 'px-4' : 'px-6'
-            }`}>
-                <div 
-                    className={`flex justify-between items-center transition-all duration-300 ease-out ${
-                        scrolled 
-                            ? 'liquid-glass-nav rounded-2xl shadow-xl px-5 py-2.5' 
-                            : 'bg-transparent px-2 py-2'
-                    }`}
+            <div className={`max-w-7xl mx-auto transition-all duration-300 ease-out ${scrolled ? 'px-4' : 'px-6'
+                }`}>
+                <div
+                    className={`grid grid-cols-3 items-center transition-all duration-300 ease-out ${scrolled
+                        ? 'liquid-glass-nav rounded-2xl shadow-xl px-5 py-2.5'
+                        : 'bg-transparent px-2 py-2'
+                        }`}
                     style={{
                         willChange: scrolled ? 'auto' : 'transform',
                         transform: 'translateZ(0)'
                     }}
                 >
-                    {/* Logo */}
-                    <a 
-                        href="#hero" 
-                        className="flex items-center group"
+                    {/* Logo - Left */}
+                    <a
+                        href="#hero"
+                        className="flex items-center group justify-start"
                     >
                         <div className="relative">
-                            <img 
-                                src={logoImage} 
-                                alt="Equator" 
+                            <img
+                                src={logoImage}
+                                alt="Equator - AI-Powered Influencer Marketing Platform"
                                 className="h-14 w-14 rounded-2xl object-cover shadow-lg ring-2 ring-accent-primary/20 group-hover:ring-accent-primary/40 transition-all"
                             />
                         </div>
                     </a>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-1">
+                    {/* Desktop Navigation - Center */}
+                    <div className="hidden lg:flex items-center gap-1 justify-center">
                         {navItems.map((item, idx) => (
-                            <div 
+                            <div
                                 key={item.label}
                                 className="relative"
                                 onMouseEnter={() => item.hasDropdown && setActiveDropdown(item.label)}
@@ -87,6 +84,7 @@ export default function Navbar() {
                                 <a
                                     href={item.href || '#'}
                                     className="relative flex items-center gap-1.5 px-4 py-2.5 text-secondary hover:text-primary transition-colors text-[15px] font-medium group"
+                                    aria-expanded={item.hasDropdown ? activeDropdown === item.label : undefined}
                                 >
                                     {item.label}
                                     {item.hasDropdown && (
@@ -98,7 +96,7 @@ export default function Navbar() {
                                         </motion.div>
                                     )}
                                 </a>
-                                
+
                                 {/* Dropdown Menu - Enhanced */}
                                 <AnimatePresence>
                                     {item.hasDropdown && activeDropdown === item.label && (
@@ -109,18 +107,18 @@ export default function Navbar() {
                                             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                                             className="absolute top-full left-0 pt-3"
                                         >
-                                            <motion.div 
+                                            <motion.div
                                                 className="bg-surface/95 backdrop-blur-xl rounded-2xl border border-border/50 shadow-2xl shadow-black/10 py-3 min-w-[220px] overflow-hidden"
                                                 layoutId={`dropdown-${item.label}`}
                                             >
                                                 {/* Gradient accent line */}
-                                                <motion.div 
+                                                <motion.div
                                                     className="absolute top-0 left-4 right-4 h-0.5 bg-gradient-to-r from-accent-primary via-purple to-teal rounded-full"
                                                     initial={{ scaleX: 0 }}
                                                     animate={{ scaleX: 1 }}
                                                     transition={{ delay: 0.1, duration: 0.3 }}
                                                 />
-                                                
+
                                                 {item.items.map((subItem, subIdx) => (
                                                     <a
                                                         key={subItem.label}
@@ -139,29 +137,23 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    {/* Right Side */}
-                    <div className="flex items-center gap-2">
-                        {/* Log in */}
-                        <a
-                            href="#demo"
-                            className="hidden md:block px-4 py-2.5 text-[15px] font-medium text-secondary hover:text-primary transition-colors"
-                        >
-                            Book Demo
-                        </a>
-
+                    {/* Right Side - CTA */}
+                    <div className="flex items-center gap-2 justify-end">
                         {/* Get Started - Primary CTA */}
                         <a
                             href="#pricing"
-                            className="hidden md:flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-accent-primary to-purple text-white rounded-xl text-[15px] font-semibold shadow-lg shadow-accent-primary/25 hover:shadow-xl hover:shadow-accent-primary/30 transition-all"
+                            className="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-full text-[15px] font-semibold btn-galactic"
                         >
                             <Sparkles size={16} />
-                            Get Started Free
+                            Get Started Now
                         </a>
 
                         {/* Mobile Menu Toggle */}
                         <button
                             className="lg:hidden p-2.5 rounded-xl text-primary bg-surface/80 border border-border/50"
                             onClick={() => setIsOpen(!isOpen)}
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={isOpen}
                         >
                             {isOpen ? <X size={22} /> : <Menu size={22} />}
                         </button>
@@ -182,7 +174,7 @@ export default function Navbar() {
                         <div className="mx-4 mt-2 bg-surface/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl">
                             <div className="p-4 space-y-1">
                                 {navItems.map((item, idx) => (
-                                    <motion.div 
+                                    <motion.div
                                         key={item.label}
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
@@ -213,9 +205,9 @@ export default function Navbar() {
                                         )}
                                     </motion.div>
                                 ))}
-                                
+
                                 {/* Mobile CTA Section */}
-                                <motion.div 
+                                <motion.div
                                     className="pt-4 mt-4 border-t border-border/50 space-y-3"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}

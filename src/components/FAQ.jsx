@@ -8,7 +8,7 @@ export default function FAQ() {
   const faqs = [
     {
       q: "How does AI handle customer conversations? Is it safe?",
-      a: "Equator's AI is trained specifically for fashion retail conversations. It understands context, handles Hindi-English code-switching natively, and can escalate to human team members when needed. All data is encrypted and never shared. You maintain full control and can review/override any AI response."
+      a: "Equator's AI is trained specifically for modern brands and e-commerce businesses. It understands context, handles Hindi-English code-switching natively, and can escalate to human team members when needed. All data is encrypted and never shared. You maintain full control and can review/override any AI response."
     },
     {
       q: "What if creators produce bad content?",
@@ -41,8 +41,24 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" className="section bg-surface border-y border-border">
-      <div className="max-w-3xl mx-auto">
+    <section id="faq" className="section relative overflow-hidden bg-gradient-to-br from-neutral-900 via-black to-[#1a0510] aurora-mesh">
+      {/* Animated Background Pattern */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div
+          className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-white/10 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite]"
+          style={{ willChange: 'transform' }}
+        />
+        <div
+          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl animate-[drift_15s_ease-in-out_infinite_reverse]"
+          style={{ willChange: 'transform' }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple/20 rounded-full blur-3xl animate-[breathe_10s_ease-in-out_infinite]"
+          style={{ willChange: 'transform' }}
+        />
+      </div>
+
+      <div className="max-w-3xl mx-auto relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
