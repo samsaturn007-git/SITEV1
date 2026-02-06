@@ -46,14 +46,14 @@ export default function FinalCTA() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-10 px-4">
             <a
-              href="#demo"
+              href="/contact"
               className="urgency-pulse w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-base sm:text-lg btn-galactic"
             >
               Get Started Now
               <ArrowRight size={18} />
             </a>
             <a
-              href="#demo"
+              href="/contact"
               className="btn-magnetic-enhanced w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-base sm:text-lg hover:bg-white/20 transition-all"
             >
               Book a Demo

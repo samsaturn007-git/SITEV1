@@ -112,7 +112,7 @@ export default function ROICalculator() {
                                 </motion.div>
 
                                 <motion.a
-                                    href="#demo"
+                                    href="/contact"
                                     className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors text-sm"
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}

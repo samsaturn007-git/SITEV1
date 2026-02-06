@@ -96,10 +96,10 @@ export default function Pricing() {
                                 </ul>
 
                                 {/* CTA */}
-                                <button className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
+                                <a href="/contact" className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
                                     Start Free Trial
                                     <ArrowRight size={16} />
-                                </button>
+                                </a>
 
                                 <p className="text-xs text-center text-muted mt-3">First month free • No credit card</p>
                             </div>
@@ -152,10 +152,10 @@ export default function Pricing() {
                                 </ul>
 
                                 {/* CTA */}
-                                <button className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
+                                <a href="/contact" className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
                                     Join as Creator
                                     <ArrowRight size={16} />
-                                </button>
+                                </a>
 
                                 <p className="text-xs text-center text-muted mt-3">1K+ followers • Start earning today</p>
                             </div>

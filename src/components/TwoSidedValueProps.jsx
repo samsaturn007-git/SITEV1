@@ -170,7 +170,7 @@ export default function TwoSidedValueProps() {
               transition={{ delay: 0.3 }}
               className="text-center mt-10"
             >
-              <a href="#demo" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
+              <a href="/contact" className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
                 Get started as {activeTab === 'business' ? 'a Seller' : 'a Creator'}
                 <ArrowRight size={16} />
               </a>

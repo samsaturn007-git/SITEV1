@@ -153,11 +153,16 @@ const ChatPreview = ({ isActive }) => {
     useEffect(() => {
         if (isActive) {
             setMessages([]);
+            const timers = [];
             conversation.forEach((msg, idx) => {
-                setTimeout(() => {
+                const timer = setTimeout(() => {
                     setMessages(prev => [...prev, msg]);
                 }, (idx + 1) * 800);
+                timers.push(timer);
             });
+            return () => {
+                timers.forEach(timer => clearTimeout(timer));
+            };
         }
     }, [isActive]);
 

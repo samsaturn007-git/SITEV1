@@ -214,7 +214,7 @@ export default function Hero() {
                         className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-10 md:mb-16 px-4 w-full sm:w-auto"
                     >
                         <motion.a
-                            href="#demo"
+                            href="/contact"
                             whileHover={{ scale: 1.05, y: -3 }}
                             whileTap={{ scale: 0.98 }}
                             className="group relative w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold text-base sm:text-lg flex items-center justify-center gap-3 btn-galactic"
@@ -223,7 +223,7 @@ export default function Hero() {
                             <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1.5 transition-transform" />
                         </motion.a>
                         <motion.a
-                            href="#demo"
+                            href="#platform-demo"
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
                             className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-surface/90 backdrop-blur-md text-primary rounded-full font-semibold text-base sm:text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center justify-center gap-3"
@@ -316,11 +316,11 @@ export default function Hero() {
                             {shouldPlayVideo ? (
                                 <iframe
                                     className="absolute inset-0 w-full h-full"
-                                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=1&modestbranding=1&rel=0"
+                                    src="https://www.youtube.com/embed/your-demo-video-id?autoplay=1&mute=1&loop=1&playlist=your-demo-video-id&controls=1&modestbranding=1&rel=0"
                                     title="Equator Demo Video"
-                                    frameBorder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
+                                    loading="lazy"
                                 />
                             ) : (
                                 /* Video Placeholder before scroll triggers autoplay */

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Clock, TrendingDown, DollarSign, BarChart3, Check, X } from 'lucide-react';
+import { Clock, TrendingDown, DollarSign, Check, X } from 'lucide-react';
 
 export default function ProblemSection() {
   const painPoints = [
