@@ -1,14 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, MessageSquare, Headphones, Handshake, ArrowRight, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { MessageSquare, Headphones, Handshake, ArrowRight, Send, CheckCircle, AlertCircle, Sparkles } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
 import { supabase } from '../lib/supabase';
-
-const fadeInUp = {
-    initial: { opacity: 0, y: 30 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-};
 
 const contactOptions = [
     {
@@ -31,27 +25,6 @@ const contactOptions = [
         description: 'Explore partnership opportunities and integrations.',
         action: 'Become a Partner',
         color: 'from-purple-500 to-violet-500'
-    }
-];
-
-const offices = [
-    {
-        city: 'San Francisco',
-        address: '100 Market Street, Suite 400',
-        country: 'United States',
-        phone: '+1 (415) 555-0123'
-    },
-    {
-        city: 'New York',
-        address: '350 5th Avenue, Floor 20',
-        country: 'United States',
-        phone: '+1 (212) 555-0456'
-    },
-    {
-        city: 'London',
-        address: '1 Canada Square, Canary Wharf',
-        country: 'United Kingdom',
-        phone: '+44 20 7946 0958'
     }
 ];
 
@@ -164,8 +137,42 @@ export default function Contact() {
             />
 
             {/* Contact Options */}
-            <section className="py-16 px-6">
-                <div className="max-w-7xl mx-auto">
+            <section className="py-20 px-6 relative overflow-hidden">
+                {/* Decorative Elements */}
+                <div className="absolute top-20 right-20 w-64 h-64 bg-accent-primary/10 rounded-full blur-3xl" />
+                <div className="absolute bottom-20 left-20 w-64 h-64 bg-purple/10 rounded-full blur-3xl" />
+
+                <div className="max-w-7xl mx-auto relative">
+                    <div className="text-center mb-16">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft text-accent-primary text-sm font-medium mb-6"
+                        >
+                            <Sparkles className="w-4 h-4" />
+                            Choose Your Path
+                        </motion.div>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            className="text-4xl font-serif font-bold text-primary mb-4"
+                        >
+                            How Can We Help You?
+                        </motion.h2>
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.2 }}
+                            className="text-xl text-secondary max-w-2xl mx-auto"
+                        >
+                            Select the department that best matches your needs
+                        </motion.p>
+                    </div>
+
                     <div className="grid md:grid-cols-3 gap-8">
                         {contactOptions.map((option, index) => (
                             <motion.div
@@ -174,16 +181,36 @@ export default function Contact() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group p-8 rounded-3xl border border-border bg-surface/50 hover:border-accent-primary/30 transition-all duration-300 cursor-pointer"
+                                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                                className="group relative"
                             >
-                                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${option.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                                    <option.icon className="w-7 h-7 text-white" />
+                                {/* Glow Effect */}
+                                <div className={`absolute inset-0 bg-gradient-to-br ${option.color} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 rounded-3xl`} />
+
+                                {/* Card */}
+                                <div className="relative p-8 rounded-3xl border border-border bg-gradient-to-br from-surface/80 to-surface/40 backdrop-blur-sm hover:border-accent-primary/50 transition-all duration-300 cursor-pointer h-full">
+                                    {/* Icon with Animated Background */}
+                                    <div className="relative mb-6">
+                                        <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${option.color} flex items-center justify-center shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-300`}>
+                                            <option.icon className="w-8 h-8 text-white" strokeWidth={2} />
+                                        </div>
+                                        {/* Sparkle Effect */}
+                                        <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-300" />
+                                    </div>
+
+                                    <h3 className="text-xl font-bold text-primary mb-3 group-hover:text-accent-primary transition-colors">
+                                        {option.title}
+                                    </h3>
+                                    <p className="text-secondary mb-8 leading-relaxed">
+                                        {option.description}
+                                    </p>
+
+                                    {/* Action Link */}
+                                    <div className="flex items-center gap-2 text-accent-primary font-medium group-hover:gap-3 transition-all duration-300">
+                                        <span>{option.action}</span>
+                                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                    </div>
                                 </div>
-                                <h3 className="text-xl font-bold text-primary mb-3">{option.title}</h3>
-                                <p className="text-secondary mb-6">{option.description}</p>
-                                <span className="inline-flex items-center gap-2 text-accent-primary font-medium group-hover:gap-3 transition-all">
-                                    {option.action} <ArrowRight className="w-4 h-4" />
-                                </span>
                             </motion.div>
                         ))}
                     </div>
@@ -191,19 +218,34 @@ export default function Contact() {
             </section>
 
             {/* Contact Form & Info */}
-            <section className="py-24 px-6 bg-surface/50 relative">
-                <div className="absolute inset-0 bg-grid opacity-30" />
-                <div className="max-w-7xl mx-auto relative">
-                    <div className="grid lg:grid-cols-2 gap-16">
+            <section className="py-24 px-6 bg-gradient-to-b from-surface/30 to-surface/80 relative overflow-hidden">
+                <div className="absolute inset-0 bg-grid opacity-20" />
+                {/* Decorative Blurs */}
+                <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent-primary/5 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple/5 rounded-full blur-3xl" />
+
+                <div className="max-w-3xl mx-auto relative">
+                    <div>
                         {/* Form */}
                         <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
+                            className="relative"
                         >
-                            <h2 className="text-3xl font-serif font-bold text-primary mb-6">
-                                Send Us a Message
-                            </h2>
+                            {/* Card with enhanced styling */}
+                            <div>
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary to-purple flex items-center justify-center">
+                                        <Send className="w-6 h-6 text-white" />
+                                    </div>
+                                    <div>
+                                        <h2 className="text-3xl font-serif font-bold text-primary">
+                                            Send Us a Message
+                                        </h2>
+                                        <p className="text-sm text-secondary">We'll respond within 24 hours</p>
+                                    </div>
+                                </div>
 
                             {isSubmitted ? (
                                 <motion.div
@@ -252,70 +294,98 @@ export default function Contact() {
 
                                     {/* Inquiry Type */}
                                     <div>
-                                        <label className="block text-sm font-medium text-primary mb-3">
-                                            What can we help you with?
+                                        <label className="block text-sm font-semibold text-primary mb-3">
+                                            What can we help you with? *
                                         </label>
                                         <div className="grid grid-cols-3 gap-3">
                                             {['sales', 'support', 'partnership'].map((type) => (
-                                                <button
+                                                <motion.button
                                                     key={type}
                                                     type="button"
                                                     onClick={() => setFormData(prev => ({ ...prev, type }))}
-                                                    className={`py-3 px-4 rounded-xl border text-sm font-medium transition-all ${formData.type === type
-                                                        ? 'border-accent-primary bg-accent-soft text-accent-primary'
-                                                        : 'border-border text-secondary hover:border-accent-primary/50'
+                                                    whileHover={{ scale: 1.02 }}
+                                                    whileTap={{ scale: 0.98 }}
+                                                    className={`relative py-3 px-4 rounded-xl border text-sm font-medium transition-all overflow-hidden ${formData.type === type
+                                                        ? 'border-accent-primary bg-accent-soft text-accent-primary shadow-lg shadow-accent-primary/20'
+                                                        : 'border-border text-secondary hover:border-accent-primary/50 hover:bg-accent-soft/30'
                                                         }`}
                                                 >
+                                                    {formData.type === type && (
+                                                        <motion.div
+                                                            layoutId="activeType"
+                                                            className="absolute inset-0 bg-accent-soft"
+                                                            style={{ zIndex: -1 }}
+                                                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                                        />
+                                                    )}
                                                     {type.charAt(0).toUpperCase() + type.slice(1)}
-                                                </button>
+                                                </motion.button>
                                             ))}
                                         </div>
                                     </div>
 
                                     {/* Name & Email Row */}
                                     <div className="grid md:grid-cols-2 gap-6">
-                                        <div>
-                                            <label htmlFor="name" className="block text-sm font-medium text-primary mb-2">
+                                        <div className="group">
+                                            <label htmlFor="name" className="block text-sm font-semibold text-primary mb-2 group-focus-within:text-accent-primary transition-colors">
                                                 Full Name *
                                             </label>
-                                            <input
-                                                type="text"
-                                                id="name"
-                                                name="name"
-                                                value={formData.name}
-                                                onChange={handleChange}
-                                                required
-                                                className={`w-full px-4 py-3 rounded-xl bg-background border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors ${fieldErrors.name ? 'border-red-400' : 'border-border'}`}
-                                                placeholder="John Doe"
-                                            />
-                                            {fieldErrors.name && (
-                                                <p className="text-sm text-red-400 mt-1">{fieldErrors.name}</p>
-                                            )}
+                                            <div className="relative">
+                                                <input
+                                                    type="text"
+                                                    id="name"
+                                                    name="name"
+                                                    value={formData.name}
+                                                    onChange={handleChange}
+                                                    required
+                                                    className={`w-full px-4 py-3.5 rounded-xl bg-background/80 backdrop-blur-sm border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 focus:bg-background transition-all ${fieldErrors.name ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20' : 'border-border'}`}
+                                                    placeholder="John Doe"
+                                                />
+                                                {fieldErrors.name && (
+                                                    <motion.p
+                                                        initial={{ opacity: 0, y: -5 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        className="text-xs text-red-400 mt-1.5 flex items-center gap-1"
+                                                    >
+                                                        <AlertCircle className="w-3 h-3" />
+                                                        {fieldErrors.name}
+                                                    </motion.p>
+                                                )}
+                                            </div>
                                         </div>
-                                        <div>
-                                            <label htmlFor="email" className="block text-sm font-medium text-primary mb-2">
+                                        <div className="group">
+                                            <label htmlFor="email" className="block text-sm font-semibold text-primary mb-2 group-focus-within:text-accent-primary transition-colors">
                                                 Work Email *
                                             </label>
-                                            <input
-                                                type="email"
-                                                id="email"
-                                                name="email"
-                                                value={formData.email}
-                                                onChange={handleChange}
-                                                required
-                                                className={`w-full px-4 py-3 rounded-xl bg-background border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors ${fieldErrors.email ? 'border-red-400' : 'border-border'}`}
-                                                placeholder="john@company.com"
-                                            />
-                                            {fieldErrors.email && (
-                                                <p className="text-sm text-red-400 mt-1">{fieldErrors.email}</p>
-                                            )}
+                                            <div className="relative">
+                                                <input
+                                                    type="email"
+                                                    id="email"
+                                                    name="email"
+                                                    value={formData.email}
+                                                    onChange={handleChange}
+                                                    required
+                                                    className={`w-full px-4 py-3.5 rounded-xl bg-background/80 backdrop-blur-sm border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 focus:bg-background transition-all ${fieldErrors.email ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20' : 'border-border'}`}
+                                                    placeholder="john@company.com"
+                                                />
+                                                {fieldErrors.email && (
+                                                    <motion.p
+                                                        initial={{ opacity: 0, y: -5 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        className="text-xs text-red-400 mt-1.5 flex items-center gap-1"
+                                                    >
+                                                        <AlertCircle className="w-3 h-3" />
+                                                        {fieldErrors.email}
+                                                    </motion.p>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
 
                                     {/* Company & Role Row */}
                                     <div className="grid md:grid-cols-2 gap-6">
-                                        <div>
-                                            <label htmlFor="company" className="block text-sm font-medium text-primary mb-2">
+                                        <div className="group">
+                                            <label htmlFor="company" className="block text-sm font-semibold text-primary mb-2 group-focus-within:text-accent-primary transition-colors">
                                                 Company
                                             </label>
                                             <input
@@ -324,12 +394,12 @@ export default function Contact() {
                                                 name="company"
                                                 value={formData.company}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 rounded-xl bg-background border border-border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors"
+                                                className="w-full px-4 py-3.5 rounded-xl bg-background/80 backdrop-blur-sm border border-border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 focus:bg-background transition-all"
                                                 placeholder="Acme Inc."
                                             />
                                         </div>
-                                        <div>
-                                            <label htmlFor="role" className="block text-sm font-medium text-primary mb-2">
+                                        <div className="group">
+                                            <label htmlFor="role" className="block text-sm font-semibold text-primary mb-2 group-focus-within:text-accent-primary transition-colors">
                                                 Your Role
                                             </label>
                                             <select
@@ -337,7 +407,7 @@ export default function Contact() {
                                                 name="role"
                                                 value={formData.role}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 rounded-xl bg-background border border-border text-primary focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors"
+                                                className="w-full px-4 py-3.5 rounded-xl bg-background/80 backdrop-blur-sm border border-border text-primary focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 focus:bg-background transition-all cursor-pointer"
                                             >
                                                 <option value="">Select your role</option>
                                                 <option value="marketing">Marketing</option>
@@ -351,32 +421,51 @@ export default function Contact() {
                                     </div>
 
                                     {/* Message */}
-                                    <div>
-                                        <label htmlFor="message" className="block text-sm font-medium text-primary mb-2">
-                                            Your Message * ({formData.message.length}/2000)
-                                        </label>
-                                        <textarea
-                                            id="message"
-                                            name="message"
-                                            value={formData.message}
-                                            onChange={handleChange}
-                                            required
-                                            maxLength={2000}
-                                            rows={5}
-                                            className={`w-full px-4 py-3 rounded-xl bg-background border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors resize-none ${fieldErrors.message ? 'border-red-400' : 'border-border'}`}
-                                            placeholder="Tell us how we can help..."
-                                        />
-                                        {fieldErrors.message && (
-                                            <p className="text-sm text-red-400 mt-1">{fieldErrors.message}</p>
-                                        )}
+                                    <div className="group">
+                                        <div className="flex items-center justify-between mb-2">
+                                            <label htmlFor="message" className="block text-sm font-semibold text-primary group-focus-within:text-accent-primary transition-colors">
+                                                Your Message *
+                                            </label>
+                                            <span className={`text-xs transition-colors ${formData.message.length > 1900 ? 'text-orange-400' : 'text-muted'}`}>
+                                                {formData.message.length}/2000
+                                            </span>
+                                        </div>
+                                        <div className="relative">
+                                            <textarea
+                                                id="message"
+                                                name="message"
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                required
+                                                maxLength={2000}
+                                                rows={5}
+                                                className={`w-full px-4 py-3.5 rounded-xl bg-background/80 backdrop-blur-sm border text-primary placeholder:text-muted focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 focus:bg-background transition-all resize-none ${fieldErrors.message ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20' : 'border-border'}`}
+                                                placeholder="Tell us how we can help you succeed..."
+                                            />
+                                            {fieldErrors.message && (
+                                                <motion.p
+                                                    initial={{ opacity: 0, y: -5 }}
+                                                    animate={{ opacity: 1, y: 0 }}
+                                                    className="text-xs text-red-400 mt-1.5 flex items-center gap-1"
+                                                >
+                                                    <AlertCircle className="w-3 h-3" />
+                                                    {fieldErrors.message}
+                                                </motion.p>
+                                            )}
+                                        </div>
                                     </div>
 
                                     {/* Submit */}
-                                    <button
+                                    <motion.button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="w-full py-4 rounded-xl bg-gradient-to-r from-accent-primary to-purple text-white font-semibold flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-accent-primary/25 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                                        whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+                                        className="relative w-full py-4 rounded-xl bg-gradient-to-r from-accent-primary via-purple to-accent-primary bg-size-200 bg-pos-0 hover:bg-pos-100 text-white font-semibold flex items-center justify-center gap-2 shadow-lg shadow-accent-primary/30 hover:shadow-xl hover:shadow-accent-primary/40 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden group"
                                     >
+                                        {/* Shimmer Effect */}
+                                        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
                                         {isSubmitting ? (
                                             <>
                                                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -384,71 +473,13 @@ export default function Contact() {
                                             </>
                                         ) : (
                                             <>
-                                                <Send className="w-5 h-5" />
+                                                <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                                 Send Message
                                             </>
                                         )}
-                                    </button>
+                                    </motion.button>
                                 </form>
                             )}
-                        </motion.div>
-
-                        {/* Contact Info */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                        >
-                            <h2 className="text-3xl font-serif font-bold text-primary mb-6">
-                                Other Ways to Reach Us
-                            </h2>
-
-                            {/* Direct Contact */}
-                            <div className="space-y-6 mb-12">
-                                <div className="flex items-start gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-accent-soft flex items-center justify-center flex-shrink-0">
-                                        <Mail className="w-6 h-6 text-accent-primary" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold text-primary mb-1">Email Us</h3>
-                                        <p className="text-secondary">hello@equator.ai</p>
-                                        <p className="text-secondary">support@equator.ai</p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-start gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-purple-soft flex items-center justify-center flex-shrink-0">
-                                        <Phone className="w-6 h-6 text-purple" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold text-primary mb-1">Call Us</h3>
-                                        <p className="text-secondary">+1 (888) 123-4567</p>
-                                        <p className="text-muted text-sm">Mon-Fri, 9am-6pm PST</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Office Locations */}
-                            <h3 className="text-xl font-bold text-primary mb-6">Our Offices</h3>
-                            <div className="space-y-6">
-                                {offices.map((office) => (
-                                    <div
-                                        key={office.city}
-                                        className="p-6 rounded-2xl border border-border bg-background/50 hover:border-accent-primary/30 transition-all"
-                                    >
-                                        <div className="flex items-start gap-4">
-                                            <div className="w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center flex-shrink-0">
-                                                <MapPin className="w-5 h-5 text-teal" />
-                                            </div>
-                                            <div>
-                                                <h4 className="font-semibold text-primary mb-1">{office.city}</h4>
-                                                <p className="text-secondary text-sm">{office.address}</p>
-                                                <p className="text-secondary text-sm">{office.country}</p>
-                                                <p className="text-muted text-sm mt-2">{office.phone}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
                             </div>
                         </motion.div>
                     </div>
@@ -456,26 +487,73 @@ export default function Contact() {
             </section>
 
             {/* FAQ CTA */}
-            <section className="py-24 px-6">
-                <div className="max-w-4xl mx-auto text-center">
+            <section className="py-24 px-6 relative overflow-hidden">
+                {/* Animated Background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-primary/5 to-transparent" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-accent-primary/10 to-purple/10 rounded-full blur-3xl" />
+
+                <div className="max-w-4xl mx-auto text-center relative">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="liquid-glass p-12 rounded-3xl"
+                        className="relative group"
                     >
-                        <h2 className="text-3xl font-serif font-bold text-primary mb-4">
-                            Looking for Quick Answers?
-                        </h2>
-                        <p className="text-xl text-secondary mb-8">
-                            Check out our FAQ section for answers to common questions.
-                        </p>
-                        <a
-                            href="/#faq"
-                            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-primary to-purple text-white font-semibold hover:shadow-lg hover:shadow-accent-primary/25 transition-all duration-300"
-                        >
-                            View FAQ <ArrowRight className="w-5 h-5" />
-                        </a>
+                        {/* Gradient Border Effect */}
+                        <div className="absolute -inset-0.5 bg-gradient-to-r from-accent-primary via-purple to-accent-primary rounded-3xl opacity-20 group-hover:opacity-40 blur transition-opacity duration-500" />
+
+                        {/* Card Content */}
+                        <div className="relative liquid-glass p-12 md:p-16 rounded-3xl border border-border/50">
+                            {/* Icon Badge */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-accent-soft to-purple-soft text-accent-primary text-sm font-medium mb-6"
+                            >
+                                <MessageSquare className="w-4 h-4" />
+                                Need Help?
+                            </motion.div>
+
+                            <motion.h2
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.1 }}
+                                className="text-4xl font-serif font-bold text-primary mb-4"
+                            >
+                                Looking for Quick Answers?
+                            </motion.h2>
+                            <motion.p
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.2 }}
+                                className="text-xl text-secondary mb-10 max-w-2xl mx-auto"
+                            >
+                                Check out our comprehensive FAQ section for instant answers to common questions about pricing, features, and implementation.
+                            </motion.p>
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.3 }}
+                            >
+                                <motion.a
+                                    href="/#faq"
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-primary via-purple to-accent-primary bg-size-200 bg-pos-0 hover:bg-pos-100 text-white font-semibold shadow-lg shadow-accent-primary/30 hover:shadow-xl hover:shadow-accent-primary/40 transition-all duration-500 group/btn relative overflow-hidden"
+                                >
+                                    {/* Shimmer Effect */}
+                                    <div className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+                                    <span className="relative">View FAQ</span>
+                                    <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform relative" />
+                                </motion.a>
+                            </motion.div>
+                        </div>
                     </motion.div>
                 </div>
             </section>

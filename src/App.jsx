@@ -5,7 +5,6 @@ import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
 import CursorEffects from './components/ui/CursorEffects';
 import BackToTop from './components/ui/BackToTop';
-import ScrollProgress from './components/ui/ScrollProgress';
 import { ToastProvider } from './components/ui/Toast';
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -106,7 +105,6 @@ function AppContent() {
 
       <Footer />
       <BackToTop />
-      <ScrollProgress />
     </div>
   );
 }

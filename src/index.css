@@ -55,13 +55,14 @@
   --animate-drift-slow: drift 15s infinite alternate ease-in-out;
   --animate-shine: shine 8s ease-in-out infinite;
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-marquee: marquee 15s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
   --animate-fade-up: fadeUp 0.6s ease-out forwards;
   --animate-float: float 6s ease-in-out infinite;
   --animate-scale-up: scaleUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-video-pop: videoPop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-glow-pulse: glowPulse 3s ease-in-out infinite;
   --animate-text-shimmer: textShimmer 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 8s ease-in-out infinite;
 
   @keyframes drift {
     0% {
@@ -1985,6 +1986,7 @@ button {
       transparent);
   transform: skewX(-15deg);
   transition: left 0.8s ease;
+  pointer-events: none;
 }
 
 .card-shine:hover::before {
@@ -2034,6 +2036,11 @@ button {
   }
 }
 
+/* Shimmer animation utility */
+.animate-shimmer {
+  animation: shimmer 8s ease-in-out infinite;
+}
+
 /* Smooth Scroll Behavior Enhancement */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -2062,6 +2069,7 @@ button {
 .aurora-mesh {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .aurora-mesh::before {
@@ -2077,6 +2085,7 @@ button {
   animation: auroraShift 25s ease-in-out infinite alternate;
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
 }
 
 @keyframes auroraShift {
@@ -2285,26 +2294,27 @@ button {
   opacity: 0.4;
   animation: floatShape 20s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform;
 }
 
 .floating-shape-1 {
   width: 300px;
   height: 300px;
-  background: rgba(255, 20, 147, 0.25);
+  background: radial-gradient(circle, rgba(255, 20, 147, 0.3) 0%, rgba(255, 20, 147, 0.1) 100%);
   animation-delay: 0s;
 }
 
 .floating-shape-2 {
   width: 250px;
   height: 250px;
-  background: rgba(124, 58, 237, 0.2);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(124, 58, 237, 0.08) 100%);
   animation-delay: -7s;
 }
 
 .floating-shape-3 {
   width: 200px;
   height: 200px;
-  background: rgba(20, 184, 166, 0.18);
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(20, 184, 166, 0.06) 100%);
   animation-delay: -14s;
 }
 
@@ -2351,6 +2361,11 @@ button {
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* Animate Marquee Utility */
+.animate-marquee {
+  animation: marquee 30s linear infinite;
 }
 
 @keyframes marqueeScroll {
@@ -2499,6 +2514,19 @@ button {
 .reveal-up.revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Background Size Utilities for Animated Gradients */
+.bg-size-200 {
+  background-size: 200% auto;
+}
+
+.bg-pos-0 {
+  background-position: 0% center;
+}
+
+.bg-pos-100 {
+  background-position: 100% center;
 }
 
 /* Interactive Card Shine */

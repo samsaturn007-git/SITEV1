@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Plug, ExternalLink } from 'lucide-react';
+import { Plug, ExternalLink, Zap, Grid3x3 } from 'lucide-react';
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -136,7 +136,7 @@ export default function IntegrationsSection() {
                     </span>
 
                     <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">
-                        Works With Your <span className="text-gradient">Favorite Tools</span>
+                        Works With Your <span className="gradient-text">Favorite Tools</span>
                     </h2>
 
                     <p className="text-xl text-secondary max-w-2xl mx-auto">
@@ -156,23 +156,26 @@ export default function IntegrationsSection() {
                         <motion.div
                             key={integration.name}
                             variants={fadeInUp}
-                            className="group relative"
+                            className="group relative hover:z-10"
                         >
-                            <div className="aspect-square rounded-2xl bg-surface border border-border flex items-center justify-center p-4 transition-all duration-300 group-hover:border-teal/50 group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-teal/10 cursor-pointer">
-                                <img
-                                    src={integration.logo}
-                                    alt={integration.name}
-                                    className="w-10 h-10 object-contain"
-                                    loading="lazy"
-                                    onError={(e) => {
-                                        e.target.style.display = 'none';
-                                        e.target.parentElement.classList.add('bg-accent-soft');
-                                        const text = document.createElement('div');
-                                        text.textContent = integration.name.substring(0, 2).toUpperCase();
-                                        text.className = 'text-accent-primary font-bold text-lg';
-                                        e.target.parentElement.appendChild(text);
-                                    }}
-                                />
+                            <div className="aspect-square rounded-2xl bg-surface border border-border flex items-center justify-center p-4 transition-all duration-300 group-hover:border-teal/50 group-hover:scale-[1.02] group-hover:shadow-lg group-hover:shadow-teal/10 cursor-pointer overflow-hidden">
+                                <div className="w-10 h-10 flex items-center justify-center">
+                                    <img
+                                        src={integration.logo}
+                                        alt={integration.name}
+                                        className="w-full h-full object-contain transition-opacity duration-300"
+                                        loading="lazy"
+                                        onError={(e) => {
+                                            e.target.style.display = 'none';
+                                            const parent = e.target.parentElement;
+                                            parent.classList.add('bg-gradient-to-br', 'from-accent-primary/20', 'to-purple/20', 'rounded-xl');
+                                            const text = document.createElement('div');
+                                            text.textContent = integration.name.substring(0, 2).toUpperCase();
+                                            text.className = 'text-accent-primary font-bold text-xl';
+                                            parent.appendChild(text);
+                                        }}
+                                    />
+                                </div>
                             </div>
 
                             {/* Tooltip */}
@@ -186,43 +189,67 @@ export default function IntegrationsSection() {
                     ))}
                 </motion.div>
 
-                {/* Stats */}
+                {/* Stats - Enhanced */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16"
+                    className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8"
                 >
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal to-green flex items-center justify-center">
-                            <Zap className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <div className="text-2xl font-bold text-primary">100+</div>
-                            <div className="text-sm text-muted">Native Integrations</div>
-                        </div>
-                    </div>
-
-                    <div className="h-12 w-px bg-border hidden md:block" />
-
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple to-pink-500 flex items-center justify-center">
-                            <Plug className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <div className="text-2xl font-bold text-primary">5,000+</div>
-                            <div className="text-sm text-muted">Via Zapier</div>
-                        </div>
-                    </div>
-
-                    <div className="h-12 w-px bg-border hidden md:block" />
-
-                    <a
-                        href="/solutions"
-                        className="inline-flex items-center gap-2 text-teal font-medium hover:gap-3 transition-all"
+                    {/* Native Integrations Card */}
+                    <motion.div
+                        className="liquid-glass-card p-6 flex items-center gap-4 min-w-[280px]"
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.3 }}
                     >
-                        View All Integrations <ExternalLink className="w-4 h-4" />
-                    </a>
+                        <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-teal/20 via-green/20 to-teal/20 border border-teal/30 flex items-center justify-center overflow-hidden">
+                            <div className="absolute inset-0 bg-gradient-to-br from-teal/10 to-transparent" />
+                            <Grid3x3 className="w-8 h-8 text-teal relative z-10" strokeWidth={2.5} />
+                        </div>
+                        <div>
+                            <div className="text-lg font-bold text-primary mb-0.5">
+                                Native Integrations
+                            </div>
+                            <div className="text-2xl font-bold bg-gradient-to-r from-teal to-green bg-clip-text text-transparent">
+                                100+
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    <div className="h-16 w-px bg-gradient-to-b from-transparent via-border to-transparent hidden md:block" />
+
+                    {/* Zapier Integrations Card */}
+                    <motion.div
+                        className="liquid-glass-card p-6 flex items-center gap-4 min-w-[280px]"
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.3 }}
+                    >
+                        <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500/20 via-orange-600/20 to-orange-500/20 border border-orange-500/30 flex items-center justify-center overflow-hidden">
+                            <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent" />
+                            <Zap className="w-8 h-8 text-orange-500 relative z-10" strokeWidth={2.5} fill="currentColor" />
+                        </div>
+                        <div>
+                            <div className="text-lg font-bold text-primary mb-0.5">
+                                Via Zapier
+                            </div>
+                            <div className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent">
+                                5,000+
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    <div className="h-16 w-px bg-gradient-to-b from-transparent via-border to-transparent hidden md:block" />
+
+                    {/* CTA Link */}
+                    <motion.a
+                        href="/solutions"
+                        className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-teal/10 to-purple/10 border border-teal/20 hover:border-teal/40 text-teal font-medium transition-all hover:shadow-lg hover:shadow-teal/10"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.98 }}
+                    >
+                        <span>View All Integrations</span>
+                        <ExternalLink className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    </motion.a>
                 </motion.div>
             </div>
         </section>

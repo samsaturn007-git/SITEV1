@@ -3,21 +3,15 @@ import { ArrowRight, Shield, Check, Zap, Sparkles } from 'lucide-react';
 
 export default function FinalCTA() {
   return (
-    <section id="demo" className="section relative overflow-hidden bg-gradient-to-br from-neutral-900 via-black to-[#1a0510] aurora-mesh">
-      {/* Animated Background Pattern - CSS animations for performance */}
+    <section id="demo" className="section relative overflow-hidden bg-gradient-to-br from-neutral-900 via-black to-[#1a0510]">
+      {/* Static Background Pattern with Multiple Gradients */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-white/10 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite]"
-          style={{ willChange: 'transform' }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl animate-[drift_15s_ease-in-out_infinite_reverse]"
-          style={{ willChange: 'transform' }}
-        />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple/20 rounded-full blur-3xl animate-[breathe_10s_ease-in-out_infinite]"
-          style={{ willChange: 'transform' }}
-        />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br from-accent-primary/20 to-transparent rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-gradient-to-tl from-purple/25 to-transparent rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-purple/15 via-accent-primary/10 to-transparent rounded-full blur-3xl" />
+        <div className="absolute top-1/3 right-1/3 w-[400px] h-[400px] bg-gradient-to-bl from-teal/15 to-transparent rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 left-1/3 w-[450px] h-[450px] bg-gradient-to-tr from-orange/12 to-transparent rounded-full blur-3xl" />
+        <div className="absolute top-2/3 right-1/4 w-[350px] h-[350px] bg-gradient-to-tl from-accent-secondary/15 to-transparent rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10">

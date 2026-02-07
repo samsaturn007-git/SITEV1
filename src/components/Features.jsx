@@ -438,7 +438,7 @@ export default function Features() {
                                 className="relative group"
                             >
                                 <div className="p-5 rounded-xl border border-border bg-surface/50 hover:border-accent-primary/30 transition-colors h-full">
-                                    <span className="text-2xl font-bold text-border/60 block mb-3">{step.number}</span>
+                                    <span className="text-2xl font-bold text-white/80 block mb-3">{step.number}</span>
                                     <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-primary to-purple flex items-center justify-center mb-3">
                                         <Icon size={16} className="text-white" />
                                     </div>

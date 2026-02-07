@@ -116,7 +116,7 @@ export default function ProblemSection() {
           </div>
 
           {/* After */}
-          <div className="liquid-glass liquid-glass-glow-pink p-8">
+          <div className="liquid-glass-card liquid-glass-glow-pink p-8">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-accent-primary/20 flex items-center justify-center">
                 <Check size={16} className="text-accent-primary" />

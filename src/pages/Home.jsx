@@ -6,8 +6,6 @@ import TwoSidedValueProps from '../components/TwoSidedValueProps';
 import IntegrationsSection from '../components/IntegrationsSection';
 import PlatformArchitecture from '../components/PlatformArchitecture';
 import ROICalculator from '../components/ROICalculator';
-import TrustSection from '../components/TrustSection';
-import CustomerStories from '../components/CustomerStories';
 import Pricing from '../components/Pricing';
 import FAQ from '../components/FAQ';
 import FinalCTA from '../components/FinalCTA';
@@ -23,8 +21,6 @@ export default function Home() {
             <IntegrationsSection />
             <PlatformArchitecture />
             <ROICalculator />
-            <TrustSection />
-            <CustomerStories />
             <Pricing />
             <FAQ />
             <FinalCTA />

@@ -149,18 +149,20 @@ export default function LogoCloud() {
                 
                 {/* Scrolling logos - using CSS animation for smoothness */}
                 <div className="flex overflow-hidden">
-                    <div className="flex gap-8 md:gap-10 animate-marquee">
+                    <div className="flex gap-6 md:gap-8 animate-marquee">
                         {duplicatedLogos.map((logo, idx) => (
                             <div
                                 key={`${logo.name}-${idx}`}
-                                className="flex-shrink-0 group cursor-pointer hover:scale-105 hover:-translate-y-1 transition-transform duration-200"
+                                className="flex-shrink-0 cursor-pointer"
                             >
-                                <div className="relative p-4 md:p-5 rounded-xl bg-surface/60 border border-border/40 hover:border-accent-primary/40 transition-all duration-200 hover:shadow-lg hover:shadow-accent-primary/10">
-                                    <div className="flex flex-col items-center gap-2">
-                                        <div className="text-muted/80 group-hover:text-primary transition-colors duration-200">
-                                            {logo.svg}
+                                <div className="group relative w-28 h-28 md:w-32 md:h-32 p-4 rounded-xl bg-surface/60 border border-border/40 hover:border-accent-primary/40 transition-all duration-300 hover:shadow-lg hover:shadow-accent-primary/10">
+                                    <div className="flex flex-col items-center justify-between h-full">
+                                        <div className="flex items-center justify-center flex-1 w-full">
+                                            <div className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-muted/50 transition-all duration-300 group-hover:scale-105 group-hover:text-accent-primary group-hover:drop-shadow-[0_0_8px_rgba(20,184,166,0.6)]">
+                                                {logo.svg}
+                                            </div>
                                         </div>
-                                        <span className="text-xs font-medium text-muted/70 group-hover:text-primary transition-colors whitespace-nowrap">
+                                        <span className="text-[10px] font-medium text-muted/50 group-hover:text-primary transition-colors whitespace-nowrap text-center w-full truncate px-1">
                                             {logo.name}
                                         </span>
                                     </div>
@@ -169,18 +171,20 @@ export default function LogoCloud() {
                         ))}
                     </div>
                     {/* Duplicate for seamless loop */}
-                    <div className="flex gap-8 md:gap-10 animate-marquee" aria-hidden="true">
+                    <div className="flex gap-6 md:gap-8 animate-marquee" aria-hidden="true">
                         {duplicatedLogos.map((logo, idx) => (
                             <div
                                 key={`${logo.name}-dup-${idx}`}
-                                className="flex-shrink-0 group cursor-pointer hover:scale-105 hover:-translate-y-1 transition-transform duration-200"
+                                className="flex-shrink-0 cursor-pointer"
                             >
-                                <div className="relative p-4 md:p-5 rounded-xl bg-surface/60 border border-border/40 hover:border-accent-primary/40 transition-all duration-200 hover:shadow-lg hover:shadow-accent-primary/10">
-                                    <div className="flex flex-col items-center gap-2">
-                                        <div className="text-muted/80 group-hover:text-primary transition-colors duration-200">
-                                            {logo.svg}
+                                <div className="group relative w-28 h-28 md:w-32 md:h-32 p-4 rounded-xl bg-surface/60 border border-border/40 hover:border-accent-primary/40 transition-all duration-300 hover:shadow-lg hover:shadow-accent-primary/10">
+                                    <div className="flex flex-col items-center justify-between h-full">
+                                        <div className="flex items-center justify-center flex-1 w-full">
+                                            <div className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-muted/50 transition-all duration-300 group-hover:scale-105 group-hover:text-accent-primary group-hover:drop-shadow-[0_0_8px_rgba(20,184,166,0.6)]">
+                                                {logo.svg}
+                                            </div>
                                         </div>
-                                        <span className="text-xs font-medium text-muted/70 group-hover:text-primary transition-colors whitespace-nowrap">
+                                        <span className="text-[10px] font-medium text-muted/50 group-hover:text-primary transition-colors whitespace-nowrap text-center w-full truncate px-1">
                                             {logo.name}
                                         </span>
                                     </div>

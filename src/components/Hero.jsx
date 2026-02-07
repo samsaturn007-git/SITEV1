@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, Play, Sparkles, Zap, TrendingUp, Users } from 'lucide-react';
+import { motion, useScroll, useTransform, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Play, Sparkles, TrendingUp, Users, X } from 'lucide-react';
 import HeroWave from './ui/dynamic-wave-canvas-background';
 
 const fadeUp = {
@@ -58,26 +58,27 @@ const AnimatedText = ({ text, delay = 0 }) => {
 export default function Hero() {
     const ref = useRef(null);
     const videoCardRef = useRef(null);
-    const [shouldPlayVideo, setShouldPlayVideo] = useState(false);
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const [isVideoOpen, setIsVideoOpen] = useState(false);
 
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
     const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
 
-    // Video card scroll-triggered animation - Amplemarket style
-    // Starts from below with smaller scale, pops up smoothly as user scrolls
-    const videoCardY = useTransform(scrollYProgress, [0, 0.08, 0.15], [120, 40, 0]);
-    const videoCardOpacity = useTransform(scrollYProgress, [0, 0.05, 0.12], [0, 0.5, 1]);
-    const videoCardScale = useTransform(scrollYProgress, [0, 0.08, 0.15], [0.85, 0.95, 1]);
-    const videoCardRotateX = useTransform(scrollYProgress, [0, 0.15], [8, 0]);
+    // Video card scroll-triggered animation - Peeking style
+    // Video peeks from the bottom initially, scrolls into full view
+    // At scrollYProgress 0 (top), video is translated down to peek ~30%
+    // At scrollYProgress 0.15-0.2, video is fully visible
+    const videoCardY = useTransform(scrollYProgress, [0, 0.12, 0.22], [280, 100, 0]);
+    const videoCardOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 1]); // Always visible
+    const videoCardScale = useTransform(scrollYProgress, [0, 0.15, 0.22], [0.92, 0.97, 1]);
+    const videoCardRotateX = useTransform(scrollYProgress, [0, 0.22], [12, 0]);
 
-    // Spring smoothing for video card transforms
     // Spring smoothing for video card transforms - Smoother, more relaxed spring
-    const smoothVideoY = useSpring(videoCardY, { stiffness: 70, damping: 35 });
-    const smoothVideoScale = useSpring(videoCardScale, { stiffness: 70, damping: 35 });
-    const smoothVideoRotateX = useSpring(videoCardRotateX, { stiffness: 70, damping: 35 });
+    const smoothVideoY = useSpring(videoCardY, { stiffness: 60, damping: 30 });
+    const smoothVideoScale = useSpring(videoCardScale, { stiffness: 60, damping: 30 });
+    const smoothVideoRotateX = useSpring(videoCardRotateX, { stiffness: 60, damping: 30 });
 
     // Mouse parallax effect - throttled for performance
     const mouseX = useMotionValue(0);
@@ -113,19 +114,34 @@ export default function Hero() {
         };
     }, []);
 
-    // Trigger video autoplay when scroll reaches video card
+    // Handle ESC key to close video modal
     useEffect(() => {
-        const unsubscribe = scrollYProgress.on("change", (latest) => {
-            if (latest > 0.1 && !shouldPlayVideo) {
-                setShouldPlayVideo(true);
+        const handleEsc = (e) => {
+            if (e.key === 'Escape' && isVideoOpen) {
+                setIsVideoOpen(false);
             }
-        });
-        return () => unsubscribe();
-    }, [scrollYProgress, shouldPlayVideo]);
+        };
+
+        window.addEventListener('keydown', handleEsc);
+        return () => window.removeEventListener('keydown', handleEsc);
+    }, [isVideoOpen]);
+
+    // Prevent body scroll when modal is open
+    useEffect(() => {
+        if (isVideoOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [isVideoOpen]);
+
 
     return (
         <>
-            <section id="hero" ref={ref} className="relative min-h-[150vh] flex items-start pt-32 overflow-hidden aurora-mesh">
+            <section id="hero" ref={ref} className="relative min-h-[160vh] flex items-start pt-32 overflow-visible aurora-mesh">
                 {/* Dynamic Wave Background */}
                 <HeroWave />
 
@@ -166,23 +182,8 @@ export default function Hero() {
                     variants={staggerContainer}
                     initial="initial"
                     animate="animate"
-                    className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-8"
+                    className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-28"
                 >
-                    {/* Announcement Badge */}
-                    <motion.div
-                        variants={fadeUp}
-                        whileHover={{ scale: 1.02 }}
-                        className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-border/40 shadow-sm mb-10 cursor-default"
-                    >
-                        <span className="flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-accent-primary to-purple text-white">
-                            <Zap size={10} />
-                        </span>
-                        <span className="text-sm font-medium text-primary font-heading">
-                            Now Available — Early Access Open
-                        </span>
-                        <ArrowRight size={14} className="text-accent-primary" />
-                    </motion.div>
-
                     {/* Main Headline - Clean Typography */}
                     <motion.h1
                         variants={fadeUp}
@@ -202,10 +203,9 @@ export default function Hero() {
                     {/* Subheadline */}
                     <motion.p
                         variants={fadeUp}
-                        className="text-lg md:text-xl lg:text-2xl text-secondary leading-relaxed max-w-2xl mx-auto mb-8 md:mb-12 font-heading font-light px-4"
+                        className="text-xl md:text-2xl lg:text-3xl text-secondary leading-relaxed max-w-3xl mx-auto mb-8 md:mb-12 font-heading font-light px-4"
                     >
-                        Equator revolutionizes how brands and businesses discover influencers, handle customer service, and manage campaigns.
-                        <span className="text-primary font-medium"> Your complete AI marketing partner</span>—always on.
+                        Find creators instantly. Automate engagement. Scale without limits.
                     </motion.p>
 
                     {/* CTA Buttons - Enhanced */}
@@ -222,8 +222,8 @@ export default function Hero() {
                             <span className="relative z-10">Get Started Now</span>
                             <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1.5 transition-transform" />
                         </motion.a>
-                        <motion.a
-                            href="#platform-demo"
+                        <motion.button
+                            onClick={() => setIsVideoOpen(true)}
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
                             className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-surface/90 backdrop-blur-md text-primary rounded-full font-semibold text-base sm:text-lg border border-border hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 transition-all flex items-center justify-center gap-3"
@@ -237,7 +237,7 @@ export default function Hero() {
                                 />
                             </div>
                             See How It Works
-                        </motion.a>
+                        </motion.button>
                     </motion.div>
 
                     {/* Trust Indicators - Launch Day */}
@@ -245,27 +245,6 @@ export default function Hero() {
                         variants={fadeUp}
                         className="flex flex-col items-center gap-6 md:gap-8 px-4"
                     >
-                        {/* Launch Badge */}
-                        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
-                            <div className="flex -space-x-3">
-                                {['bg-gradient-to-br from-accent-primary to-pink-400', 'bg-gradient-to-br from-purple to-violet-400', 'bg-gradient-to-br from-accent-primary to-purple', 'bg-gradient-to-br from-purple to-pink-600', 'bg-gradient-to-br from-accent-secondary to-rose-400'].map((gradient, i) => (
-                                    <motion.div
-                                        key={i}
-                                        initial={{ opacity: 0, scale: 0, x: -20 }}
-                                        animate={{ opacity: 1, scale: 1, x: 0 }}
-                                        transition={{ delay: 0.8 + i * 0.1, type: "spring", stiffness: 200 }}
-                                        className={`w-11 h-11 rounded-full ${gradient} border-3 border-surface flex items-center justify-center text-xs font-bold text-white shadow-lg`}
-                                    >
-                                        {String.fromCharCode(65 + i)}
-                                    </motion.div>
-                                ))}
-                            </div>
-                            <div className="text-left">
-                                <p className="text-base font-bold text-primary font-heading">Be an early adopter</p>
-                                <p className="text-sm text-muted">First month free</p>
-                            </div>
-                        </div>
-
                         {/* Value Props Row */}
                         <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 md:gap-10 w-full sm:w-auto">
                             {[
@@ -294,54 +273,48 @@ export default function Hero() {
                     </motion.div>
                 </motion.div>
 
-                {/* Scroll-Triggered Video Preview Card - Liquid Glass Style */}
+                {/* Scroll-Triggered Video Preview Card - Peeking from Bottom */}
                 <motion.div
                     ref={videoCardRef}
                     style={{
                         y: smoothVideoY,
-                        opacity: videoCardOpacity,
                         scale: smoothVideoScale,
                         rotateX: smoothVideoRotateX,
                         perspective: 1000
                     }}
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-7xl px-6 z-20"
+                    className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-7xl px-6 z-20"
                 >
                     <motion.div
-                        className="relative liquid-glass liquid-glass-glow-pink liquid-glass-chromatic p-2 group card-shine"
+                        onClick={() => setIsVideoOpen(true)}
+                        className="relative liquid-glass liquid-glass-glow-pink liquid-glass-chromatic p-2 group card-shine cursor-pointer"
                         whileHover={{ scale: 1.02, y: -5 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                        style={{ pointerEvents: 'auto' }}
                     >
-                        {/* YouTube Video Embed - Autoplays on scroll */}
+                        {/* Top Edge Glow for Peeking Effect */}
+                        <div className="absolute -top-1 left-0 right-0 h-2 bg-gradient-to-b from-accent-primary/30 to-transparent rounded-t-3xl blur-sm pointer-events-none z-30" />
+                        
+                        {/* Demo Video Placeholder */}
                         <div className="relative aspect-video bg-black rounded-3xl overflow-hidden border border-border/30 shadow-2xl">
-                            {shouldPlayVideo ? (
-                                <iframe
-                                    className="absolute inset-0 w-full h-full"
-                                    src="https://www.youtube.com/embed/your-demo-video-id?autoplay=1&mute=1&loop=1&playlist=your-demo-video-id&controls=1&modestbranding=1&rel=0"
-                                    title="Equator Demo Video"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowFullScreen
-                                    loading="lazy"
-                                />
-                            ) : (
-                                /* Video Placeholder before scroll triggers autoplay */
-                                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface via-surface/95 to-purple/10">
-                                    <div className="text-center">
-                                        <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 animate-pulse">
-                                            <Play size={32} className="text-accent-primary ml-1" />
-                                        </div>
-                                        <p className="text-secondary text-sm">Scroll to play</p>
+                            {/* Video Placeholder with animated background */}
+                            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface via-surface/95 to-purple/10">
+                                <div className="text-center z-10">
+                                    <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 animate-pulse">
+                                        <Play size={32} className="text-accent-primary ml-1" />
                                     </div>
-                                    {/* Animated Background - CSS for performance */}
-                                    <div
-                                        className="absolute w-96 h-96 -top-48 -left-48 bg-accent-primary/20 rounded-full blur-3xl animate-[drift_10s_ease-in-out_infinite]"
-                                        style={{ willChange: 'transform' }}
-                                    />
-                                    <div
-                                        className="absolute w-96 h-96 -bottom-48 -right-48 bg-purple/20 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite_reverse]"
-                                        style={{ willChange: 'transform' }}
-                                    />
+                                    <p className="text-primary font-semibold text-lg mb-2">Platform Demo</p>
+                                    <p className="text-secondary text-sm">See Equator AI in action</p>
                                 </div>
-                            )}
+                                {/* Animated Background - CSS for performance */}
+                                <div
+                                    className="absolute w-96 h-96 -top-48 -left-48 bg-accent-primary/20 rounded-full blur-3xl animate-[drift_10s_ease-in-out_infinite] pointer-events-none"
+                                    style={{ willChange: 'transform' }}
+                                />
+                                <div
+                                    className="absolute w-96 h-96 -bottom-48 -right-48 bg-purple/20 rounded-full blur-3xl animate-[drift_12s_ease-in-out_infinite_reverse] pointer-events-none"
+                                    style={{ willChange: 'transform' }}
+                                />
+                            </div>
                         </div>
 
                         {/* Floating Labels */}
@@ -378,6 +351,65 @@ export default function Hero() {
                     </motion.div>
                 </motion.div>
             </section>
+
+            {/* Fullscreen Video Modal */}
+            <AnimatePresence>
+                {isVideoOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
+                        onClick={() => setIsVideoOpen(false)}
+                    >
+                        {/* Close Button */}
+                        <motion.button
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.8 }}
+                            transition={{ delay: 0.1 }}
+                            onClick={() => setIsVideoOpen(false)}
+                            className="absolute top-6 right-6 z-[10000] w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-colors group"
+                            aria-label="Close video"
+                        >
+                            <X size={24} className="group-hover:rotate-90 transition-transform duration-300" />
+                        </motion.button>
+
+                        {/* Video Container */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                            className="relative w-full max-w-6xl aspect-video"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                                {/* Replace this iframe with your actual video URL */}
+                                <iframe
+                                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&modestbranding=1"
+                                    title="Equator Platform Demo"
+                                    className="w-full h-full"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                />
+                            </div>
+                        </motion.div>
+
+                        {/* Instruction Text */}
+                        <motion.p
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 10 }}
+                            transition={{ delay: 0.2 }}
+                            className="absolute bottom-8 text-white/60 text-sm"
+                        >
+                            Press ESC or click outside to close
+                        </motion.p>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </>
     );
 }

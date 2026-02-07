@@ -1,19 +1,18 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Zap, Users, Target, TrendingUp, BarChart3, Megaphone, Mail, PenTool, Share2, ShoppingBag, Briefcase, Monitor, ShoppingCart, Wallet, Building2, GraduationCap, Palette } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Target, TrendingUp, BarChart3, Megaphone, Mail, PenTool, Share2, ShoppingBag, Briefcase } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
 import CTABanner from '../components/ui/CTABanner';
 
 const fadeInUp = {
-    initial: { opacity: 0, y: 30 },
+    initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
 };
 
 const staggerContainer = {
     animate: {
         transition: {
-            staggerChildren: 0.1
+            staggerChildren: 0.08
         }
     }
 };
@@ -23,95 +22,91 @@ const rolesSolutions = [
     {
         icon: Target,
         title: 'Product Marketing',
-        description: 'Launch products faster with AI-generated positioning, messaging frameworks, and competitive analysis.',
-        features: ['Product Launches', 'Competitive Intel', 'Messaging Guides'],
-        color: 'from-pink-500 to-rose-500'
+        description: 'Positioning, messaging, and competitive analysis.',
+        features: ['Launches', 'GTM Strategy', 'Positioning', 'Competitive Intel'],
+        gradient: 'from-pink-500/10 to-rose-500/5'
     },
     {
         icon: PenTool,
         title: 'Content Marketing',
-        description: 'Scale your content engine with blog posts, whitepapers, and thought leadership pieces.',
-        features: ['Blog Posts', 'Whitepapers', 'SEO Content'],
-        color: 'from-purple-500 to-violet-500'
+        description: 'SEO blogs, whitepapers, and thought leadership.',
+        features: ['Blogs', 'Whitepapers', 'SEO', 'Case Studies'],
+        gradient: 'from-purple/10 to-violet-500/5'
     },
     {
         icon: TrendingUp,
         title: 'Growth Marketing',
-        description: 'Accelerate growth with A/B test copy, landing pages, and conversion-optimized content.',
-        features: ['Landing Pages', 'A/B Testing', 'Conversion Copy'],
-        color: 'from-cyan-500 to-teal-500'
+        description: 'Landing pages and conversion optimization.',
+        features: ['Landing Pages', 'A/B Testing', 'CRO', 'Funnels'],
+        gradient: 'from-teal/10 to-cyan-500/5'
     },
     {
         icon: BarChart3,
         title: 'Performance Marketing',
-        description: 'Create high-converting ad copy across all platforms at scale.',
-        features: ['Ad Copy', 'Campaign Assets', 'Creative Variants'],
-        color: 'from-orange-500 to-amber-500'
+        description: 'High-converting ad copy at scale.',
+        features: ['Ad Copy', 'Variants', 'Multi-Platform', 'Testing'],
+        gradient: 'from-orange/10 to-amber-500/5'
     },
     {
         icon: Megaphone,
         title: 'Brand Marketing',
-        description: 'Maintain brand consistency while scaling creative output across all channels.',
-        features: ['Brand Voice', 'Campaign Themes', 'Creative Briefs'],
-        color: 'from-green-500 to-emerald-500'
+        description: 'Consistent creative with brand-trained AI.',
+        features: ['Brand Voice', 'Campaigns', 'Briefs', 'Guidelines'],
+        gradient: 'from-green/10 to-emerald-500/5'
     },
     {
         icon: Mail,
         title: 'Email Marketing',
-        description: 'Craft personalized email campaigns that drive engagement and conversions.',
-        features: ['Email Sequences', 'Subject Lines', 'Newsletters'],
-        color: 'from-blue-500 to-indigo-500'
+        description: 'Campaigns and sequences that convert.',
+        features: ['Sequences', 'Subject Lines', 'Newsletters', 'Automation'],
+        gradient: 'from-blue-500/10 to-indigo-500/5'
     }
 ];
 
 // Solutions by Use Case
-const useCaseSolutions = [
+const useCases = [
     {
         icon: Share2,
         title: 'Social Media',
-        description: 'Generate engaging posts, threads, and captions across all platforms.',
-        stats: '10x faster content creation'
+        description: 'Posts, threads, and captions for every platform.',
+        stat: '10x faster',
+        gradient: 'from-purple/10 via-purple/5 to-transparent'
     },
     {
         icon: PenTool,
         title: 'Blog & SEO',
-        description: 'Create SEO-optimized articles that rank and drive organic traffic.',
-        stats: '3x more organic traffic'
+        description: 'Articles optimized for search and engagement.',
+        stat: '3x traffic',
+        gradient: 'from-teal/10 via-teal/5 to-transparent'
     },
     {
         icon: Megaphone,
         title: 'Advertising',
-        description: 'Write high-converting ad copy for Google, Meta, LinkedIn, and more.',
-        stats: '40% higher CTR'
+        description: 'High-converting copy for all ad platforms.',
+        stat: '40% CTR',
+        gradient: 'from-orange/10 via-orange/5 to-transparent'
     },
     {
         icon: Mail,
         title: 'Email Campaigns',
-        description: 'Design email sequences that nurture leads and boost conversions.',
-        stats: '25% higher open rates'
+        description: 'Sequences and newsletters that convert.',
+        stat: '25% opens',
+        gradient: 'from-blue-500/10 via-blue-500/5 to-transparent'
     },
     {
         icon: ShoppingBag,
         title: 'E-commerce',
-        description: 'Generate product descriptions, category pages, and promotional copy.',
-        stats: '50% faster listings'
+        description: 'Product descriptions and promotional copy.',
+        stat: '50% faster',
+        gradient: 'from-green/10 via-green/5 to-transparent'
     },
     {
         icon: Briefcase,
-        title: 'Sales Enablement',
-        description: 'Create proposals, case studies, and sales collateral at scale.',
-        stats: '2x more proposals'
+        title: 'Sales Collateral',
+        description: 'Proposals, decks, and one-pagers at scale.',
+        stat: '2x output',
+        gradient: 'from-accent-primary/10 via-accent-primary/5 to-transparent'
     }
-];
-
-// Industries
-const industries = [
-    { name: 'Technology', icon: Monitor, description: 'SaaS, B2B Tech, Developer Tools', color: 'text-blue-500' },
-    { name: 'E-commerce', icon: ShoppingCart, description: 'DTC, Retail, Marketplaces', color: 'text-green' },
-    { name: 'Finance', icon: Wallet, description: 'Fintech, Banking, Insurance', color: 'text-amber-500' },
-    { name: 'Healthcare', icon: Building2, description: 'Health Tech, Pharma, Wellness', color: 'text-red-500' },
-    { name: 'Education', icon: GraduationCap, description: 'EdTech, Universities, Training', color: 'text-purple' },
-    { name: 'Agency', icon: Palette, description: 'Creative, Digital, Marketing', color: 'text-pink-500' }
 ];
 
 export default function Solutions() {
@@ -119,7 +114,7 @@ export default function Solutions() {
         <div className="min-h-screen">
             <PageHeader
                 title="Solutions for Every Team"
-                subtitle="Purpose-built AI tools for marketing professionals. Whether you're a solo marketer or leading an enterprise team, we have the solution for you."
+                subtitle="AI-powered tools for modern marketing teams."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Solutions', href: '/solutions' }
@@ -127,82 +122,19 @@ export default function Solutions() {
             />
 
             {/* Solutions by Role */}
-            <section className="py-24 px-6 relative">
+            <section className="py-20 px-6 relative">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-center mb-16"
+                        className="mb-16"
                     >
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft border border-accent-primary/20 text-accent-primary text-sm font-medium mb-6">
-                            <Users className="w-4 h-4" />
+                        <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
                             By Role
-                        </span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">
-                            Built for Your <span className="text-gradient">Team</span>
                         </h2>
-                        <p className="text-xl text-secondary max-w-2xl mx-auto">
-                            Specialized workflows designed for how modern marketing teams actually work.
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        variants={staggerContainer}
-                        initial="initial"
-                        whileInView="animate"
-                        viewport={{ once: true }}
-                        className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-                    >
-                        {rolesSolutions.map((solution, index) => (
-                            <motion.div
-                                key={solution.title}
-                                variants={fadeInUp}
-                                className="group liquid-glass-card p-8 hover:border-accent-primary/30 transition-all duration-300"
-                            >
-                                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${solution.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                                    <solution.icon className="w-7 h-7 text-white" />
-                                </div>
-                                <h3 className="text-2xl font-bold text-primary mb-3">{solution.title}</h3>
-                                <p className="text-secondary mb-6">{solution.description}</p>
-                                <div className="flex flex-wrap gap-2 mb-6">
-                                    {solution.features.map((feature) => (
-                                        <span key={feature} className="px-3 py-1 rounded-full bg-surface text-sm text-muted border border-border">
-                                            {feature}
-                                        </span>
-                                    ))}
-                                </div>
-                                <Link
-                                    to="/contact"
-                                    className="inline-flex items-center gap-2 text-accent-primary font-medium group-hover:gap-3 transition-all"
-                                >
-                                    Learn More <ArrowRight className="w-4 h-4" />
-                                </Link>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-                </div>
-            </section>
-
-            {/* Solutions by Use Case */}
-            <section className="py-24 px-6 bg-surface/50 relative">
-                <div className="absolute inset-0 bg-grid opacity-30" />
-                <div className="max-w-7xl mx-auto relative">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-center mb-16"
-                    >
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-soft border border-purple/20 text-purple text-sm font-medium mb-6">
-                            <Zap className="w-4 h-4" />
-                            By Use Case
-                        </span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">
-                            Create Any Content, <span className="text-gradient">Instantly</span>
-                        </h2>
-                        <p className="text-xl text-secondary max-w-2xl mx-auto">
-                            From social posts to enterprise proposals, our AI handles it all.
+                        <p className="text-lg text-secondary max-w-2xl">
+                            Purpose-built workflows for your marketing discipline.
                         </p>
                     </motion.div>
 
@@ -213,24 +145,32 @@ export default function Solutions() {
                         viewport={{ once: true }}
                         className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
                     >
-                        {useCaseSolutions.map((useCase, index) => (
+                        {rolesSolutions.map((solution) => (
                             <motion.div
-                                key={useCase.title}
+                                key={solution.title}
                                 variants={fadeInUp}
-                                className="group relative p-6 rounded-2xl border border-border bg-background hover:border-purple/30 transition-all duration-300"
+                                className="group liquid-glass-card p-6 hover:border-accent-primary/30 transition-all duration-300"
                             >
-                                <div className="flex items-start gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-purple-soft flex items-center justify-center flex-shrink-0">
-                                        <useCase.icon className="w-6 h-6 text-purple" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-primary mb-2">{useCase.title}</h3>
-                                        <p className="text-secondary text-sm mb-3">{useCase.description}</p>
-                                        <span className="inline-flex items-center gap-1 text-sm font-medium text-green">
-                                            <TrendingUp className="w-4 h-4" />
-                                            {useCase.stats}
+                                {/* Icon */}
+                                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${solution.gradient} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform`}>
+                                    <solution.icon className="w-6 h-6 text-primary" strokeWidth={1.5} />
+                                </div>
+
+                                {/* Title & Description */}
+                                <h3 className="text-xl font-semibold text-primary mb-2">
+                                    {solution.title}
+                                </h3>
+                                <p className="text-sm text-secondary mb-4">
+                                    {solution.description}
+                                </p>
+
+                                {/* Features */}
+                                <div className="flex flex-wrap gap-1.5">
+                                    {solution.features.map((feature) => (
+                                        <span key={feature} className="px-2 py-1 text-xs rounded-md bg-surface/60 text-muted border border-border/50">
+                                            {feature}
                                         </span>
-                                    </div>
+                                    ))}
                                 </div>
                             </motion.div>
                         ))}
@@ -238,24 +178,23 @@ export default function Solutions() {
                 </div>
             </section>
 
-            {/* Industries */}
-            <section className="py-24 px-6 relative">
-                <div className="max-w-7xl mx-auto">
+            {/* Use Cases Grid */}
+            <section className="py-20 px-6 bg-surface/30 relative overflow-hidden">
+                {/* Subtle background gradient */}
+                <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/5 via-transparent to-purple/5 pointer-events-none" />
+
+                <div className="max-w-7xl mx-auto relative">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-center mb-16"
+                        className="mb-16"
                     >
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-soft border border-teal/20 text-teal text-sm font-medium mb-6">
-                            <Briefcase className="w-4 h-4" />
-                            By Industry
-                        </span>
-                        <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">
-                            Trusted Across <span className="text-gradient">Industries</span>
+                        <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+                            By Use Case
                         </h2>
-                        <p className="text-xl text-secondary max-w-2xl mx-auto">
-                            Industry-specific templates and workflows for your vertical.
+                        <p className="text-lg text-secondary max-w-2xl">
+                            Create any content type, instantly.
                         </p>
                     </motion.div>
 
@@ -264,33 +203,50 @@ export default function Solutions() {
                         initial="initial"
                         whileInView="animate"
                         viewport={{ once: true }}
-                        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6"
+                        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
                     >
-                        {industries.map((industry) => {
-                            const IconComponent = industry.icon;
-                            return (
-                                <motion.div
-                                    key={industry.name}
-                                    variants={fadeInUp}
-                                    className="group text-center p-6 rounded-2xl border border-border bg-surface/50 hover:border-teal/30 hover:bg-surface transition-all duration-300 cursor-pointer"
-                                >
-                                    <div className={`w-14 h-14 mx-auto rounded-2xl bg-surface border border-border flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                                        <IconComponent className={`w-7 h-7 ${industry.color}`} />
+                        {useCases.map((useCase) => (
+                            <motion.div
+                                key={useCase.title}
+                                variants={fadeInUp}
+                                className="group relative liquid-glass-card p-6 hover:border-accent-primary/30 transition-all duration-300 overflow-hidden"
+                            >
+                                {/* Gradient background on hover */}
+                                <div className={`absolute inset-0 bg-gradient-to-br ${useCase.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+
+                                {/* Content */}
+                                <div className="relative">
+                                    <div className="flex items-start gap-4 mb-4">
+                                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-primary/10 to-purple/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                            <useCase.icon className="w-6 h-6 text-accent-primary" strokeWidth={1.5} />
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <h3 className="text-lg font-semibold text-primary mb-1">
+                                                {useCase.title}
+                                            </h3>
+                                            <p className="text-xs text-green font-medium">
+                                                {useCase.stat}
+                                            </p>
+                                        </div>
                                     </div>
-                                    <h3 className="font-bold text-primary mb-1">{industry.name}</h3>
-                                    <p className="text-xs text-muted">{industry.description}</p>
-                                </motion.div>
-                            );
-                        })}
+                                    <p className="text-sm text-secondary">
+                                        {useCase.description}
+                                    </p>
+                                </div>
+
+                                {/* Corner accent */}
+                                <div className="absolute -bottom-8 -right-8 w-24 h-24 rounded-full bg-gradient-to-br from-accent-primary/10 to-purple/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            </motion.div>
+                        ))}
                     </motion.div>
                 </div>
             </section>
 
             <CTABanner
-                title="Ready to Transform Your Marketing?"
-                subtitle="Join thousands of marketers already using AI to 10x their content output."
+                title="Ready to Get Started?"
+                subtitle="Join thousands of marketing teams using AI."
                 primaryCTA={{ label: 'Start Free Trial', href: '/contact' }}
-                secondaryCTA={{ label: 'Talk to Sales', href: '/contact' }}
+                secondaryCTA={{ label: 'View Pricing', href: '/pricing' }}
             />
         </div>
     );

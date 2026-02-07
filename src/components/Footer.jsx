@@ -38,36 +38,19 @@ export default function Footer() {
   };
 
   const footerLinks = {
-    Platform: [
-      { label: 'AI Content Engine', href: '/solutions' },
-      { label: 'Brand Voice AI', href: '/solutions' },
-      { label: 'Analytics & Insights', href: '/solutions' },
-      { label: 'Integrations', href: '/solutions' },
-      { label: 'API Access', href: '/solutions' },
-    ],
-    Solutions: [
-      { label: 'Product Marketing', href: '/solutions' },
-      { label: 'Content Teams', href: '/solutions' },
-      { label: 'Growth Marketing', href: '/solutions' },
-      { label: 'Enterprise', href: '/solutions' },
+    Product: [
+      { label: 'Solutions', href: '/solutions' },
+      { label: 'Pricing', href: '/pricing' },
     ],
     Resources: [
-      { label: 'Blog', href: '/resources' },
-      { label: 'Customer Stories', href: '/resources' },
-      { label: 'Academy', href: '/resources' },
-      { label: 'Community', href: '/resources' },
-      { label: 'Templates', href: '/resources' },
+      { label: 'Resources', href: '/resources' },
+      { label: 'Help Center', href: '/contact' },
     ],
     Company: [
-      { label: 'About Us', href: '/company' },
-      { label: 'Careers', href: '/company', badge: "We're hiring!" },
-      { label: 'Press', href: '/company' },
+      { label: 'About', href: '/company' },
       { label: 'Contact', href: '/contact' },
     ],
-    Support: [
-      { label: 'Help Center', href: '/contact' },
-      { label: 'Status', href: '/contact' },
-      { label: 'Security', href: '/company' },
+    Legal: [
       { label: 'Privacy Policy', href: '/company' },
       { label: 'Terms of Service', href: '/company' },
     ],
@@ -236,10 +219,6 @@ export default function Footer() {
             <Link to="/company" className="hover:text-primary transition-colors">Terms</Link>
             <Link to="/company" className="hover:text-primary transition-colors">Cookies</Link>
             <Link to="/company" className="hover:text-primary transition-colors">Sitemap</Link>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green animate-pulse" />
-              <span className="text-green text-xs font-medium">All Systems Operational</span>
-            </div>
           </div>
         </div>
       </div>
