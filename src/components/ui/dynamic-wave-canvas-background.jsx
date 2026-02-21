@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const HeroWave = () => {
+const HeroWave = ({ lowPerformance = false }) => {
   const canvasRef = useRef(null);
   const [isVisible, setIsVisible] = useState(true);
   const isScrollingRef = useRef(false);
@@ -10,10 +10,13 @@ const HeroWave = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', {
+      alpha: false,
+      desynchronized: true // Allow off-main-thread rendering
+    });
 
     let width, height, imageData, data;
-    const SCALE = 2.5; // Slightly higher scale for less pixels to compute
+    const SCALE = lowPerformance ? 4 : 3; // Higher scale for less pixels to compute
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -70,7 +73,7 @@ const HeroWave = () => {
 
     let animationId;
     let lastFrameTime = 0;
-    const targetFPS = 24; // Reduced from 30 for smoother scrolling
+    const targetFPS = lowPerformance ? 20 : 30; // Adjust FPS based on performance mode
     const frameInterval = 1000 / targetFPS;
 
     const render = (currentTime) => {
@@ -97,19 +100,20 @@ const HeroWave = () => {
           let a = 0;
           let d = 0;
 
-          // Reduced iterations from 4 to 3 for better performance
-          for (let i = 0; i < 3; i++) {
-            a += fastCos(i - d + time * 0.5 - a * u_x);
+          // Adaptive iterations based on performance mode
+          const iterations = lowPerformance ? 2 : 3;
+          for (let i = 0; i < iterations; i++) {
+            a += fastCos(i - d + time * 1.0 - a * u_x);
             d += fastSin(i * u_y + a);
           }
 
           const wave = (fastSin(a) + fastCos(d)) * 0.5;
           const intensity = 0.35 + 0.35 * wave;
-          const baseVal = 0.12 + 0.12 * fastCos(u_x + u_y + time * 0.3);
+          const baseVal = 0.12 + 0.12 * fastCos(u_x + u_y + time * 0.6);
 
-          const pinkAccent = 0.25 * fastSin(a * 1.5 + time * 0.2);
-          const purpleAccent = 0.2 * fastCos(d * 2 + time * 0.1);
-          const warmAccent = 0.15 * fastSin(a + d + time * 0.15);
+          const pinkAccent = 0.25 * fastSin(a * 1.5 + time * 0.4);
+          const purpleAccent = 0.2 * fastCos(d * 2 + time * 0.25);
+          const warmAccent = 0.15 * fastSin(a + d + time * 0.35);
 
           const r = Math.max(0, Math.min(1, baseVal + pinkAccent * 1.2 + warmAccent * 0.5)) * intensity;
           const g = Math.max(0, Math.min(1, baseVal * 0.85 + purpleAccent * 0.3)) * intensity;
@@ -125,7 +129,8 @@ const HeroWave = () => {
 
       ctx.putImageData(imageData, 0, 0);
       if (SCALE > 1) {
-        ctx.imageSmoothingEnabled = false;
+        ctx.imageSmoothingEnabled = true; // Enable smoothing for better quality
+        ctx.imageSmoothingQuality = 'low'; // Use low quality for better performance
         ctx.drawImage(canvas, 0, 0, width, height, 0, 0, canvas.width, canvas.height);
       }
 
@@ -167,7 +172,11 @@ const HeroWave = () => {
       className="absolute inset-0 w-full h-full opacity-60"
       style={{
         mixBlendMode: 'multiply',
-        contain: 'strict'
+        contain: 'strict',
+        willChange: 'transform',
+        transform: 'translateZ(0)', // Force GPU acceleration
+        backfaceVisibility: 'hidden',
+        perspective: 1000
       }}
     />
   );

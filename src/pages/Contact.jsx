@@ -103,7 +103,7 @@ export default function Contact() {
             setIsSubmitted(true);
         } catch (err) {
             console.error('Form submission error:', err);
-            setError('Something went wrong. Please try again or email us at hello@equator.ai');
+            setError('Something went wrong. Please try again or email us at equator735@gmail.com');
         } finally {
             setIsSubmitting(false);
         }

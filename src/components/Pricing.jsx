@@ -195,7 +195,7 @@ export default function Pricing() {
                 >
                     <p className="text-secondary mb-3">Need custom pricing for your business?</p>
                     <a
-                        href="mailto:hello@equator.ai"
+                        href="mailto:equator735@gmail.com"
                         className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark transition-colors font-medium"
                     >
                         Contact us <ArrowRight size={14} />

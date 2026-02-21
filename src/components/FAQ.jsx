@@ -132,7 +132,7 @@ export default function FAQ() {
         >
           <p className="text-primary font-semibold mb-2">Still have questions?</p>
           <p className="text-secondary text-sm mb-4">Can't find the answer you're looking for? Reach out to our team.</p>
-          <a href="mailto:hello@equator.ai" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-surface rounded-full font-semibold text-sm hover:bg-secondary transition-colors">
+          <a href="mailto:equator735@gmail.com" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-surface rounded-full font-semibold text-sm hover:bg-secondary transition-colors">
             Contact support
           </a>
         </motion.div>
