@@ -18,7 +18,7 @@ export default function CTABanner({
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="liquid-glass p-12 md:p-16 rounded-3xl text-center relative overflow-hidden"
                 >
                     {/* Decorative elements */}
@@ -28,7 +28,7 @@ export default function CTABanner({
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                         className="relative"
                     >
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft border border-accent-primary/20 text-accent-primary text-sm font-medium mb-6">

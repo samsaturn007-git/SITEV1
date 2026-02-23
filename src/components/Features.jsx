@@ -4,22 +4,22 @@ import { Brain, Users2, Zap, BarChart3, MessageSquare, Sparkles, Check, ArrowRig
 
 // Quick process steps
 const STEPS = [
-    { number: "01", title: "Upload Products", description: "Share your catalog, AI learns your brand", icon: Upload },
-    { number: "02", title: "AI Matches Creators", description: "Data-driven creator recommendations", icon: Users2 },
-    { number: "03", title: "AI Handles Everything", description: "Briefs, conversations, optimization", icon: MessageSquare },
-    { number: "04", title: "Watch Revenue Grow", description: "Real-time tracking & insights", icon: TrendingUp }
+    { number: "01", title: "Upload Your Catalog", description: "AI maps your brand DNA, products, and audience", icon: Upload },
+    { number: "02", title: "AI Finds Your Creators", description: "Matched by conversion data, not vanity metrics", icon: Users2 },
+    { number: "03", title: "Autopilot Activates", description: "Briefs sent, DMs answered, campaigns live", icon: MessageSquare },
+    { number: "04", title: "Track Every Rupee", description: "Per-creator sales attribution in real time", icon: TrendingUp }
 ];
 
 const FEATURES = [
     {
         id: 'matching',
         badge: "AI Matching",
-        title: "AI Matches Creators Who Drive Sales",
-        description: "Our algorithm analyzes 2,000+ verified creators across content style, audience demographics, and engagement patterns.",
+        title: "Matched by Conversions, Not Followers",
+        description: "Most platforms rank creators by reach. Ours ranks by revenue generated. Our algorithm scores 2,000+ verified creators on actual sales performance, audience overlap, and brand fit.",
         bullets: [
-            "Conversion-based scoring",
-            "1K+ followers accepted",
-            "Smart brand DNA matching"
+            "Conversion-first scoring algorithm",
+            "Micro-creators (1K+) outperform macro on ROI",
+            "Brand DNA analysis for authentic partnerships"
         ],
         icon: Brain,
         color: "from-accent-primary to-purple"
@@ -27,12 +27,12 @@ const FEATURES = [
     {
         id: 'assistant',
         badge: "24/7 AI Assistant",
-        title: "Never Miss a Customer Again",
-        description: "AI handles WhatsApp and Instagram inquiries instantly—answering questions about products, pricing, availability, and delivery.",
+        title: "Every DM Answered. Every Sale Captured.",
+        description: "Your customers message at midnight. On Sundays. During festivals. Equator's AI handles every WhatsApp and Instagram inquiry instantly—product questions, pricing, COD, delivery—in the language your customers actually speak.",
         bullets: [
-            "Responds in seconds",
-            "Hindi-English code-mixing",
-            "Context-aware replies"
+            "Sub-10-second response time",
+            "Native Hindi-English code-switching",
+            "Smart escalation to your team when needed"
         ],
         icon: MessageSquare,
         color: "from-purple to-accent-secondary"
@@ -40,25 +40,25 @@ const FEATURES = [
     {
         id: 'briefs',
         badge: "Smart Briefs",
-        title: "AI-Generated Content Direction",
-        description: "Get specific content directions tailored to your products and audience—from product showcases to customer testimonials.",
+        title: "Creators Get a Script, Not a Guessing Game",
+        description: "No more back-and-forth. AI generates detailed content briefs with predicted engagement, optimal posting times, and brand-safe talking points—so creators know exactly what to make and when to post.",
         bullets: [
-            "Data-driven recommendations",
-            "Brand-consistent messaging",
-            "Clear creator direction"
+            "Engagement-predicted content angles",
+            "Posting time optimization by audience",
+            "Brand voice guardrails built in"
         ],
         icon: Zap,
         color: "from-accent-secondary to-accent-primary"
     },
     {
         id: 'analytics',
-        badge: "Analytics",
-        title: "Know Exactly What's Working",
-        description: "Complete transparency on which creator drove which sales. AI learns and optimizes continuously.",
+        badge: "Revenue Attribution",
+        title: "Every Sale Traced to the Creator Who Earned It",
+        description: "No guesswork. No vanity dashboards. See which creator drove which sale, their conversion rate, cost per acquisition, and true ROI—all in real time. The AI uses this data to get smarter every week.",
         bullets: [
-            "Real-time attribution",
-            "Performance insights",
-            "Continuous optimization"
+            "Per-creator revenue tracking",
+            "Cost per acquisition by campaign",
+            "Self-optimizing creator recommendations"
         ],
         icon: BarChart3,
         color: "from-accent-primary to-purple"
@@ -409,7 +409,7 @@ export default function Features() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="text-center mb-8 md:mb-12"
                 >
                     <span className="badge mb-4 md:mb-6">
@@ -417,10 +417,10 @@ export default function Features() {
                         How It Works
                     </span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
-                        Your AI <span className="gradient-text-animated">growth team</span>
+                        Your AI <span className="gradient-text-animated">creator ops team</span>
                     </h2>
                     <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
-                        Four steps to revolutionize your business marketing.
+                        From discovery to revenue—four steps, fully automated.
                     </p>
                 </motion.div>
 
@@ -434,7 +434,7 @@ export default function Features() {
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.4, delay: idx * 0.1 }}
-                                viewport={{ once: true }}
+                                viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                                 className="relative group"
                             >
                                 <div className="p-5 rounded-xl border border-border bg-surface/50 hover:border-accent-primary/30 transition-colors h-full">
@@ -459,7 +459,7 @@ export default function Features() {
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start"
                 >
                     {/* Feature Tabs */}
@@ -562,7 +562,7 @@ export default function Features() {
                             className="p-6 rounded-2xl bg-surface border border-border relative overflow-hidden"
                             initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                         >
                             {/* Window header */}
                             <div className="flex items-center gap-2 mb-6 pb-4 border-b border-border">

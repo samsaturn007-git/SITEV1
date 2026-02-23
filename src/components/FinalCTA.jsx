@@ -19,7 +19,7 @@ export default function FinalCTA() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 200px 0px" }}
           className="text-center"
         >
           {/* Badge */}
@@ -29,12 +29,12 @@ export default function FinalCTA() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight font-heading px-2">
-            Ready to <span className="hero-title-accent">revolutionize</span>
+            Stop paying for <span className="hero-title-accent">impressions.</span>
             <br className="hidden sm:block" />
-            <span className="sm:hidden"> </span>your marketing?
+            <span className="sm:hidden"> </span>Start paying for sales.
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-8 sm:mb-12 font-light px-4">
-            Join forward-thinking brands and businesses using AI to transform their marketing. Early adopters get their first month free.
+            Creators who convert. AI that never sleeps. Attribution you can trust. Your first month is on us.
           </p>
 
           {/* CTA Buttons */}
@@ -59,7 +59,7 @@ export default function FinalCTA() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 200px 0px" }}
             className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-6 text-sm text-white/80 px-4"
           >
             <div className="flex items-center gap-2">
@@ -82,14 +82,14 @@ export default function FinalCTA() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 200px 0px" }}
           className="mt-16 grid grid-cols-3 gap-4"
         >
           {[Zap, Shield, Sparkles].map((Icon, idx) => {
             const stats = [
-              { number: "24/7", label: "AI Always On" },
-              { number: "80%", label: "Cost Savings" },
-              { number: "2,000+", label: "Creators Ready" }
+              { number: "24/7", label: "AI Customer Support" },
+              { number: "80%", label: "Cheaper Than Agencies" },
+              { number: "2,000+", label: "Verified Creators" }
             ];
             return (
               <div

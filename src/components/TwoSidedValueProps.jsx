@@ -7,66 +7,66 @@ export default function TwoSidedValueProps() {
 
   const businessValue = [
     {
-      title: "80% Cost Savings",
-      description: "Replace ₹75K/month agencies with ₹5K AI + commission. Pay only for results.",
+      title: "80% Cheaper Than Agencies",
+      description: "₹5K/month + commission on actual sales. No ad budget needed. No retainer that drains cash while you wait for unclear results.",
       icon: Wallet
     },
     {
-      title: "Never Miss a Customer",
-      description: "24/7 AI handles every WhatsApp & Instagram inquiry. No more lost sales.",
+      title: "Every DM Answered, 24/7",
+      description: "AI handles WhatsApp & Instagram inquiries around the clock—products, pricing, COD, delivery. No customer left waiting.",
       icon: Smartphone
     },
     {
-      title: "Build Real Brand Presence",
-      description: "Create lasting relationships with authentic creators in your niche.",
+      title: "Authentic Creator Relationships",
+      description: "Build a network of creators who genuinely align with your brand. Real endorsements convert better than any ad copy.",
       icon: Users2
     },
     {
-      title: "Real ROI Transparency",
-      description: "Know exactly which creator drove which sale. No guesswork, pure data.",
+      title: "Per-Creator Revenue Attribution",
+      description: "Track every sale back to the creator who drove it. See conversion rates, CPA, and true ROI—not vanity metrics.",
       icon: BarChart3
     },
     {
-      title: "Get Started in Minutes",
-      description: "Upload products, set preferences. AI handles the rest. No technical skills needed.",
+      title: "Live in 48 Hours",
+      description: "Upload your catalog, set preferences, and your first creator matches are ready. No onboarding calls, no technical setup.",
       icon: Zap
     },
     {
       title: "First Month Free",
-      description: "Try everything risk-free. No credit card required to start.",
+      description: "Full access, zero risk. No credit card required. See real results before you pay a single rupee.",
       icon: TrendingUp
     }
   ];
 
   const creatorValue = [
     {
-      title: "Earn From Your Content",
-      description: "Get paid for creating content you're already making. Real commissions on sales.",
+      title: "Get Paid for What You Already Do",
+      description: "Turn your content into a revenue stream. Earn real commissions on every sale your content drives—not just flat fees.",
       icon: Banknote
     },
     {
-      title: "1K+ Followers Welcome",
-      description: "No gatekeeping. We believe in emerging talent. Authentic beats inflated.",
+      title: "1K+ Followers Is Enough",
+      description: "No 10K gatekeeping. Micro-creators with engaged audiences consistently outperform bigger accounts on conversion rate.",
       icon: Star
     },
     {
-      title: "Perfect Brief. Every Time.",
-      description: "Detailed content direction so you know exactly what to create. No guesswork.",
+      title: "Know Exactly What to Create",
+      description: "AI-generated briefs with content angles, posting times, and brand guidelines. No more guessing what the brand wants.",
       icon: FileText
     },
     {
-      title: "Transparent Payments",
-      description: "Earn 8-12% of every sale you drive. See exactly what you earned. Automatic monthly payments.",
+      title: "See Every Rupee You Earn",
+      description: "8-12% commission on every sale. Real-time earnings dashboard. Automatic payouts on the 5th—no chasing invoices.",
       icon: CheckCircle
     },
     {
-      title: "Learn What Converts",
-      description: "Get real data on what content performs. Grow your personal brand stronger.",
+      title: "Data That Grows Your Brand",
+      description: "See which content types convert, what posting times work, and how your audience responds. Use Equator data to level up everywhere.",
       icon: Target
     },
     {
-      title: "Flexibility & Control",
-      description: "Decline brands that don't fit you. AI learns your preferences.",
+      title: "Choose Who You Work With",
+      description: "Decline brands that don't fit your style. The AI learns your preferences and only sends you relevant opportunities.",
       icon: Palette
     }
   ];
@@ -79,17 +79,17 @@ export default function TwoSidedValueProps() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 200px 0px" }}
           className="text-center mb-8 md:mb-12"
         >
           <span className="badge mb-4 md:mb-6">
             Built for Both Sides
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
-            Revolutionizing <span className="hero-title-accent gradient-text-animated">business marketing</span> at scale
+            One platform. <span className="hero-title-accent gradient-text-animated">Two sides winning.</span>
           </h2>
           <p className="text-lg md:text-xl lg:text-2xl text-secondary max-w-2xl mx-auto font-light px-4">
-            Empowering brands and businesses to grow through AI-powered creator partnerships.
+            Brands get sales-driven creators. Creators get brands that pay fairly. AI handles everything in between.
           </p>
         </motion.div>
 

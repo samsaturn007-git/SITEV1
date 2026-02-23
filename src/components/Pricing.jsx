@@ -4,19 +4,19 @@ import TiltCard from './ui/TiltCard';
 
 export default function Pricing() {
     const businessFeatures = [
-        "Unlimited creator matching",
-        "AI content brief generation",
-        "24/7 AI sales assistant",
-        "Real-time analytics",
-        "Priority support"
+        "Unlimited AI creator matching & outreach",
+        "Auto-generated content briefs with engagement predictions",
+        "24/7 AI sales assistant on WhatsApp & Instagram",
+        "Per-creator revenue attribution dashboard",
+        "Priority support + onboarding in 48 hours"
     ];
 
     const creatorFeatures = [
-        "No minimum followers (1K+)",
-        "AI-matched brand deals",
-        "Detailed content briefs",
-        "Real-time earnings tracking",
-        "Monthly auto-payments"
+        "Join with 1K+ followers—no gatekeeping",
+        "AI matches you with brands in your niche",
+        "Ready-to-shoot content briefs with posting strategy",
+        "Real-time earnings dashboard per brand deal",
+        "Automatic monthly payouts on the 5th"
     ];
 
     return (
@@ -30,7 +30,7 @@ export default function Pricing() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="text-center mb-10 md:mb-16"
                 >
                     <span className="badge mb-4 md:mb-6">
@@ -38,10 +38,10 @@ export default function Pricing() {
                         Pricing
                     </span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-heading px-2">
-                        Simple, transparent <span className="gradient-text-animated">pricing</span>
+                        No ad budget. No agency <span className="gradient-text-animated">retainer.</span>
                     </h2>
                     <p className="text-lg md:text-xl text-secondary max-w-xl mx-auto px-4">
-                        No hidden fees. Pay only for results.
+                        You pay when creators drive sales. That's it. No monthly ad spend, no hidden platform fees.
                     </p>
                 </motion.div>
 
@@ -53,7 +53,7 @@ export default function Pricing() {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                         className="relative"
                     >
 
@@ -111,7 +111,7 @@ export default function Pricing() {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.1 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                         className="relative"
                     >
                         <TiltCard
@@ -168,7 +168,7 @@ export default function Pricing() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="flex flex-wrap justify-center gap-x-10 gap-y-4 text-sm text-muted"
                 >
                     <div className="flex items-center gap-2">
@@ -190,7 +190,7 @@ export default function Pricing() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="mt-16 text-center"
                 >
                     <p className="text-secondary mb-3">Need custom pricing for your business?</p>

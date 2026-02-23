@@ -158,7 +158,7 @@ export default function Hero() {
                     variants={staggerContainer}
                     initial="initial"
                     animate="animate"
-                    className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-4"
+                    className="relative z-10 max-w-6xl mx-auto px-6 text-center pt-4 pb-16 md:pb-24"
                 >
                     {/* Badge - AI Automation */}
                     <motion.div
@@ -173,7 +173,7 @@ export default function Hero() {
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent-primary/10 via-purple/10 to-accent-secondary/10 border border-accent-primary/20 backdrop-blur-sm"
                         >
                             <span className="text-sm font-semibold bg-gradient-to-r from-accent-primary via-purple to-accent-secondary bg-clip-text text-transparent">
-                                AI-Powered Creator Discovery
+                                The Creator Marketing Engine
                             </span>
                         </motion.div>
                     </motion.div>
@@ -184,12 +184,12 @@ export default function Hero() {
                         className="hero-title text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold mb-6 md:mb-8 px-2"
                     >
                         <span className="text-primary block mb-1 md:mb-2">
-                            The AI platform
+                            Creators sell.
                         </span>
                         <span className="block">
-                            <span className="text-primary">for </span>
+                            <span className="text-primary">AI </span>
                             <span className="hero-title-accent gradient-text-animated">
-                                ambitious brands
+                                runs everything else.
                             </span>
                         </span>
                     </motion.h1>
@@ -199,7 +199,7 @@ export default function Hero() {
                         variants={fadeUp}
                         className="text-xl md:text-2xl lg:text-3xl text-secondary leading-relaxed max-w-3xl mx-auto mb-8 md:mb-12 font-heading font-light px-4"
                     >
-                        Find creators instantly. Automate engagement. Scale without limits.
+                        AI matches your brand with creators who convert, handles every customer DM, and tracks every rupee back to the creator who earned it.
                     </motion.p>
 
                     {/* CTA Buttons - Enhanced */}
@@ -251,7 +251,7 @@ export default function Hero() {
                         perspective: 1200,
                         transformOrigin: 'center top',
                     }}
-                    className="absolute top-[78vh] left-1/2 -translate-x-1/2 w-full max-w-6xl px-4 sm:px-6 z-20"
+                    className="absolute top-[85vh] left-1/2 -translate-x-1/2 w-full max-w-6xl px-4 sm:px-6 z-20"
                 >
                     {/* Outer glow frame */}
                     <motion.div

@@ -7,36 +7,44 @@ export default function FAQ() {
 
   const faqs = [
     {
-      q: "How does AI handle customer conversations? Is it safe?",
-      a: "Equator's AI is trained specifically for modern brands and e-commerce businesses. It understands context, handles Hindi-English code-switching natively, and can escalate to human team members when needed. All data is encrypted and never shared. You maintain full control and can review/override any AI response."
+      q: "How is Equator different from running paid ads or using an ad platform?",
+      a: "Ad platforms help you spend money on impressions and clicks. Equator helps you build a creator-driven sales channel where real people promote your products to their engaged audiences. You don't pay for impressions—you pay commission on actual sales. Creator content also has a longer shelf life than ads: a single Instagram reel can drive sales for weeks, while an ad stops the moment your budget runs out."
+    },
+    {
+      q: "How does the AI customer assistant actually work? Is it safe?",
+      a: "Equator's AI handles every WhatsApp and Instagram DM your brand receives—product questions, pricing, COD availability, delivery status. It speaks Hindi-English natively (code-switching included), responds in under 10 seconds, and can escalate complex queries to your human team. You maintain full control: review conversations, set guardrails, and override any response. All data is encrypted end-to-end."
     },
     {
       q: "What if creators produce bad content?",
-      a: "Our quality assurance system reviews content before posting. You can approve every piece before it goes live. Plus, the AI learns what works for your brand over time and automatically matches with higher-quality creators in future collaborations."
+      a: "Every piece goes through your approval before posting. The AI also learns what content performs for your brand over time—matching you with higher-quality creators and generating sharper briefs with each campaign. Poor performers naturally get filtered out by the conversion-based ranking system."
     },
     {
       q: "How do you track which sales came from which creator?",
-      a: "Every creator gets a unique tracking link and code. When customers purchase using that link/code, we attribute 100% of that sale to that creator. You see real-time analytics showing revenue, conversion rate, and ROI for each creator partnership."
+      a: "Every creator gets a unique tracking link and discount code. When a customer purchases through that link or uses that code, the sale is attributed to that specific creator in real time. You see revenue, conversion rate, cost per acquisition, and true ROI for every creator partnership—no guesswork."
     },
     {
       q: "Do I need 10K followers to join as a creator?",
-      a: "No. We accept creators with 1K+ followers. We believe emerging creators with authentic audiences often drive better engagement than accounts with inflated follower counts."
+      a: "No. We accept creators with 1K+ followers. Our data shows micro-creators with authentic, engaged audiences consistently outperform larger accounts on conversion rate. We rank creators by sales generated, not follower count."
     },
     {
       q: "How much can creators actually earn?",
-      a: "Typically ₹15,000-₹40,000 monthly, depending on your follower count and engagement rate. You earn 8-12% of every sale you drive (brands pay us 15%, you keep the majority). Payments are transparent and automatic on the 5th of each month."
+      a: "Typically ₹15,000-₹40,000 monthly, depending on audience quality and engagement rate. You earn 8-12% of every sale you drive. Payments are transparent, tracked in real time, and paid automatically on the 5th of each month."
     },
     {
       q: "How long does it take to see results?",
-      a: "Most businesses see first sales within 2-3 weeks. Significant growth (2-3x) typically happens in 3-4 months. The AI gets smarter with every collaboration, so month 6 results beat month 1 results."
+      a: "Most businesses see first creator-driven sales within 2-3 weeks. The AI improves with every collaboration—optimizing creator selection, brief quality, and posting strategy. By month 3-4, brands typically see 2-3x growth compared to month 1."
+    },
+    {
+      q: "Why not just hire an agency or use an ad automation tool?",
+      a: "Agencies charge ₹50K-₹75K/month with vague ROI reports. Ad tools automate your spend but still require you to create content, write copy, and manage budgets. Equator replaces both: AI handles creator discovery, outreach, content briefs, customer conversations, and sales attribution—for ₹5K/month plus commission on results. You pay for outcomes, not promises."
     },
     {
       q: "What if I want to cancel?",
-      a: "Cancel anytime. No long-term contracts. You only pay commission on actual sales, so there's zero risk."
+      a: "Cancel anytime. No long-term contracts, no cancellation fees. You only pay commission on sales that actually happened, so there's zero risk."
     },
     {
       q: "Is my data private?",
-      a: "Yes. All data is encrypted with enterprise-grade security. We comply with India's digital privacy laws. You can request a full data export anytime and we'll delete your data within 30 days if you leave."
+      a: "Yes. All data is encrypted in transit and at rest. We comply with India's DPDP Act. You own your data—export it anytime, and we'll delete everything within 30 days if you leave."
     }
   ];
 
@@ -58,7 +66,7 @@ export default function FAQ() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 200px 0px" }}
           className="text-center mb-8 md:mb-12"
         >
           <span className="badge mb-4 md:mb-6">
@@ -84,7 +92,7 @@ export default function FAQ() {
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                 className="liquid-glass-card overflow-hidden group"
               >
                 <button
@@ -127,7 +135,7 @@ export default function FAQ() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 200px 0px" }}
           className="text-center mt-12 liquid-glass liquid-glass-glow-pink p-8"
         >
           <p className="text-primary font-semibold mb-2">Still have questions?</p>
@@ -142,11 +150,11 @@ export default function FAQ() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 200px 0px" }}
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           {[
-            { icon: Shield, title: "Enterprise Security", desc: "End-to-end encryption" },
+            { icon: Shield, title: "Data Security", desc: "End-to-end encryption" },
             { icon: Lock, title: "Privacy First", desc: "Your data stays yours" },
             { icon: CheckCircle, title: "Verified Creators", desc: "Quality guaranteed" },
             { icon: MapPin, title: "Starting in Mumbai", desc: "Expanding across India" }

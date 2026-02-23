@@ -3,8 +3,6 @@ import LogoCloud from '../components/LogoCloud';
 import ProblemSection from '../components/ProblemSection';
 import Features from '../components/Features';
 import TwoSidedValueProps from '../components/TwoSidedValueProps';
-import IntegrationsSection from '../components/IntegrationsSection';
-import PlatformArchitecture from '../components/PlatformArchitecture';
 import ROICalculator from '../components/ROICalculator';
 import Pricing from '../components/Pricing';
 import FAQ from '../components/FAQ';
@@ -18,8 +16,6 @@ export default function Home() {
             <ProblemSection />
             <Features />
             <TwoSidedValueProps />
-            <IntegrationsSection />
-            <PlatformArchitecture />
             <ROICalculator />
             <Pricing />
             <FAQ />

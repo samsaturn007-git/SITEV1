@@ -127,7 +127,7 @@ export default function IntegrationsSection() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="text-center mb-16"
                 >
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-soft border border-teal/20 text-teal text-sm font-medium mb-6">
@@ -149,7 +149,7 @@ export default function IntegrationsSection() {
                     variants={staggerContainer}
                     initial="initial"
                     whileInView="animate"
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="grid grid-cols-4 md:grid-cols-8 gap-4 mb-12"
                 >
                     {integrations.map((integration) => (
@@ -193,7 +193,7 @@ export default function IntegrationsSection() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8"
                 >
                     {/* Native Integrations Card */}

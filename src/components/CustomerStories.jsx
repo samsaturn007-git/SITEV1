@@ -152,7 +152,7 @@ export default function CustomerStories() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="text-center mb-16"
                 >
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft border border-accent-primary/20 text-accent-primary text-sm font-medium mb-6">
@@ -285,7 +285,7 @@ export default function CustomerStories() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                     className="mt-16 text-center"
                 >
                     <p className="text-muted mb-8">Trusted by innovative teams at</p>
@@ -295,7 +295,7 @@ export default function CustomerStories() {
                                 key={company.name}
                                 initial={{ opacity: 0, y: 10 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
+                                viewport={{ once: true, margin: "0px 0px 200px 0px" }}
                                 transition={{ delay: index * 0.1 }}
                                 whileHover={{ scale: 1.1, y: -2 }}
                                 className="grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300"

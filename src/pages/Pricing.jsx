@@ -83,7 +83,7 @@ const plans = [
 
 
 const guarantees = [
-    { icon: Shield, title: 'Bank-Level Security', description: 'SOC 2 Type II certified with end-to-end encryption' },
+    { icon: Shield, title: 'Secure Platform', description: 'End-to-end encryption and data protection built-in' },
     { icon: CreditCard, title: '30-Day Money Back', description: 'Full refund, no questions asked' },
     { icon: Lock, title: 'GDPR Compliant', description: 'Your data privacy is our priority' },
     { icon: Headphones, title: '24/7 Support', description: 'Real humans ready to help anytime' }
@@ -106,7 +106,7 @@ const faqs = [
     },
     {
         q: 'How secure is my data?',
-        a: 'We\'re SOC 2 Type II certified and GDPR compliant. All data is encrypted at rest and in transit with 256-bit AES encryption.'
+        a: 'We comply with India\'s DPDP Act. All data is encrypted at rest and in transit for complete protection.'
     },
     {
         q: 'What kind of support is included?',
@@ -189,7 +189,7 @@ export default function Pricing() {
                         >
                             <div className="flex items-center gap-2 text-sm text-muted">
                                 <Shield className="w-4 h-4 text-[#C9A962]" />
-                                <span>SOC 2 Certified</span>
+                                <span>Secure Platform</span>
                             </div>
                             <div className="w-px h-4 bg-border hidden sm:block" />
                             <div className="flex items-center gap-2 text-sm text-muted">
@@ -199,7 +199,7 @@ export default function Pricing() {
                             <div className="w-px h-4 bg-border hidden sm:block" />
                             <div className="flex items-center gap-2 text-sm text-muted">
                                 <Lock className="w-4 h-4 text-[#C9A962]" />
-                                <span>256-bit Encryption</span>
+                                <span>Encrypted & Secure</span>
                             </div>
                         </motion.div>
                     </motion.div>
@@ -533,7 +533,7 @@ export default function Pricing() {
                             }}
                         >
                             <Shield className="w-4 h-4 text-[#C9A962]" />
-                            <span className="text-sm font-medium text-[#C9A962]">Enterprise-Grade Security</span>
+                            <span className="text-sm font-medium text-[#C9A962]">Your Data, Protected</span>
                         </div>
                         <h2 className="text-3xl md:text-4xl font-bold text-primary font-heading mb-4">
                             Your Trust is Our Priority
