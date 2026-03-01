@@ -96,7 +96,7 @@ export default function Pricing() {
                                 </ul>
 
                                 {/* CTA */}
-                                <a href="/contact" className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
+                                <a href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`} className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
                                     Start Free Trial
                                     <ArrowRight size={16} />
                                 </a>
@@ -152,7 +152,7 @@ export default function Pricing() {
                                 </ul>
 
                                 {/* CTA */}
-                                <a href="/contact" className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
+                                <a href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`} className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
                                     Join as Creator
                                     <ArrowRight size={16} />
                                 </a>

@@ -546,7 +546,7 @@ export default function Features() {
 
                         {/* CTA */}
                         <motion.a
-                            href="#demo"
+                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                             className="flex items-center justify-center gap-2 w-full p-4 mt-4 rounded-full font-semibold btn-galactic"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}

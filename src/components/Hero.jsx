@@ -208,7 +208,7 @@ export default function Hero() {
                         className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-10 md:mb-16 px-4 w-full sm:w-auto"
                     >
                         <motion.a
-                            href="/contact"
+                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                             whileHover={{ scale: 1.05, y: -3 }}
                             whileTap={{ scale: 0.98 }}
                             className="group relative w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold text-base sm:text-lg flex items-center justify-center gap-3 btn-galactic"

@@ -318,7 +318,7 @@ export default function Company() {
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                             <motion.a
-                                href="/contact"
+                                href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                                 whileHover={{ scale: 1.02, y: -2 }}
                                 whileTap={{ scale: 0.98 }}
                                 className="group px-10 py-4 rounded-full font-medium text-lg flex items-center gap-3 btn-galactic"

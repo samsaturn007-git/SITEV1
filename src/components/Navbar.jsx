@@ -81,14 +81,21 @@ export default function Navbar() {
 
                     {/* Right Side - CTA */}
                     <div className="flex items-center gap-2 justify-end">
+                        {/* Sign In */}
+                        <a
+                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/login`}
+                            className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full text-[15px] font-medium text-secondary hover:text-primary transition-colors"
+                        >
+                            Sign In
+                        </a>
                         {/* Get Started - Primary CTA */}
-                        <Link
-                            to="/contact"
+                        <a
+                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                             className="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-full text-[15px] font-semibold btn-galactic"
                         >
                             <Sparkles size={16} />
                             Get Started
-                        </Link>
+                        </a>
 
                         {/* Mobile Menu Toggle */}
                         <button
@@ -141,13 +148,19 @@ export default function Navbar() {
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.2 }}
                                 >
-                                    <Link
-                                        to="/contact"
+                                    <a
+                                        href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/login`}
+                                        className="flex items-center justify-center gap-2 py-3.5 text-secondary hover:text-primary transition-colors rounded-xl font-medium"
+                                    >
+                                        Sign In
+                                    </a>
+                                    <a
+                                        href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                                         className="flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-accent-primary to-purple text-white rounded-xl font-semibold shadow-lg"
                                     >
                                         <Sparkles size={16} />
                                         Get Started
-                                    </Link>
+                                    </a>
                                 </motion.div>
                             </div>
                         </div>

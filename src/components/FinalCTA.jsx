@@ -40,7 +40,7 @@ export default function FinalCTA() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-10 px-4">
             <a
-              href="/contact"
+              href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
               className="urgency-pulse w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-base sm:text-lg btn-galactic"
             >
               Get Started Now

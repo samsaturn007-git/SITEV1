@@ -5,7 +5,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 export default function CTABanner({
     title = "Ready to Get Started?",
     subtitle = "Join thousands of marketers already using AI to transform their content.",
-    primaryCTA = { label: 'Start Free Trial', href: '/contact' },
+    primaryCTA = { label: 'Start Free Trial', href: `${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup` },
     secondaryCTA = { label: 'Talk to Sales', href: '/contact' }
 }) {
     return (
@@ -45,20 +45,39 @@ export default function CTABanner({
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Link
-                                to={primaryCTA.href}
-                                className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-primary to-purple text-white font-semibold hover:shadow-lg hover:shadow-accent-primary/25 transition-all duration-300"
-                            >
-                                {primaryCTA.label}
-                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </Link>
+                            {primaryCTA.href.startsWith('http') ? (
+                                <a
+                                    href={primaryCTA.href}
+                                    className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-primary to-purple text-white font-semibold hover:shadow-lg hover:shadow-accent-primary/25 transition-all duration-300"
+                                >
+                                    {primaryCTA.label}
+                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                </a>
+                            ) : (
+                                <Link
+                                    to={primaryCTA.href}
+                                    className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-accent-primary to-purple text-white font-semibold hover:shadow-lg hover:shadow-accent-primary/25 transition-all duration-300"
+                                >
+                                    {primaryCTA.label}
+                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                </Link>
+                            )}
 
-                            <Link
-                                to={secondaryCTA.href}
-                                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-border text-primary font-semibold hover:border-accent-primary hover:text-accent-primary transition-all duration-300"
-                            >
-                                {secondaryCTA.label}
-                            </Link>
+                            {secondaryCTA.href.startsWith('http') ? (
+                                <a
+                                    href={secondaryCTA.href}
+                                    className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-border text-primary font-semibold hover:border-accent-primary hover:text-accent-primary transition-all duration-300"
+                                >
+                                    {secondaryCTA.label}
+                                </a>
+                            ) : (
+                                <Link
+                                    to={secondaryCTA.href}
+                                    className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-border text-primary font-semibold hover:border-accent-primary hover:text-accent-primary transition-all duration-300"
+                                >
+                                    {secondaryCTA.label}
+                                </Link>
+                            )}
                         </div>
                     </motion.div>
                 </motion.div>

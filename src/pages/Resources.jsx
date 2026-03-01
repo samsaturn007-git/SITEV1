@@ -437,7 +437,7 @@ export default function Resources() {
             <CTABanner
                 title="Ready to Start Learning?"
                 subtitle="Create your free account and access all our resources today."
-                primaryCTA={{ label: 'Get Started Free', href: '/contact' }}
+                primaryCTA={{ label: 'Get Started Free', href: `${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup` }}
                 secondaryCTA={{ label: 'Talk to Sales', href: '/contact' }}
             />
         </div>

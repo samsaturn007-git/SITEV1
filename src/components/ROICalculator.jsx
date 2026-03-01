@@ -336,7 +336,7 @@ export default function ROICalculator() {
                                     {/* CTA */}
                                     <div className="pt-6">
                                         <motion.a
-                                            href="/contact"
+                                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                                             className="group relative inline-flex items-center gap-3 px-8 py-4 bg-accent-primary text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-accent-primary/20"
                                             style={{ borderRadius: '0.75rem' }}
                                             whileHover={{ scale: 1.02 }}

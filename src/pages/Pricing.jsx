@@ -723,8 +723,8 @@ export default function Pricing() {
                             </p>
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                                <Link
-                                    to="/contact"
+                                <a
+                                    href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
                                     className="group px-8 py-4 rounded-2xl font-semibold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
                                     style={{
                                         background: 'linear-gradient(135deg, #C9A962 0%, #E8D5A3 50%, #C9A962 100%)',
@@ -734,7 +734,7 @@ export default function Pricing() {
                                 >
                                     Start Free Trial
                                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                                </Link>
+                                </a>
                                 <Link
                                     to="/contact"
                                     className="px-8 py-4 backdrop-blur-sm text-white border rounded-2xl font-semibold hover:bg-white/5 transition-all duration-300"
