@@ -1,7 +1,8 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
 import HeroWave from './ui/dynamic-wave-canvas-background';
+import heroVideo from '../assets/EQDEMO.mp4';
 
 const fadeUp = {
     initial: { opacity: 0, y: 40 },
@@ -58,7 +59,14 @@ const AnimatedText = ({ text, delay = 0 }) => {
 export default function Hero() {
     const ref = useRef(null);
     const dashboardRef = useRef(null);
+    const videoRef = useRef(null);
+    const videoContainerRef = useRef(null);
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [isMuted, setIsMuted] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const [showControls, setShowControls] = useState(true);
+    const controlsTimeoutRef = useRef(null);
 
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -70,9 +78,9 @@ export default function Hero() {
     const dashboardScale = useTransform(scrollYProgress, [0, 0.3], [0.94, 1]);
     const dashboardRotateX = useTransform(scrollYProgress, [0, 0.3], [10, 0]);
 
-    const smoothDashboardY = useSpring(dashboardY, { stiffness: 60, damping: 30 });
-    const smoothDashboardScale = useSpring(dashboardScale, { stiffness: 60, damping: 30 });
-    const smoothDashboardRotateX = useSpring(dashboardRotateX, { stiffness: 60, damping: 30 });
+    const smoothDashboardY = useSpring(dashboardY, { stiffness: 40, damping: 40, mass: 1.2 });
+    const smoothDashboardScale = useSpring(dashboardScale, { stiffness: 40, damping: 40, mass: 1.2 });
+    const smoothDashboardRotateX = useSpring(dashboardRotateX, { stiffness: 40, damping: 40, mass: 1.2 });
 
     // Mouse parallax effect — throttled for performance
     const mouseX = useMotionValue(0);
@@ -107,6 +115,95 @@ export default function Hero() {
         };
     }, []);
 
+    // Auto play/pause video based on viewport visibility
+    useEffect(() => {
+        const video = videoRef.current;
+        const container = videoContainerRef.current;
+        if (!video || !container) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    // Try unmuted first, fall back to muted if browser blocks it
+                    video.muted = false;
+                    video.play()
+                        .then(() => {
+                            setIsPlaying(true);
+                            setIsMuted(false);
+                        })
+                        .catch(() => {
+                            // Browser blocked unmuted autoplay — retry muted
+                            video.muted = true;
+                            setIsMuted(true);
+                            video.play().then(() => setIsPlaying(true)).catch(() => {});
+                        });
+                } else {
+                    video.pause();
+                    setIsPlaying(false);
+                }
+            },
+            { threshold: 0.3 }
+        );
+
+        observer.observe(container);
+        return () => observer.disconnect();
+    }, []);
+
+    // Update progress bar
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        const handleTimeUpdate = () => {
+            setProgress((video.currentTime / video.duration) * 100 || 0);
+        };
+        video.addEventListener('timeupdate', handleTimeUpdate);
+        return () => video.removeEventListener('timeupdate', handleTimeUpdate);
+    }, []);
+
+    const togglePlay = useCallback(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (video.paused) {
+            video.play().then(() => setIsPlaying(true)).catch(() => {});
+        } else {
+            video.pause();
+            setIsPlaying(false);
+        }
+    }, []);
+
+    const toggleMute = useCallback(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        video.muted = !video.muted;
+        setIsMuted(video.muted);
+    }, []);
+
+    const handleSeek = useCallback((e) => {
+        const video = videoRef.current;
+        if (!video) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        video.currentTime = pct * video.duration;
+    }, []);
+
+    const toggleFullscreen = useCallback(() => {
+        const container = videoContainerRef.current;
+        if (!container) return;
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        } else {
+            container.requestFullscreen();
+        }
+    }, []);
+
+    const handleMouseEnterVideo = () => {
+        setShowControls(true);
+        clearTimeout(controlsTimeoutRef.current);
+    };
+
+    const handleMouseLeaveVideo = () => {
+        controlsTimeoutRef.current = setTimeout(() => setShowControls(false), 2000);
+    };
 
     return (
         <>
@@ -220,7 +317,20 @@ export default function Hero() {
                             href="#dashboard-preview"
                             onClick={(e) => {
                                 e.preventDefault();
-                                dashboardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                const video = videoRef.current;
+                                const container = videoContainerRef.current;
+                                if (video && container) {
+                                    container.requestFullscreen().then(() => {
+                                        video.muted = false;
+                                        video.play().then(() => {
+                                            setIsPlaying(true);
+                                            setIsMuted(false);
+                                        }).catch(() => {});
+                                    }).catch(() => {
+                                        // Fallback: scroll to video if fullscreen fails
+                                        dashboardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    });
+                                }
                             }}
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
@@ -251,7 +361,7 @@ export default function Hero() {
                         perspective: 1200,
                         transformOrigin: 'center top',
                     }}
-                    className="absolute top-[85vh] left-1/2 -translate-x-1/2 w-full max-w-6xl px-4 sm:px-6 z-20"
+                    className="absolute top-[85vh] left-1/2 -translate-x-1/2 w-full max-w-7xl px-4 sm:px-6 z-20"
                 >
                     {/* Outer glow frame */}
                     <motion.div
@@ -263,135 +373,91 @@ export default function Hero() {
                         <div className="absolute -top-px left-6 right-6 h-px bg-gradient-to-r from-transparent via-accent-primary/60 to-transparent pointer-events-none z-30" />
                         <div className="absolute -top-2 left-0 right-0 h-8 bg-gradient-to-b from-accent-primary/20 to-transparent rounded-t-3xl blur-md pointer-events-none z-30" />
 
-                        {/* Browser chrome bar */}
-                        <div className="relative bg-surface/80 backdrop-blur-sm rounded-t-2xl border-b border-border/30 px-4 py-2.5 flex items-center gap-3">
-                            {/* Traffic lights */}
-                            <div className="flex items-center gap-1.5">
-                                <div className="w-3 h-3 rounded-full bg-red-400/80" />
-                                <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
-                                <div className="w-3 h-3 rounded-full bg-green-400/80" />
-                            </div>
-                            {/* Fake URL bar */}
-                            <div className="flex-1 mx-4 bg-background/60 border border-border/40 rounded-md px-3 py-1 flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-accent-primary/60" />
-                                <span className="text-xs text-secondary/60 font-mono">app.equator.ai/dashboard</span>
-                            </div>
-                        </div>
+                        {/* Video Player */}
+                        <div
+                            ref={videoContainerRef}
+                            className="relative aspect-[16/9] bg-black rounded-2xl overflow-hidden group"
+                            onMouseEnter={handleMouseEnterVideo}
+                            onMouseLeave={handleMouseLeaveVideo}
+                        >
+                            <video
+                                ref={videoRef}
+                                src={heroVideo}
+                                loop
+                                playsInline
+                                className="w-full h-full object-cover"
+                                onClick={togglePlay}
+                            />
 
-                        {/* Dashboard image area */}
-                        <div className="relative aspect-[16/9] bg-gradient-to-br from-surface via-surface/95 to-purple/5 rounded-b-2xl overflow-hidden">
-                            {/*
-                                TODO: Replace this placeholder with your actual dashboard screenshot.
-                                Drop your image into /public/dashboard.png and update the src below:
-                                <img src="/dashboard.png" alt="Equator Dashboard" className="w-full h-full object-cover object-top" />
-                            */}
+                            {/* Play/Pause overlay on click */}
+                            <motion.div
+                                initial={false}
+                                animate={{ opacity: isPlaying ? 0 : 1 }}
+                                transition={{ duration: 0.4, ease: 'easeInOut' }}
+                                className="absolute inset-0 flex items-center justify-center cursor-pointer bg-black/30"
+                                onClick={togglePlay}
+                                style={{ pointerEvents: isPlaying ? 'none' : 'auto' }}
+                            >
+                                <motion.div
+                                    className="play-button"
+                                    initial={false}
+                                    animate={{ scale: isPlaying ? 0.8 : 1 }}
+                                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                                >
+                                    <Play size={32} className="ml-1" />
+                                    <div className="play-button-ring" />
+                                </motion.div>
+                            </motion.div>
 
-                            {/* Placeholder grid — mimics a real dashboard layout */}
-                            <div className="absolute inset-0 p-5 flex flex-col gap-3">
-                                {/* Top nav row */}
+                            {/* Custom Controls Bar */}
+                            <motion.div
+                                initial={false}
+                                animate={{ opacity: showControls || !isPlaying ? 1 : 0 }}
+                                transition={{ duration: 0.5, ease: 'easeInOut' }}
+                                className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/80 to-transparent"
+                            >
+                                {/* Progress Bar */}
+                                <div
+                                    className="w-full h-1 bg-white/20 rounded-full cursor-pointer mb-3 group/progress"
+                                    onClick={handleSeek}
+                                >
+                                    <div
+                                        className="h-full bg-accent-primary rounded-full relative transition-all"
+                                        style={{ width: `${progress}%` }}
+                                    >
+                                        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover/progress:opacity-100 transition-opacity" />
+                                    </div>
+                                </div>
+
+                                {/* Control Buttons */}
                                 <div className="flex items-center justify-between">
-                                    <div className="flex gap-2">
-                                        <div className="h-6 w-20 rounded-lg bg-accent-primary/20 animate-pulse" />
-                                        <div className="h-6 w-16 rounded-lg bg-border/40" />
-                                        <div className="h-6 w-16 rounded-lg bg-border/40" />
+                                    <div className="flex items-center gap-3">
+                                        <button
+                                            onClick={togglePlay}
+                                            className="text-white hover:text-accent-primary transition-colors"
+                                        >
+                                            {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                                        </button>
+                                        <button
+                                            onClick={toggleMute}
+                                            className="text-white hover:text-accent-primary transition-colors"
+                                        >
+                                            {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                                        </button>
                                     </div>
-                                    <div className="flex gap-2 items-center">
-                                        <div className="h-6 w-28 rounded-lg bg-border/40" />
-                                        <div className="w-6 h-6 rounded-full bg-accent-primary/30" />
-                                    </div>
+                                    <button
+                                        onClick={toggleFullscreen}
+                                        className="text-white hover:text-accent-primary transition-colors"
+                                    >
+                                        <Maximize size={18} />
+                                    </button>
                                 </div>
-
-                                {/* Stat cards row */}
-                                <div className="grid grid-cols-4 gap-3 mt-1">
-                                    {[
-                                        { label: 'Creators Found', val: '2,847', color: 'from-accent-primary/20 to-accent-primary/5' },
-                                        { label: 'Campaigns Active', val: '12', color: 'from-purple/20 to-purple/5' },
-                                        { label: 'Avg. Engagement', val: '4.7%', color: 'from-accent-secondary/20 to-accent-secondary/5' },
-                                        { label: 'Cost Saved', val: '$18.4k', color: 'from-green-400/20 to-green-400/5' },
-                                    ].map((card, i) => (
-                                        <div key={i} className={`rounded-xl bg-gradient-to-br ${card.color} border border-border/30 p-3 flex flex-col gap-1.5`}>
-                                            <div className="text-[10px] text-secondary/60 font-medium uppercase tracking-wide">{card.label}</div>
-                                            <div className="text-lg font-bold text-primary/80">{card.val}</div>
-                                            <div className="h-1 rounded-full bg-border/30 overflow-hidden">
-                                                <div className="h-full bg-accent-primary/40 rounded-full" style={{ width: `${40 + i * 15}%` }} />
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                {/* Main content area */}
-                                <div className="flex gap-3 flex-1 min-h-0">
-                                    {/* Left: Creator list */}
-                                    <div className="flex-1 rounded-xl border border-border/30 bg-background/40 p-3 flex flex-col gap-2 overflow-hidden">
-                                        <div className="text-xs font-semibold text-secondary/70 mb-1">Top Creators</div>
-                                        {[65, 82, 48, 91, 73].map((w, i) => (
-                                            <div key={i} className="flex items-center gap-2.5">
-                                                <div className="w-6 h-6 rounded-full flex-shrink-0"
-                                                    style={{ background: `hsl(${200 + i * 40}, 70%, 60%)` }} />
-                                                <div className="flex-1 flex flex-col gap-0.5">
-                                                    <div className="h-2 rounded-full bg-border/50" style={{ width: `${w}%` }} />
-                                                    <div className="h-1.5 rounded-full bg-border/25" style={{ width: `${w * 0.6}%` }} />
-                                                </div>
-                                                <div className="text-[10px] text-accent-primary/70 font-mono">{(3.2 + i * 0.4).toFixed(1)}%</div>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    {/* Right: Chart */}
-                                    <div className="w-2/5 rounded-xl border border-border/30 bg-background/40 p-3">
-                                        <div className="text-xs font-semibold text-secondary/70 mb-2">Campaign Reach</div>
-                                        <div className="flex items-end justify-around h-24 gap-1">
-                                            {[40, 65, 45, 80, 60, 90, 70].map((h, i) => (
-                                                <div key={i} className="flex-1 rounded-t-sm"
-                                                    style={{
-                                                        height: `${h}%`,
-                                                        background: `linear-gradient(to top, hsl(${260 + i * 8}, 80%, 65%), hsl(${280 + i * 8}, 80%, 75%))`,
-                                                        opacity: 0.7 + i * 0.04
-                                                    }} />
-                                            ))}
-                                        </div>
-                                        <div className="flex justify-between mt-1">
-                                            {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-                                                <span key={i} className="text-[9px] text-secondary/40 flex-1 text-center">{d}</span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            </motion.div>
 
                             {/* Ambient glows */}
                             <div className="absolute w-80 h-80 -top-40 -left-40 bg-accent-primary/10 rounded-full blur-3xl pointer-events-none" />
                             <div className="absolute w-80 h-80 -bottom-40 -right-40 bg-purple/10 rounded-full blur-3xl pointer-events-none" />
                         </div>
-
-                        {/* Floating stat badges */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1 }}
-                            className="absolute -left-4 top-1/3 hidden lg:block z-30"
-                        >
-                            <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                                    <span className="text-xs font-medium text-primary">12 Live Campaigns</span>
-                                </div>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.2 }}
-                            className="absolute -right-4 top-2/5 hidden lg:block z-30"
-                        >
-                            <div className="bg-surface/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-border/50">
-                                <div className="flex items-center gap-2">
-                                    <Sparkles size={14} className="text-accent-primary" />
-                                    <span className="text-xs font-medium text-primary">AI Matching Active</span>
-                                </div>
-                            </div>
-                        </motion.div>
 
                         {/* Bottom fade — blends into the next section */}
                         <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background via-background/60 to-transparent pointer-events-none z-20 rounded-b-2xl" />
