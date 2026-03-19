@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { Check, ArrowRight, Sparkles, Zap, Users, Shield, Clock } from 'lucide-react';
 import TiltCard from './ui/TiltCard';
+import { getAppLoginUrl } from '../lib/app-url';
 
 export default function Pricing() {
+    const appLoginUrl = getAppLoginUrl();
     const businessFeatures = [
         "Unlimited AI creator matching & outreach",
         "Auto-generated content briefs with engagement predictions",
@@ -96,7 +98,7 @@ export default function Pricing() {
                                 </ul>
 
                                 {/* CTA */}
-                                <a href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`} className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
+                                <a href={appLoginUrl} className="w-full py-3.5 rounded-full bg-accent-primary text-white font-semibold hover:bg-accent-dark transition-colors flex items-center justify-center gap-2">
                                     Start Free Trial
                                     <ArrowRight size={16} />
                                 </a>
@@ -152,7 +154,7 @@ export default function Pricing() {
                                 </ul>
 
                                 {/* CTA */}
-                                <a href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`} className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
+                                <a href={appLoginUrl} className="w-full py-3.5 rounded-full border border-border text-primary font-semibold hover:border-purple hover:text-purple transition-colors flex items-center justify-center gap-2">
                                     Join as Creator
                                     <ArrowRight size={16} />
                                 </a>

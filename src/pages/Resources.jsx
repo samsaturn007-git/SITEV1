@@ -3,6 +3,7 @@ import { BookOpen, Users, Video, FileText, ArrowRight, Calendar, Award, MessageS
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/ui/PageHeader';
 import CTABanner from '../components/ui/CTABanner';
+import { getAppLoginUrl } from '../lib/app-url';
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -131,6 +132,8 @@ const events = [
 ];
 
 export default function Resources() {
+    const appLoginUrl = getAppLoginUrl();
+
     return (
         <div className="min-h-screen">
             <PageHeader
@@ -437,7 +440,7 @@ export default function Resources() {
             <CTABanner
                 title="Ready to Start Learning?"
                 subtitle="Create your free account and access all our resources today."
-                primaryCTA={{ label: 'Get Started Free', href: `${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup` }}
+                primaryCTA={{ label: 'Get Started Free', href: appLoginUrl }}
                 secondaryCTA={{ label: 'Talk to Sales', href: '/contact' }}
             />
         </div>

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Heart, Target, Lightbulb, Rocket, Globe2, TrendingUp } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
+import { getAppLoginUrl } from '../lib/app-url';
 
 const fadeInUp = {
     initial: { opacity: 0, y: 30 },
@@ -76,6 +77,8 @@ const stats = [
 
 
 export default function Company() {
+    const appLoginUrl = getAppLoginUrl();
+
     return (
         <div className="min-h-screen">
             <PageHeader
@@ -318,7 +321,7 @@ export default function Company() {
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                             <motion.a
-                                href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                                href={appLoginUrl}
                                 whileHover={{ scale: 1.02, y: -2 }}
                                 whileTap={{ scale: 0.98 }}
                                 className="group px-10 py-4 rounded-full font-medium text-lg flex items-center gap-3 btn-galactic"

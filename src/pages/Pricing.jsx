@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Zap, Building2, ArrowRight, Shield, Sparkles, Award, Crown, Gem, Lock, CreditCard, Headphones, ChevronDown, BadgeCheck, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getAppLoginUrl } from '../lib/app-url';
 
 // Premium color palette
 const premiumColors = {
@@ -124,6 +125,7 @@ export default function Pricing() {
     const [billing, setBilling] = useState('yearly');
     const [openFaq, setOpenFaq] = useState(null);
     const [hoveredPlan, setHoveredPlan] = useState(null);
+    const appLoginUrl = getAppLoginUrl();
 
     return (
         <div className="min-h-screen bg-background relative overflow-hidden">
@@ -724,7 +726,7 @@ export default function Pricing() {
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
                                 <a
-                                    href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                                    href={appLoginUrl}
                                     className="group px-8 py-4 rounded-2xl font-semibold shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
                                     style={{
                                         background: 'linear-gradient(135deg, #C9A962 0%, #E8D5A3 50%, #C9A962 100%)',

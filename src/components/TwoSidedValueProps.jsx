@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Users, Wallet, Smartphone, Users2, BarChart3, Zap, TrendingUp, Banknote, Star, FileText, CheckCircle, Target, Palette, ArrowRight } from 'lucide-react';
+import { getAppLoginUrl } from '../lib/app-url';
 
 export default function TwoSidedValueProps() {
   const [activeTab, setActiveTab] = useState('business');
+  const appLoginUrl = getAppLoginUrl();
 
   const businessValue = [
     {
@@ -170,7 +172,7 @@ export default function TwoSidedValueProps() {
               transition={{ delay: 0.3 }}
               className="text-center mt-10"
             >
-              <a href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`} className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
+              <a href={appLoginUrl} className="inline-flex items-center gap-2 text-accent-primary hover:text-accent-dark font-semibold transition-colors">
                 Get started as {activeTab === 'business' ? 'a Seller' : 'a Creator'}
                 <ArrowRight size={16} />
               </a>

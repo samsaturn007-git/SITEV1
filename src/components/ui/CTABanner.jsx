@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { getAppLoginUrl } from '../../lib/app-url';
 
 export default function CTABanner({
     title = "Ready to Get Started?",
     subtitle = "Join thousands of marketers already using AI to transform their content.",
-    primaryCTA = { label: 'Start Free Trial', href: `${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup` },
+    primaryCTA = { label: 'Start Free Trial', href: getAppLoginUrl() },
     secondaryCTA = { label: 'Talk to Sales', href: '/contact' }
 }) {
     return (

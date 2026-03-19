@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TrendingUp, ArrowRight } from 'lucide-react';
+import { getAppLoginUrl } from '../lib/app-url';
 
 // Animated counter hook
 function useAnimatedCounter(value, duration = 500) {
@@ -36,6 +37,7 @@ function useAnimatedCounter(value, duration = 500) {
 export default function ROICalculator() {
     const [monthlyRevenue, setMonthlyRevenue] = useState(500000);
     const [isDragging, setIsDragging] = useState(false);
+    const appLoginUrl = getAppLoginUrl();
 
     const calculations = useMemo(() => {
         const projectedSalesLift = 0.32;
@@ -336,7 +338,7 @@ export default function ROICalculator() {
                                     {/* CTA */}
                                     <div className="pt-6">
                                         <motion.a
-                                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                                            href={appLoginUrl}
                                             className="group relative inline-flex items-center gap-3 px-8 py-4 bg-accent-primary text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-accent-primary/20"
                                             style={{ borderRadius: '0.75rem' }}
                                             whileHover={{ scale: 1.02 }}

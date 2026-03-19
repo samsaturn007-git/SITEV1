@@ -16,6 +16,7 @@ import Resources from './pages/Resources';
 import Company from './pages/Company';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import AppLoginRedirect from './pages/AppLoginRedirect';
 
 // Global mouse-following glow effect
 function MouseGlow() {
@@ -94,6 +95,8 @@ function AppContent() {
       <main className="relative z-10" id="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/login" element={<AppLoginRedirect />} />
+          <Route path="/signup" element={<AppLoginRedirect />} />
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/resources" element={<Resources />} />

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Brain, Users2, Zap, BarChart3, MessageSquare, Sparkles, Check, ArrowRight, Upload, TrendingUp, Star, ShoppingBag, Heart } from 'lucide-react';
+import { getAppLoginUrl } from '../lib/app-url';
 
 // Quick process steps
 const STEPS = [
@@ -385,6 +386,7 @@ const FeaturePreview = ({ featureId, isActive }) => {
 export default function Features() {
     const [activeFeature, setActiveFeature] = useState(0);
     const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+    const appLoginUrl = getAppLoginUrl();
 
     // Auto-rotate features
     useEffect(() => {
@@ -546,7 +548,7 @@ export default function Features() {
 
                         {/* CTA */}
                         <motion.a
-                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                            href={appLoginUrl}
                             className="flex items-center justify-center gap-2 w-full p-4 mt-4 rounded-full font-semibold btn-galactic"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}

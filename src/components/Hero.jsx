@@ -2,7 +2,8 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowRight, Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
 import HeroWave from './ui/dynamic-wave-canvas-background';
-import heroVideo from '../assets/EQDEMO.mp4';
+import eqDemoVideo from '../assets/EQDEMO.mp4';
+import { getAppLoginUrl } from '../lib/app-url';
 
 const fadeUp = {
     initial: { opacity: 0, y: 40 },
@@ -67,6 +68,7 @@ export default function Hero() {
     const [progress, setProgress] = useState(0);
     const [showControls, setShowControls] = useState(true);
     const controlsTimeoutRef = useRef(null);
+    const appLoginUrl = getAppLoginUrl();
 
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -305,7 +307,7 @@ export default function Hero() {
                         className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-10 md:mb-16 px-4 w-full sm:w-auto"
                     >
                         <motion.a
-                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                            href={appLoginUrl}
                             whileHover={{ scale: 1.05, y: -3 }}
                             whileTap={{ scale: 0.98 }}
                             className="group relative w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold text-base sm:text-lg flex items-center justify-center gap-3 btn-galactic"
@@ -382,7 +384,7 @@ export default function Hero() {
                         >
                             <video
                                 ref={videoRef}
-                                src={heroVideo}
+                                src={eqDemoVideo}
                                 loop
                                 playsInline
                                 className="w-full h-full object-cover"

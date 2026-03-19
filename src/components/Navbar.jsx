@@ -3,11 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import logoImage from '../assets/eq_image.jpeg';
+import { getAppLoginUrl } from '../lib/app-url';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
+    const appLoginUrl = getAppLoginUrl();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -83,14 +85,14 @@ export default function Navbar() {
                     <div className="flex items-center gap-2 justify-end">
                         {/* Sign In */}
                         <a
-                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/login`}
+                            href={appLoginUrl}
                             className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full text-[15px] font-medium text-secondary hover:text-primary transition-colors"
                         >
                             Sign In
                         </a>
                         {/* Get Started - Primary CTA */}
                         <a
-                            href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                            href={appLoginUrl}
                             className="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-full text-[15px] font-semibold btn-galactic"
                         >
                             <Sparkles size={16} />
@@ -149,13 +151,13 @@ export default function Navbar() {
                                     transition={{ delay: 0.2 }}
                                 >
                                     <a
-                                        href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/login`}
+                                        href={appLoginUrl}
                                         className="flex items-center justify-center gap-2 py-3.5 text-secondary hover:text-primary transition-colors rounded-xl font-medium"
                                     >
                                         Sign In
                                     </a>
                                     <a
-                                        href={`${import.meta.env.VITE_APP_URL || 'http://localhost:3000'}/signup`}
+                                        href={appLoginUrl}
                                         className="flex items-center justify-center gap-2 py-3.5 bg-gradient-to-r from-accent-primary to-purple text-white rounded-xl font-semibold shadow-lg"
                                     >
                                         <Sparkles size={16} />
