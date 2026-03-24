@@ -387,6 +387,7 @@ export default function Hero() {
                                 src={eqDemoVideo}
                                 loop
                                 playsInline
+                                preload="metadata"
                                 className="w-full h-full object-cover"
                                 onClick={togglePlay}
                             />
